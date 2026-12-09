@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/action/popular.json",
-      "updatedAt": "2026-12-09T03:57:49Z"
+      "updatedAt": "2026-12-09T17:32:15Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/action/animated.json",
-        "updatedAt": "2026-12-09T03:57:49Z"
+        "updatedAt": "2026-12-09T17:32:15Z"
       },
       {
         "id": "kids-action-movies-funny",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/action/funny.json",
-        "updatedAt": "2026-12-09T03:57:49Z"
+        "updatedAt": "2026-12-09T17:32:15Z"
       }
     ]
   }

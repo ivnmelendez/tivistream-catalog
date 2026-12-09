@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T03:57:50Z"
+      "updatedAt": "2026-12-09T17:32:16Z"
     },
     {
       "id": "kids-animal-time-movies-popular",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/popular.json",
-      "updatedAt": "2026-12-09T03:57:50Z"
+      "updatedAt": "2026-12-09T17:32:16Z"
     }
   ],
   "pool": {
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/we-think-you-ll-love-these.json",
-        "updatedAt": "2026-12-09T03:57:50Z"
+        "updatedAt": "2026-12-09T17:32:16Z"
       }
     ]
   }

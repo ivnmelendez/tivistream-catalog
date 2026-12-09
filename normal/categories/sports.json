@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sports/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:57:46Z"
+      "updatedAt": "2026-12-09T17:32:06Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sports/gems-for-you.json",
-        "updatedAt": "2026-12-09T03:57:46Z"
+        "updatedAt": "2026-12-09T17:32:06Z"
       },
       {
         "id": "normal-sports-movies-documentaries",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sports/documentaries.json",
-        "updatedAt": "2026-12-09T03:57:46Z"
+        "updatedAt": "2026-12-09T17:32:06Z"
       },
       {
         "id": "normal-sports-movies-drama-movies",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sports/drama-movies.json",
-        "updatedAt": "2026-12-09T03:57:46Z"
+        "updatedAt": "2026-12-09T17:32:06Z"
       },
       {
         "id": "normal-sports-movies-only-on-streaming",
@@ -63,7 +63,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sports/only-on-streaming.json",
-        "updatedAt": "2026-12-09T03:57:46Z"
+        "updatedAt": "2026-12-09T17:32:06Z"
       }
     ]
   }

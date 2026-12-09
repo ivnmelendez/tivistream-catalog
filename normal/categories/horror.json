@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:57:35Z"
+      "updatedAt": "2026-12-09T17:31:44Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/gems-for-you.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-90-minute-films",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/90-minute-films.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-asian-movies",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/asian-movies.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-if-these-walls-could-scream",
@@ -63,7 +63,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/if-these-walls-could-scream.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-international-movies",
@@ -75,7 +75,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/international-movies.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-only-on-streaming",
@@ -87,7 +87,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/only-on-streaming.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-chilling-horror",
@@ -99,7 +99,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/chilling-horror.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-horror-classics",
@@ -111,7 +111,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/horror-classics.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-nightmare-favorites",
@@ -123,7 +123,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/nightmare-favorites.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-cult-horror",
@@ -135,7 +135,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/cult-horror.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-everyones-watching-horror",
@@ -147,7 +147,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/everyones-watching-horror.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-fan-favorite-horror",
@@ -159,7 +159,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/fan-favorite-horror.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-after-dark-horror",
@@ -171,7 +171,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/after-dark-horror.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-scream-worthy",
@@ -183,7 +183,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/scream-worthy.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-supernatural-horror-movies",
@@ -195,7 +195,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/supernatural-horror-movies.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       },
       {
         "id": "normal-horror-movies-suspenseful-movies",
@@ -207,7 +207,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/horror/suspenseful-movies.json",
-        "updatedAt": "2026-12-09T03:57:35Z"
+        "updatedAt": "2026-12-09T17:31:44Z"
       }
     ]
   }

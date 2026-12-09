@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:57:17Z"
+      "updatedAt": "2026-12-09T17:31:14Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/gems-for-you.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-90-minute-films",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/90-minute-films.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-crime-dramas",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/crime-dramas.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-crime-movies",
@@ -63,7 +63,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/crime-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-critically-acclaimed-movies",
@@ -75,7 +75,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/critically-acclaimed-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-drama-movies",
@@ -87,7 +87,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/drama-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-gritty-movies",
@@ -99,7 +99,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/gritty-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-international-movies",
@@ -111,7 +111,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/international-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-only-on-streaming",
@@ -123,7 +123,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/only-on-streaming.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-gripping-thrillers",
@@ -135,7 +135,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/gripping-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-thriller-classics",
@@ -147,7 +147,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/thriller-classics.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-edge-of-your-seat",
@@ -159,7 +159,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/edge-of-your-seat.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-suspense-essentials",
@@ -171,7 +171,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/suspense-essentials.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-everyones-watching-thrillers",
@@ -183,7 +183,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/everyones-watching-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-fan-favorite-thrillers",
@@ -195,7 +195,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/fan-favorite-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-pulse-pounding-thrillers",
@@ -207,7 +207,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/pulse-pounding-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-dark-thrillers",
@@ -219,7 +219,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/dark-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-psychological-movies",
@@ -231,7 +231,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/psychological-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-psychological-thrillers",
@@ -243,7 +243,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/psychological-thrillers.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-relentless-crime-dramas",
@@ -255,7 +255,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/relentless-crime-dramas.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       },
       {
         "id": "normal-thriller-movies-suspenseful-movies",
@@ -267,7 +267,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/thriller/suspenseful-movies.json",
-        "updatedAt": "2026-12-09T03:57:17Z"
+        "updatedAt": "2026-12-09T17:31:14Z"
       }
     ]
   }

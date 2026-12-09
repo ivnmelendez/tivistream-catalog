@@ -205,6 +205,21 @@ def resolve_tmdb_item(
         except Exception:
             pass
 
+    # Fallback to es-ES overview if es-MX had no Spanish description
+    if not meta.get("description") and tmdb_key:
+        try:
+            r_es = requests.get(
+                f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
+                params={"api_key": tmdb_key, "language": "es-ES"},
+                timeout=12,
+            )
+            if r_es.ok:
+                ov = (r_es.json().get("overview") or "").strip()
+                if ov:
+                    meta["description"] = ov
+        except Exception:
+            pass
+
     if origin_countries:
         meta["origin_countries"] = origin_countries
     if original_language:
