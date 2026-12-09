@@ -14,7 +14,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/only-on-streaming.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-worlds-of-fantasy",
@@ -26,7 +26,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/worlds-of-fantasy.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-fantasy-classics",
@@ -38,7 +38,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/fantasy-classics.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-epic-fantasy",
@@ -50,7 +50,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/epic-fantasy.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-everyones-watching-fantasy",
@@ -62,7 +62,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/everyones-watching-fantasy.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-fan-favorite-fantasy",
@@ -74,7 +74,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/fan-favorite-fantasy.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-magical-worlds",
@@ -86,7 +86,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/magical-worlds.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       },
       {
         "id": "normal-fantasy-movies-sci-fi-and-fantasy-movies",
@@ -98,7 +98,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/fantasy/sci-fi-and-fantasy-movies.json",
-        "updatedAt": "2026-12-09T20:20:07Z"
+        "updatedAt": "2026-12-09T20:26:19Z"
       }
     ]
   }
