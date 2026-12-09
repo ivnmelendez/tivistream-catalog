@@ -138,6 +138,8 @@ def init_db() -> sqlite3.Connection:
         )
         """
     )
+    # One-time cleanup: evict any cached series that missed ES metadata due to old 'series' vs 'tv' bug
+    conn.execute("DELETE FROM tmdb_cache WHERE media_type = 'series' AND (meta_json NOT LIKE '%\"description\"%' OR meta_json IS NULL)")
     conn.commit()
     return conn
 
@@ -194,8 +196,7 @@ def resolve_tmdb_item(
     if lf is not None:
         try:
             cache: dict = {}
-            vps_type = "movie" if media_type == "movie" else "series"
-            raw_meta = lf._tmdb_es_metadata(tmdb_key, tmdb_id, vps_type, cache, fallback_title)
+            raw_meta = lf._tmdb_es_metadata(tmdb_key, tmdb_id, tmdb_type, cache, fallback_title)
             if isinstance(raw_meta, dict):
                 meta.update(raw_meta)
         except Exception:
