@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Builds:
-1. normal/movies.json: 1 fixed row (Trending Movies) + pool of all movie rows (slots: 19, periodHours: 24)
-   so Android/iOS automatically exclude rows already shown on Home!
-2. normal/series.json: Latest TV Shows + 5 streaming platform rows via TMDB Discover
-   (Netflix, Disney+, HBO Max, Prime Video, Apple TV+), hydrated & cached in SQLite.
+1. normal/movies.json: Trending Movies + 7 MX streaming platforms (Netflix, Disney+, HBO Max,
+   Prime Video, Apple TV+, Paramount+, ViX) via TMDB Discover (rolling 365 days, release date desc).
+2. normal/series.json: Latest TV Shows + the same 7 MX streaming platforms via TMDB Discover.
+All items hydrated with bilingual ES/EN metadata & cached in SQLite.
 """
 import json
 import os
@@ -19,31 +19,41 @@ REPO_ROOT = TOOLS_DIR.parent
 sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 
-SERIES_PROVIDERS = [
-    ("series-netflix", "Series de Netflix", "Netflix Shows", 8),
-    ("series-disney-plus", "Series de Disney+", "Disney+ Shows", 337),
-    ("series-hbo-max", "Series de HBO Max", "HBO Max Shows", 1899),
-    ("series-prime-video", "Series de Prime Video", "Prime Video Shows", 9),
-    ("series-apple-tv", "Series de Apple TV+", "Apple TV+ Shows", 350),
+PLATFORMS = [
+    ("netflix", "Netflix", "Netflix", "8"),
+    ("disney-plus", "Disney+", "Disney+", "337"),
+    ("hbo-max", "HBO Max", "HBO Max", "1899"),
+    ("prime-video", "Prime Video", "Prime Video", "9"),
+    ("apple-tv", "Apple TV+", "Apple TV+", "350"),
+    ("paramount-plus", "Paramount+", "Paramount+", "531"),
+    ("vix", "ViX", "ViX", "457|619"),
 ]
 
 
-def fetch_tmdb_provider_series(tmdb_key: str, provider_id: int, max_items: int = 100, recent_days: int = 365) -> list[dict]:
+def fetch_tmdb_provider(
+    tmdb_key: str,
+    media_type: str,
+    provider_ids: str,
+    max_items: int = 100,
+    recent_days: int = 365,
+) -> list[dict]:
+    """media_type: 'movie' or 'tv'."""
     today = datetime.now(timezone.utc).date()
     since = today - timedelta(days=recent_days)
+    date_field = "primary_release_date" if media_type == "movie" else "first_air_date"
     items = []
     seen = set()
     for page in range(1, 7):
         r = requests.get(
-            f"{sc.TMDB_API}/discover/tv",
+            f"{sc.TMDB_API}/discover/{media_type}",
             params={
                 "api_key": tmdb_key,
-                "with_watch_providers": str(provider_id),
+                "with_watch_providers": provider_ids,
                 "watch_region": "MX",
-                "first_air_date.gte": since.isoformat(),
-                "first_air_date.lte": today.isoformat(),
-                "sort_by": "first_air_date.desc",
-                "vote_count.gte": 10,
+                f"{date_field}.gte": since.isoformat(),
+                f"{date_field}.lte": today.isoformat(),
+                "sort_by": f"{date_field}.desc",
+                "vote_count.gte": 10 if media_type == "tv" else 15,
                 "page": page,
             },
             timeout=15,
@@ -58,12 +68,18 @@ def fetch_tmdb_provider_series(tmdb_key: str, provider_id: int, max_items: int =
             if not tid or tid in seen:
                 continue
             seen.add(tid)
+            raw_title = (
+                it.get("title") or it.get("original_title")
+                if media_type == "movie"
+                else it.get("name") or it.get("original_name")
+            )
+            raw_date = it.get("release_date") if media_type == "movie" else it.get("first_air_date")
             items.append(
                 {
                     "tmdbId": tid,
-                    "type": "tv",
-                    "title": it.get("name") or it.get("original_name") or str(tid),
-                    "year": (it.get("first_air_date") or "")[:4],
+                    "type": "movie" if media_type == "movie" else "tv",
+                    "title": raw_title or str(tid),
+                    "year": (raw_date or "")[:4],
                     "overview": it.get("overview") or "",
                     "rating": it.get("vote_average") or 0,
                     "posterUrl": f"https://image.tmdb.org/t/p/w500{it['poster_path']}" if it.get("poster_path") else None,
@@ -89,96 +105,70 @@ def main():
 
     conn = sc.init_db()
 
-    # 1. Build normal/movies.json (1 fixed + pool of all movie rows from home.json)
     home_data = json.loads((REPO_ROOT / "normal" / "home.json").read_text(encoding="utf-8"))
     all_home_rows = (home_data.get("rows") or []) + ((home_data.get("pool") or {}).get("rows") or [])
+    trending_movie_row = next((r for r in all_home_rows if r.get("id") == "trakt-s-trending-movies"), None)
+    latest_tv_row = next((r for r in all_home_rows if r.get("id") == "github-latest-tvshow"), None)
 
-    movies_fixed = []
-    movies_pool = []
-    latest_tv_row = None
-
-    for r in all_home_rows:
-        rid = r.get("id")
-        if rid == "github-latest-tvshow":
-            latest_tv_row = r
-            continue
-        row_file = REPO_ROOT / r["file"]
-        if not row_file.exists():
-            continue
-        items = json.loads(row_file.read_text(encoding="utf-8")).get("items", [])
-        if not items:
-            continue
-        tv_count = sum(1 for x in items if x.get("type") == "series")
-        if tv_count > len(items) / 2:
-            continue
-        if rid == "trakt-s-trending-movies":
-            movies_fixed.append(r)
-        else:
-            movies_pool.append(r)
-
-    movies_payload = {
-        "rows": movies_fixed,
-        "pool": {
-            "slots": min(19, len(movies_pool)),
-            "periodHours": 24,
-            "rows": movies_pool,
-        },
-    }
-    (REPO_ROOT / "normal" / "movies.json").write_text(
-        json.dumps(movies_payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Wrote normal/movies.json: {len(movies_fixed)} fixed + {len(movies_pool)} pool (slots=19)")
-
-    # 2. Build normal/series.json (Latest TV Shows + 5 streaming platforms via TMDB Discover)
     row_dumps = []
-    meta_defs = []
-    for rid, title_es, title_en, provider_id in SERIES_PROVIDERS:
-        raw_items = fetch_tmdb_provider_series(tmdb_key, provider_id, max_items=100)
-        row_def = {"id": rid, "title": title_en}
-        row_dumps.append((row_def, raw_items))
-        meta_defs.append((rid, title_es, title_en))
+    movie_meta_defs = []
+    series_meta_defs = []
+
+    for slug_key, name_es, name_en, provider_ids in PLATFORMS:
+        # Movies
+        m_id = f"movies-{slug_key}"
+        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, max_items=100)
+        row_dumps.append(({"id": m_id, "title": f"{name_en} Movies"}, m_raw))
+        movie_meta_defs.append((m_id, f"Películas de {name_es}", f"{name_en} Movies"))
+
+        # Series
+        s_id = f"series-{slug_key}"
+        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, max_items=100)
+        row_dumps.append(({"id": s_id, "title": f"{name_en} Shows"}, s_raw))
+        series_meta_defs.append((s_id, f"Series de {name_es}", f"{name_en} Shows"))
 
     hydrated = sc.hydrate_rows(conn, tmdb_key, row_dumps, pool_size=100, workers=10)
 
-    series_rows = []
-    if latest_tv_row:
-        series_rows.append(latest_tv_row)
-
-    for rid, title_es, title_en in meta_defs:
-        slug = sc.slugify(rid)
-        items = hydrated.get(slug, [])
-        if not items:
-            continue
-        rel = f"rows/{slug}.json"
-        (REPO_ROOT / rel).write_text(
-            json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")),
+    def write_tab(out_path: Path, lead_row: dict | None, meta_defs: list[tuple[str, str, str]]):
+        out_rows = []
+        if lead_row:
+            out_rows.append(lead_row)
+        for rid, title_es, title_en in meta_defs:
+            slug = sc.slugify(rid)
+            items = hydrated.get(slug, [])
+            if not items:
+                continue
+            rel = f"rows/{slug}.json"
+            (REPO_ROOT / rel).write_text(
+                json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")),
+                encoding="utf-8",
+            )
+            conn.execute(
+                "INSERT OR REPLACE INTO row_titles (row_id, title_en, title_es, updated_at) VALUES (?, ?, ?, ?)",
+                (rid, title_en, title_es, sc.now_iso()),
+            )
+            out_rows.append(
+                {
+                    "id": rid,
+                    "file": rel,
+                    "title": title_es,
+                    "titleEn": title_en,
+                    "limit": 40,
+                    "poolSize": len(items),
+                    "itemRotation": "none",
+                    "refresh": "daily",
+                    "updatedAt": sc.now_iso(),
+                }
+            )
+        out_path.write_text(
+            json.dumps({"rows": out_rows}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        conn.execute(
-            "INSERT OR REPLACE INTO row_titles (row_id, title_en, title_es, updated_at) VALUES (?, ?, ?, ?)",
-            (rid, title_en, title_es, sc.now_iso()),
-        )
-        series_rows.append(
-            {
-                "id": rid,
-                "file": rel,
-                "title": title_es,
-                "titleEn": title_en,
-                "limit": 40,
-                "poolSize": len(items),
-                "itemRotation": "none",
-                "refresh": "daily",
-                "updatedAt": sc.now_iso(),
-            }
-        )
-    conn.commit()
+        print(f"Wrote {out_path.relative_to(REPO_ROOT)}: {len(out_rows)} fixed rows")
 
-    (REPO_ROOT / "normal" / "series.json").write_text(
-        json.dumps({"rows": series_rows}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Wrote normal/series.json: {len(series_rows)} fixed rows (Latest TV + 5 platforms)")
+    write_tab(REPO_ROOT / "normal" / "movies.json", trending_movie_row, movie_meta_defs)
+    write_tab(REPO_ROOT / "normal" / "series.json", latest_tv_row, series_meta_defs)
+    conn.commit()
 
 
 if __name__ == "__main__":
