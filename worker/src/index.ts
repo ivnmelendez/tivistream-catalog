@@ -28,8 +28,21 @@ export default {
     // Normalize cache key (ignore ?t=... cache-busters so edge cache hit rate stays ~100%)
     const cacheKey = new Request(`${url.origin}${pathname}`, { method: "GET" });
     const cache = caches.default;
+    const ifNoneMatch = request.headers.get("if-none-match");
     const cached = await cache.match(cacheKey);
     if (cached) {
+      const cachedEtag = cached.headers.get("etag");
+      if (ifNoneMatch && cachedEtag && ifNoneMatch === cachedEtag) {
+        return new Response(null, {
+          status: 304,
+          headers: {
+            "ETag": cachedEtag,
+            "Cache-Control": cached.headers.get("cache-control") || "public, max-age=300",
+            "Access-Control-Allow-Origin": "*",
+            "X-Catalog-Source": "tivistream-catalog-cdn",
+          },
+        });
+      }
       return cached;
     }
 
@@ -53,6 +66,10 @@ export default {
     headers.set("Cache-Control", `public, max-age=${ttlSeconds}, s-maxage=${ttlSeconds}`);
     headers.set("Access-Control-Allow-Origin", "*");
     headers.set("X-Catalog-Source", "tivistream-catalog-cdn");
+    const upstreamEtag = upstream.headers.get("etag");
+    if (upstreamEtag) {
+      headers.set("ETag", upstreamEtag);
+    }
 
     const response = new Response(upstream.body, {
       status: 200,
@@ -60,6 +77,9 @@ export default {
     });
 
     ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    if (ifNoneMatch && upstreamEtag && ifNoneMatch === upstreamEtag) {
+      return new Response(null, { status: 304, headers });
+    }
     return response;
   },
 };

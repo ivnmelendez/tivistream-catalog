@@ -1,18 +1,6 @@
 {
   "rows": [
     {
-      "id": "trakt-s-trending-movies",
-      "file": "rows/trakt-s-trending-movies.json",
-      "title": "Películas en Tendencia",
-      "titleEn": "Trending Movies",
-      "limit": 50,
-      "poolSize": 120,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/trending-movies.json",
-      "updatedAt": "2026-12-09T05:49:41Z"
-    },
-    {
       "id": "movies-netflix-us",
       "file": "rows/movies-netflix-us.json",
       "title": "Películas de Netflix",
@@ -21,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-disney-plus-us",
@@ -32,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-hbo-max-us",
@@ -43,7 +31,7 @@
       "poolSize": 84,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-prime-video-us",
@@ -54,7 +42,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-apple-tv-us",
@@ -65,7 +53,7 @@
       "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-hulu-us",
@@ -73,10 +61,10 @@
       "title": "Películas de Hulu",
       "titleEn": "Hulu Movies",
       "limit": 40,
-      "poolSize": 69,
+      "poolSize": 70,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "movies-peacock-us",
@@ -87,7 +75,7 @@
       "poolSize": 76,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     }
   ]
 }

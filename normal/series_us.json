@@ -1,18 +1,6 @@
 {
   "rows": [
     {
-      "id": "github-latest-tvshow",
-      "file": "rows/github-latest-tvshow.json",
-      "title": "Últimas Series",
-      "titleEn": "Latest TV Shows",
-      "limit": 50,
-      "poolSize": 120,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/latest-tv-shows.json",
-      "updatedAt": "2026-12-09T05:49:41Z"
-    },
-    {
       "id": "series-netflix-us",
       "file": "rows/series-netflix-us.json",
       "title": "Series de Netflix",
@@ -21,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-disney-plus-us",
@@ -32,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-hbo-max-us",
@@ -43,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-prime-video-us",
@@ -51,10 +39,10 @@
       "title": "Series de Prime Video",
       "titleEn": "Prime Video Shows",
       "limit": 40,
-      "poolSize": 100,
+      "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-apple-tv-us",
@@ -65,7 +53,7 @@
       "poolSize": 78,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-hulu-us",
@@ -73,10 +61,10 @@
       "title": "Series de Hulu",
       "titleEn": "Hulu Shows",
       "limit": 40,
-      "poolSize": 99,
+      "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     },
     {
       "id": "series-peacock-us",
@@ -87,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T05:50:20Z"
+      "updatedAt": "2026-12-09T16:16:38Z"
     }
   ]
 }

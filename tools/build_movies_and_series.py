@@ -26,6 +26,7 @@ PLATFORMS = [
     ("prime-video", "Prime Video", "Prime Video", "119", 10),
     ("apple-tv", "Apple TV+", "Apple TV+", "350", 10),
     ("paramount-plus", "Paramount+", "Paramount+", "531|582", 5),
+    ("peacock", "Peacock", "Peacock", "386", 5),
     ("universal-plus", "Universal+", "Universal+", "1889", 2),
     ("vix", "ViX", "ViX", "457|1866", 1),
 ]
@@ -57,7 +58,7 @@ def fetch_tmdb_provider(
     since = today - timedelta(days=recent_days)
     # Movies: released in the last 365 days; Series: aired a new episode/season in the last 365 days!
     date_field = "primary_release_date" if media_type == "movie" else "air_date"
-    sort_by = "primary_release_date.desc" if media_type == "movie" else "popularity.desc"
+    sort_by = "primary_release_date.desc" if media_type == "movie" else "first_air_date.desc"
     items = []
     seen = set()
 
@@ -134,25 +135,55 @@ def main():
 
     conn = sc.init_db()
 
-    home_data = json.loads((REPO_ROOT / "normal" / "home.json").read_text(encoding="utf-8"))
-    all_home_rows = (home_data.get("rows") or []) + ((home_data.get("pool") or {}).get("rows") or [])
-    trending_movie_row = next((r for r in all_home_rows if r.get("id") == "trakt-s-trending-movies"), None)
-    latest_tv_row = next((r for r in all_home_rows if r.get("id") == "github-latest-tvshow"), None)
+    home_path = REPO_ROOT / "normal" / "home.json"
+    home_data = json.loads(home_path.read_text(encoding="utf-8"))
 
-    row_dumps = []
+    # Fetch Trending TV Shows from TMDB (/trending/tv/week) for Home fixed row #4
+    trending_tv_raw = []
+    seen_ttv = set()
+    for page in range(1, 5):
+        r = requests.get(
+            f"{sc.TMDB_API}/trending/tv/week",
+            params={"api_key": tmdb_key, "page": page},
+            timeout=15,
+        )
+        if not r.ok:
+            break
+        for it in (r.json().get("results") or []):
+            tid = it.get("id")
+            if not tid or tid in seen_ttv:
+                continue
+            seen_ttv.add(tid)
+            trending_tv_raw.append(
+                {
+                    "tmdbId": tid,
+                    "type": "tv",
+                    "title": it.get("name") or it.get("original_name") or str(tid),
+                    "year": (it.get("first_air_date") or "")[:4],
+                    "overview": it.get("overview") or "",
+                    "rating": it.get("vote_average") or 0,
+                    "posterUrl": f"https://image.tmdb.org/t/p/w500{it['poster_path']}" if it.get("poster_path") else None,
+                    "backdropUrl": f"https://image.tmdb.org/t/p/w1280{it['backdrop_path']}" if it.get("backdrop_path") else None,
+                    "originCountries": it.get("origin_country") or [],
+                    "originalLanguage": it.get("original_language") or "",
+                }
+            )
+
+    row_dumps = [({"id": "tmdb-trending-tv-shows", "title": "Trending TV Shows"}, trending_tv_raw)]
     movie_meta_defs = []
     series_meta_defs = []
 
     for slug_key, name_es, name_en, provider_ids, min_votes in PLATFORMS:
+        region = "US" if slug_key == "peacock" else "MX"
         # Movies
         m_id = f"movies-{slug_key}"
-        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, min_votes=min_votes, max_items=100)
+        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, min_votes=min_votes, max_items=100, watch_region=region)
         row_dumps.append(({"id": m_id, "title": f"{name_en} Movies"}, m_raw))
         movie_meta_defs.append((m_id, f"Películas de {name_es}", f"{name_en} Movies"))
 
         # Series
         s_id = f"series-{slug_key}"
-        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, min_votes=min_votes, max_items=100)
+        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, min_votes=min_votes, max_items=100, watch_region=region)
         row_dumps.append(({"id": s_id, "title": f"{name_en} Shows"}, s_raw))
         series_meta_defs.append((s_id, f"Series de {name_es}", f"{name_en} Shows"))
 
@@ -208,10 +239,40 @@ def main():
         )
         print(f"Wrote {out_path.relative_to(REPO_ROOT)}: {len(out_rows)} fixed rows")
 
-    write_tab(REPO_ROOT / "normal" / "movies.json", trending_movie_row, movie_meta_defs)
-    write_tab(REPO_ROOT / "normal" / "series.json", latest_tv_row, series_meta_defs)
-    write_tab(REPO_ROOT / "normal" / "movies_us.json", trending_movie_row, movie_meta_defs_us)
-    write_tab(REPO_ROOT / "normal" / "series_us.json", latest_tv_row, series_meta_defs_us)
+    # Inject Trending TV Shows into Home fixed rows right after github-latest-tvshow
+    ttv_items = hydrated.get("tmdb-trending-tv-shows", [])
+    if ttv_items:
+        ttv_rel = "rows/tmdb-trending-tv-shows.json"
+        (REPO_ROOT / ttv_rel).write_text(
+            json.dumps({"items": ttv_items}, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        ttv_entry = {
+            "id": "tmdb-trending-tv-shows",
+            "file": ttv_rel,
+            "title": "Series en Tendencia",
+            "titleEn": "Trending TV Shows",
+            "limit": 50,
+            "poolSize": len(ttv_items),
+            "itemRotation": "none",
+            "refresh": "daily",
+            "updatedAt": sc.now_iso(),
+        }
+        conn.execute(
+            "INSERT OR REPLACE INTO row_titles (row_id, title_en, title_es, updated_at) VALUES (?, ?, ?, ?)",
+            ("tmdb-trending-tv-shows", "Trending TV Shows", "Series en Tendencia", sc.now_iso()),
+        )
+        fixed_home = [r for r in (home_data.get("rows") or []) if r.get("id") != "tmdb-trending-tv-shows"]
+        insert_idx = next((i + 1 for i, r in enumerate(fixed_home) if r.get("id") == "github-latest-tvshow"), len(fixed_home))
+        fixed_home.insert(insert_idx, ttv_entry)
+        home_data["rows"] = fixed_home
+        home_path.write_text(json.dumps(home_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Updated normal/home.json: added Series en Tendencia ({len(ttv_items)} items) after Últimas Series")
+
+    write_tab(REPO_ROOT / "normal" / "movies.json", None, movie_meta_defs)
+    write_tab(REPO_ROOT / "normal" / "series.json", None, series_meta_defs)
+    write_tab(REPO_ROOT / "normal" / "movies_us.json", None, movie_meta_defs_us)
+    write_tab(REPO_ROOT / "normal" / "series_us.json", None, series_meta_defs_us)
 
     # Also ensure kids/home.json has a rich rotating pool from kids/categories/*.json
     kids_home_path = REPO_ROOT / "kids" / "home.json"
