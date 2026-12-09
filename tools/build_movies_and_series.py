@@ -20,13 +20,14 @@ sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 
 PLATFORMS = [
-    ("netflix", "Netflix", "Netflix", "8"),
-    ("disney-plus", "Disney+", "Disney+", "337"),
-    ("hbo-max", "HBO Max", "HBO Max", "1899"),
-    ("prime-video", "Prime Video", "Prime Video", "9"),
-    ("apple-tv", "Apple TV+", "Apple TV+", "350"),
-    ("paramount-plus", "Paramount+", "Paramount+", "531"),
-    ("vix", "ViX", "ViX", "457|619"),
+    ("netflix", "Netflix", "Netflix", "8", 10),
+    ("disney-plus", "Disney+", "Disney+", "337", 10),
+    ("hbo-max", "HBO Max", "HBO Max", "1899", 10),
+    ("prime-video", "Prime Video", "Prime Video", "119", 10),
+    ("apple-tv", "Apple TV+", "Apple TV+", "350", 10),
+    ("paramount-plus", "Paramount+", "Paramount+", "531|582", 5),
+    ("universal-plus", "Universal+", "Universal+", "1889", 2),
+    ("vix", "ViX", "ViX", "457|1866", 1),
 ]
 
 
@@ -34,13 +35,16 @@ def fetch_tmdb_provider(
     tmdb_key: str,
     media_type: str,
     provider_ids: str,
+    min_votes: int = 10,
     max_items: int = 100,
     recent_days: int = 365,
 ) -> list[dict]:
     """media_type: 'movie' or 'tv'."""
     today = datetime.now(timezone.utc).date()
     since = today - timedelta(days=recent_days)
-    date_field = "primary_release_date" if media_type == "movie" else "first_air_date"
+    # Movies: released in the last 365 days; Series: aired a new episode/season in the last 365 days!
+    date_field = "primary_release_date" if media_type == "movie" else "air_date"
+    sort_by = "primary_release_date.desc" if media_type == "movie" else "popularity.desc"
     items = []
     seen = set()
     for page in range(1, 7):
@@ -52,8 +56,8 @@ def fetch_tmdb_provider(
                 "watch_region": "MX",
                 f"{date_field}.gte": since.isoformat(),
                 f"{date_field}.lte": today.isoformat(),
-                "sort_by": f"{date_field}.desc",
-                "vote_count.gte": 10 if media_type == "tv" else 15,
+                "sort_by": sort_by,
+                "vote_count.gte": min_votes,
                 "page": page,
             },
             timeout=15,
@@ -114,16 +118,16 @@ def main():
     movie_meta_defs = []
     series_meta_defs = []
 
-    for slug_key, name_es, name_en, provider_ids in PLATFORMS:
+    for slug_key, name_es, name_en, provider_ids, min_votes in PLATFORMS:
         # Movies
         m_id = f"movies-{slug_key}"
-        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, max_items=100)
+        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, min_votes=min_votes, max_items=100)
         row_dumps.append(({"id": m_id, "title": f"{name_en} Movies"}, m_raw))
         movie_meta_defs.append((m_id, f"Películas de {name_es}", f"{name_en} Movies"))
 
         # Series
         s_id = f"series-{slug_key}"
-        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, max_items=100)
+        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, min_votes=min_votes, max_items=100)
         row_dumps.append(({"id": s_id, "title": f"{name_en} Shows"}, s_raw))
         series_meta_defs.append((s_id, f"Series de {name_es}", f"{name_en} Shows"))
 
