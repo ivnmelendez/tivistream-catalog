@@ -10,67 +10,73 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-anime-movies-gems-for-you",
-      "file": "rows/normal-anime-movies-gems-for-you.json",
-      "title": "Joyas para Ti",
-      "titleEn": "Gems for You",
-      "limit": 35,
-      "poolSize": 26,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-anime-movies-action-and-adventure-movies",
-      "file": "rows/normal-anime-movies-action-and-adventure-movies.json",
-      "title": "Acción y Aventura",
-      "titleEn": "Action and Adventure Movies",
-      "limit": 35,
-      "poolSize": 27,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/action-and-adventure-movies.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-anime-movies-action-movies",
-      "file": "rows/normal-anime-movies-action-movies.json",
-      "title": "Películas de Acción",
-      "titleEn": "Action Movies",
-      "limit": 35,
-      "poolSize": 28,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/action-movies.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-anime-movies-only-on-streaming",
-      "file": "rows/normal-anime-movies-only-on-streaming.json",
-      "title": "Solo en Streaming",
-      "titleEn": "Only on Streaming",
-      "limit": 35,
-      "poolSize": 29,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-anime-movies-sci-fi-and-fantasy-movies",
-      "file": "rows/normal-anime-movies-sci-fi-and-fantasy-movies.json",
-      "title": "Ciencia Ficción y Fantasía",
-      "titleEn": "Sci-Fi & Fantasy Movies",
-      "limit": 35,
-      "poolSize": 26,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/sci-fi-and-fantasy-movies.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
+      "updatedAt": "2026-12-09T03:57:26Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "normal-anime-movies-gems-for-you",
+        "file": "rows/normal-anime-movies-gems-for-you.json",
+        "title": "Joyas para Ti",
+        "titleEn": "Gems for You",
+        "limit": 35,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:26Z"
+      },
+      {
+        "id": "normal-anime-movies-action-and-adventure-movies",
+        "file": "rows/normal-anime-movies-action-and-adventure-movies.json",
+        "title": "Acción y Aventura",
+        "titleEn": "Action and Adventure Movies",
+        "limit": 35,
+        "poolSize": 27,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/action-and-adventure-movies.json",
+        "updatedAt": "2026-12-09T03:57:26Z"
+      },
+      {
+        "id": "normal-anime-movies-action-movies",
+        "file": "rows/normal-anime-movies-action-movies.json",
+        "title": "Películas de Acción",
+        "titleEn": "Action Movies",
+        "limit": 35,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/action-movies.json",
+        "updatedAt": "2026-12-09T03:57:26Z"
+      },
+      {
+        "id": "normal-anime-movies-only-on-streaming",
+        "file": "rows/normal-anime-movies-only-on-streaming.json",
+        "title": "Solo en Streaming",
+        "titleEn": "Only on Streaming",
+        "limit": 35,
+        "poolSize": 29,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/only-on-streaming.json",
+        "updatedAt": "2026-12-09T03:57:26Z"
+      },
+      {
+        "id": "normal-anime-movies-sci-fi-and-fantasy-movies",
+        "file": "rows/normal-anime-movies-sci-fi-and-fantasy-movies.json",
+        "title": "Ciencia Ficción y Fantasía",
+        "titleEn": "Sci-Fi & Fantasy Movies",
+        "limit": 35,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/anime/sci-fi-and-fantasy-movies.json",
+        "updatedAt": "2026-12-09T03:57:26Z"
+      }
+    ]
+  }
 }

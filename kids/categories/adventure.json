@@ -1,52 +1,57 @@
 {
-  "rows": [
-    {
-      "id": "kids-adventure-movies-animated",
-      "file": "rows/kids-adventure-movies-animated.json",
-      "title": "Animación",
-      "titleEn": "Animated",
-      "limit": 35,
-      "poolSize": 32,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/animated.json",
-      "updatedAt": "2026-12-09T03:51:56Z"
-    },
-    {
-      "id": "kids-adventure-movies-fantasy",
-      "file": "rows/kids-adventure-movies-fantasy.json",
-      "title": "Fantasía",
-      "titleEn": "Fantasy",
-      "limit": 35,
-      "poolSize": 23,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/fantasy.json",
-      "updatedAt": "2026-12-09T03:51:56Z"
-    },
-    {
-      "id": "kids-adventure-movies-funny",
-      "file": "rows/kids-adventure-movies-funny.json",
-      "title": "Divertidas",
-      "titleEn": "Funny",
-      "limit": 35,
-      "poolSize": 33,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/funny.json",
-      "updatedAt": "2026-12-09T03:51:56Z"
-    },
-    {
-      "id": "kids-adventure-movies-watch-with-the-family",
-      "file": "rows/kids-adventure-movies-watch-with-the-family.json",
-      "title": "Para Ver en Familia",
-      "titleEn": "Watch with the Family",
-      "limit": 35,
-      "poolSize": 28,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/watch-with-the-family.json",
-      "updatedAt": "2026-12-09T03:51:56Z"
-    }
-  ]
+  "rows": [],
+  "pool": {
+    "slots": 4,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-adventure-movies-animated",
+        "file": "rows/kids-adventure-movies-animated.json",
+        "title": "Animación",
+        "titleEn": "Animated",
+        "limit": 35,
+        "poolSize": 32,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/animated.json",
+        "updatedAt": "2026-12-09T03:57:50Z"
+      },
+      {
+        "id": "kids-adventure-movies-fantasy",
+        "file": "rows/kids-adventure-movies-fantasy.json",
+        "title": "Fantasía",
+        "titleEn": "Fantasy",
+        "limit": 35,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/fantasy.json",
+        "updatedAt": "2026-12-09T03:57:50Z"
+      },
+      {
+        "id": "kids-adventure-movies-funny",
+        "file": "rows/kids-adventure-movies-funny.json",
+        "title": "Divertidas",
+        "titleEn": "Funny",
+        "limit": 35,
+        "poolSize": 33,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/funny.json",
+        "updatedAt": "2026-12-09T03:57:50Z"
+      },
+      {
+        "id": "kids-adventure-movies-watch-with-the-family",
+        "file": "rows/kids-adventure-movies-watch-with-the-family.json",
+        "title": "Para Ver en Familia",
+        "titleEn": "Watch with the Family",
+        "limit": 35,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/adventure/watch-with-the-family.json",
+        "updatedAt": "2026-12-09T03:57:50Z"
+      }
+    ]
+  }
 }

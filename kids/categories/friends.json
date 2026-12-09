@@ -1,64 +1,69 @@
 {
-  "rows": [
-    {
-      "id": "kids-friends-shows-adventures",
-      "file": "rows/kids-friends-shows-adventures.json",
-      "title": "Series de Aventura",
-      "titleEn": "Adventure TV",
-      "limit": 35,
-      "poolSize": 24,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/adventures.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-friends-shows-animated",
-      "file": "rows/kids-friends-shows-animated.json",
-      "title": "Series Animadas",
-      "titleEn": "Animated TV",
-      "limit": 35,
-      "poolSize": 39,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/animated.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-friends-shows-funny",
-      "file": "rows/kids-friends-shows-funny.json",
-      "title": "Series Divertidas",
-      "titleEn": "Funny TV",
-      "limit": 35,
-      "poolSize": 39,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/funny.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-friends-shows-girls-take-the-lead",
-      "file": "rows/kids-friends-shows-girls-take-the-lead.json",
-      "title": "Series con Chicas al Mando",
-      "titleEn": "Girls Take the Lead TV",
-      "limit": 35,
-      "poolSize": 21,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/girls-take-the-lead.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-friends-movies-we-think-you-ll-love-these",
-      "file": "rows/kids-friends-movies-we-think-you-ll-love-these.json",
-      "title": "Películas Que Te Encantarán",
-      "titleEn": "We Think You'll Love These Movies",
-      "limit": 35,
-      "poolSize": 37,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/friends/we-think-you-ll-love-these.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    }
-  ]
+  "rows": [],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-friends-shows-adventures",
+        "file": "rows/kids-friends-shows-adventures.json",
+        "title": "Series de Aventura",
+        "titleEn": "Adventure TV",
+        "limit": 35,
+        "poolSize": 24,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/adventures.json",
+        "updatedAt": "2026-12-09T03:57:56Z"
+      },
+      {
+        "id": "kids-friends-shows-animated",
+        "file": "rows/kids-friends-shows-animated.json",
+        "title": "Series Animadas",
+        "titleEn": "Animated TV",
+        "limit": 35,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/animated.json",
+        "updatedAt": "2026-12-09T03:57:56Z"
+      },
+      {
+        "id": "kids-friends-shows-funny",
+        "file": "rows/kids-friends-shows-funny.json",
+        "title": "Series Divertidas",
+        "titleEn": "Funny TV",
+        "limit": 35,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/funny.json",
+        "updatedAt": "2026-12-09T03:57:56Z"
+      },
+      {
+        "id": "kids-friends-shows-girls-take-the-lead",
+        "file": "rows/kids-friends-shows-girls-take-the-lead.json",
+        "title": "Series con Chicas al Mando",
+        "titleEn": "Girls Take the Lead TV",
+        "limit": 35,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/girls-take-the-lead.json",
+        "updatedAt": "2026-12-09T03:57:56Z"
+      },
+      {
+        "id": "kids-friends-movies-we-think-you-ll-love-these",
+        "file": "rows/kids-friends-movies-we-think-you-ll-love-these.json",
+        "title": "Películas Que Te Encantarán",
+        "titleEn": "We Think You'll Love These Movies",
+        "limit": 35,
+        "poolSize": 37,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/friends/we-think-you-ll-love-these.json",
+        "updatedAt": "2026-12-09T03:57:56Z"
+      }
+    ]
+  }
 }

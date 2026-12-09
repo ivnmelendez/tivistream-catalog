@@ -10,31 +10,37 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/fantasy/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
-    },
-    {
-      "id": "kids-fantasy-shows-animated",
-      "file": "rows/kids-fantasy-shows-animated.json",
-      "title": "Series Animadas",
-      "titleEn": "Animated TV",
-      "limit": 35,
-      "poolSize": 45,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/fantasy/animated.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
-    },
-    {
-      "id": "kids-fantasy-movies-watch-with-the-family",
-      "file": "rows/kids-fantasy-movies-watch-with-the-family.json",
-      "title": "Películas para Ver en Familia",
-      "titleEn": "Watch with the Family Movies",
-      "limit": 35,
-      "poolSize": 38,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/fantasy/watch-with-the-family.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
+      "updatedAt": "2026-12-09T03:57:54Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 2,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-fantasy-shows-animated",
+        "file": "rows/kids-fantasy-shows-animated.json",
+        "title": "Series Animadas",
+        "titleEn": "Animated TV",
+        "limit": 35,
+        "poolSize": 45,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/fantasy/animated.json",
+        "updatedAt": "2026-12-09T03:57:54Z"
+      },
+      {
+        "id": "kids-fantasy-movies-watch-with-the-family",
+        "file": "rows/kids-fantasy-movies-watch-with-the-family.json",
+        "title": "Películas para Ver en Familia",
+        "titleEn": "Watch with the Family Movies",
+        "limit": 35,
+        "poolSize": 38,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/fantasy/watch-with-the-family.json",
+        "updatedAt": "2026-12-09T03:57:54Z"
+      }
+    ]
+  }
 }

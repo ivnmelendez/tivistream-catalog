@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T03:51:57Z"
+      "updatedAt": "2026-12-09T03:57:50Z"
     },
     {
       "id": "kids-animal-time-movies-popular",
@@ -22,19 +22,25 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/popular.json",
-      "updatedAt": "2026-12-09T03:51:57Z"
-    },
-    {
-      "id": "kids-animal-time-movies-we-think-you-ll-love-these",
-      "file": "rows/kids-animal-time-movies-we-think-you-ll-love-these.json",
-      "title": "Creemos Que Te Encantarán",
-      "titleEn": "We Think You'll Love These",
-      "limit": 35,
-      "poolSize": 33,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/we-think-you-ll-love-these.json",
-      "updatedAt": "2026-12-09T03:51:57Z"
+      "updatedAt": "2026-12-09T03:57:50Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 1,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-animal-time-movies-we-think-you-ll-love-these",
+        "file": "rows/kids-animal-time-movies-we-think-you-ll-love-these.json",
+        "title": "Creemos Que Te Encantarán",
+        "titleEn": "We Think You'll Love These",
+        "limit": 35,
+        "poolSize": 33,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/we-think-you-ll-love-these.json",
+        "updatedAt": "2026-12-09T03:57:50Z"
+      }
+    ]
+  }
 }

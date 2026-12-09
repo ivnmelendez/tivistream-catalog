@@ -1,16 +1,21 @@
 {
-  "rows": [
-    {
-      "id": "kids-nature-movies-gems-for-you",
-      "file": "rows/kids-nature-movies-gems-for-you.json",
-      "title": "Joyas de Cine para Ti",
-      "titleEn": "Gems for You Movies",
-      "limit": 35,
-      "poolSize": 27,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/nature/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    }
-  ]
+  "rows": [],
+  "pool": {
+    "slots": 1,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-nature-movies-gems-for-you",
+        "file": "rows/kids-nature-movies-gems-for-you.json",
+        "title": "Joyas de Cine para Ti",
+        "titleEn": "Gems for You Movies",
+        "limit": 35,
+        "poolSize": 27,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/nature/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      }
+    ]
+  }
 }

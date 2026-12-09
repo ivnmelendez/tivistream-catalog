@@ -10,43 +10,49 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-canadian-movies-gems-for-you",
-      "file": "rows/normal-canadian-movies-gems-for-you.json",
-      "title": "Joyas para Ti",
-      "titleEn": "Gems for You",
-      "limit": 35,
-      "poolSize": 25,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-canadian-movies-comedy-movies",
-      "file": "rows/normal-canadian-movies-comedy-movies.json",
-      "title": "Películas de Comedia",
-      "titleEn": "Comedy Movies",
-      "limit": 35,
-      "poolSize": 24,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/comedy-movies.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
-    },
-    {
-      "id": "normal-canadian-movies-drama-movies",
-      "file": "rows/normal-canadian-movies-drama-movies.json",
-      "title": "Películas de Drama",
-      "titleEn": "Drama Movies",
-      "limit": 35,
-      "poolSize": 29,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/drama-movies.json",
-      "updatedAt": "2026-12-09T03:51:34Z"
+      "updatedAt": "2026-12-09T03:57:27Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 3,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "normal-canadian-movies-gems-for-you",
+        "file": "rows/normal-canadian-movies-gems-for-you.json",
+        "title": "Joyas para Ti",
+        "titleEn": "Gems for You",
+        "limit": 35,
+        "poolSize": 25,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:27Z"
+      },
+      {
+        "id": "normal-canadian-movies-comedy-movies",
+        "file": "rows/normal-canadian-movies-comedy-movies.json",
+        "title": "Películas de Comedia",
+        "titleEn": "Comedy Movies",
+        "limit": 35,
+        "poolSize": 24,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/comedy-movies.json",
+        "updatedAt": "2026-12-09T03:57:27Z"
+      },
+      {
+        "id": "normal-canadian-movies-drama-movies",
+        "file": "rows/normal-canadian-movies-drama-movies.json",
+        "title": "Películas de Drama",
+        "titleEn": "Drama Movies",
+        "limit": 35,
+        "poolSize": 29,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/drama-movies.json",
+        "updatedAt": "2026-12-09T03:57:27Z"
+      }
+    ]
+  }
 }

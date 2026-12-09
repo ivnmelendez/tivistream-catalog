@@ -10,19 +10,25 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/singing-and-dancing/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T03:52:06Z"
-    },
-    {
-      "id": "kids-singing-and-dancing-shows-watch-with-the-family",
-      "file": "rows/kids-singing-and-dancing-shows-watch-with-the-family.json",
-      "title": "Series para Ver en Familia",
-      "titleEn": "Watch with the Family TV",
-      "limit": 35,
-      "poolSize": 26,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/singing-and-dancing/watch-with-the-family.json",
-      "updatedAt": "2026-12-09T03:52:06Z"
+      "updatedAt": "2026-12-09T03:58:00Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 1,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-singing-and-dancing-shows-watch-with-the-family",
+        "file": "rows/kids-singing-and-dancing-shows-watch-with-the-family.json",
+        "title": "Series para Ver en Familia",
+        "titleEn": "Watch with the Family TV",
+        "limit": 35,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/singing-and-dancing/watch-with-the-family.json",
+        "updatedAt": "2026-12-09T03:58:00Z"
+      }
+    ]
+  }
 }

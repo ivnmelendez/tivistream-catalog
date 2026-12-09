@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
+      "updatedAt": "2026-12-09T03:57:59Z"
     },
     {
       "id": "kids-lol-movies-popular",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/popular.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
+      "updatedAt": "2026-12-09T03:57:59Z"
     },
     {
       "id": "kids-lol-shows-popular",
@@ -34,139 +34,145 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/popular.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-animals",
-      "file": "rows/kids-lol-movies-animals.json",
-      "title": "Animales",
-      "titleEn": "Animals",
-      "limit": 35,
-      "poolSize": 35,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/animals.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-shows-animated",
-      "file": "rows/kids-lol-shows-animated.json",
-      "title": "Series Animadas",
-      "titleEn": "Animated TV",
-      "limit": 35,
-      "poolSize": 38,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/animated.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-shows-endless-adventures",
-      "file": "rows/kids-lol-shows-endless-adventures.json",
-      "title": "Aventuras Sin Fin",
-      "titleEn": "Endless Adventures",
-      "limit": 35,
-      "poolSize": 20,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/endless-adventures.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-feel-good",
-      "file": "rows/kids-lol-movies-feel-good.json",
-      "title": "Películas para Sentirse Bien",
-      "titleEn": "Feel Good Movies",
-      "limit": 35,
-      "poolSize": 23,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/feel-good.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-shows-feel-good",
-      "file": "rows/kids-lol-shows-feel-good.json",
-      "title": "Series para Sentirse Bien",
-      "titleEn": "Feel Good TV",
-      "limit": 35,
-      "poolSize": 22,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/feel-good.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-funny",
-      "file": "rows/kids-lol-movies-funny.json",
-      "title": "Películas Divertidas",
-      "titleEn": "Funny Movies",
-      "limit": 35,
-      "poolSize": 21,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/funny.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-shows-gems-for-you",
-      "file": "rows/kids-lol-shows-gems-for-you.json",
-      "title": "Joyas en Series para Ti",
-      "titleEn": "Gems for You TV",
-      "limit": 35,
-      "poolSize": 24,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-girls-take-the-lead",
-      "file": "rows/kids-lol-movies-girls-take-the-lead.json",
-      "title": "Películas con Chicas al Mando",
-      "titleEn": "Girls Take the Lead Movies",
-      "limit": 35,
-      "poolSize": 20,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/girls-take-the-lead.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-watch-with-the-family",
-      "file": "rows/kids-lol-movies-watch-with-the-family.json",
-      "title": "Películas para Ver en Familia",
-      "titleEn": "Watch with the Family Movies",
-      "limit": 35,
-      "poolSize": 23,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/watch-with-the-family.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-shows-watch-with-the-family",
-      "file": "rows/kids-lol-shows-watch-with-the-family.json",
-      "title": "Series para Ver en Familia",
-      "titleEn": "Watch with the Family TV",
-      "limit": 35,
-      "poolSize": 21,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/watch-with-the-family.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
-    },
-    {
-      "id": "kids-lol-movies-we-think-you-ll-love-these",
-      "file": "rows/kids-lol-movies-we-think-you-ll-love-these.json",
-      "title": "Películas Que Te Encantarán",
-      "titleEn": "We Think You'll Love These Movies",
-      "limit": 35,
-      "poolSize": 22,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/we-think-you-ll-love-these.json",
-      "updatedAt": "2026-12-09T03:52:05Z"
+      "updatedAt": "2026-12-09T03:57:59Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 11,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-lol-movies-animals",
+        "file": "rows/kids-lol-movies-animals.json",
+        "title": "Animales",
+        "titleEn": "Animals",
+        "limit": 35,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/animals.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-shows-animated",
+        "file": "rows/kids-lol-shows-animated.json",
+        "title": "Series Animadas",
+        "titleEn": "Animated TV",
+        "limit": 35,
+        "poolSize": 38,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/animated.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-shows-endless-adventures",
+        "file": "rows/kids-lol-shows-endless-adventures.json",
+        "title": "Aventuras Sin Fin",
+        "titleEn": "Endless Adventures",
+        "limit": 35,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/endless-adventures.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-movies-feel-good",
+        "file": "rows/kids-lol-movies-feel-good.json",
+        "title": "Películas para Sentirse Bien",
+        "titleEn": "Feel Good Movies",
+        "limit": 35,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/feel-good.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-shows-feel-good",
+        "file": "rows/kids-lol-shows-feel-good.json",
+        "title": "Series para Sentirse Bien",
+        "titleEn": "Feel Good TV",
+        "limit": 35,
+        "poolSize": 22,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/feel-good.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-movies-funny",
+        "file": "rows/kids-lol-movies-funny.json",
+        "title": "Películas Divertidas",
+        "titleEn": "Funny Movies",
+        "limit": 35,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/funny.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-shows-gems-for-you",
+        "file": "rows/kids-lol-shows-gems-for-you.json",
+        "title": "Joyas en Series para Ti",
+        "titleEn": "Gems for You TV",
+        "limit": 35,
+        "poolSize": 24,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-movies-girls-take-the-lead",
+        "file": "rows/kids-lol-movies-girls-take-the-lead.json",
+        "title": "Películas con Chicas al Mando",
+        "titleEn": "Girls Take the Lead Movies",
+        "limit": 35,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/girls-take-the-lead.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-movies-watch-with-the-family",
+        "file": "rows/kids-lol-movies-watch-with-the-family.json",
+        "title": "Películas para Ver en Familia",
+        "titleEn": "Watch with the Family Movies",
+        "limit": 35,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/watch-with-the-family.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-shows-watch-with-the-family",
+        "file": "rows/kids-lol-shows-watch-with-the-family.json",
+        "title": "Series para Ver en Familia",
+        "titleEn": "Watch with the Family TV",
+        "limit": 35,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/lol/watch-with-the-family.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      },
+      {
+        "id": "kids-lol-movies-we-think-you-ll-love-these",
+        "file": "rows/kids-lol-movies-we-think-you-ll-love-these.json",
+        "title": "Películas Que Te Encantarán",
+        "titleEn": "We Think You'll Love These Movies",
+        "limit": 35,
+        "poolSize": 22,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/lol/we-think-you-ll-love-these.json",
+        "updatedAt": "2026-12-09T03:57:59Z"
+      }
+    ]
+  }
 }

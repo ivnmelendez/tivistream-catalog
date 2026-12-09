@@ -1,76 +1,81 @@
 {
-  "rows": [
-    {
-      "id": "kids-christmas-movies-top-rated-kids-christmas-movies",
-      "file": "rows/kids-christmas-movies-top-rated-kids-christmas-movies.json",
-      "title": "Mejor Calificadas de Navidad Infantil",
-      "titleEn": "Top-Rated Kids Christmas Movies",
-      "limit": 35,
-      "poolSize": 20,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/top-rated-kids-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    },
-    {
-      "id": "kids-christmas-movies-animated-christmas-movies",
-      "file": "rows/kids-christmas-movies-animated-christmas-movies.json",
-      "title": "Películas Animadas de Navidad",
-      "titleEn": "Animated Christmas Movies",
-      "limit": 35,
-      "poolSize": 21,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/animated-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    },
-    {
-      "id": "kids-christmas-movies-santa-elves-and-reindeer",
-      "file": "rows/kids-christmas-movies-santa-elves-and-reindeer.json",
-      "title": "Santa, Duendes y Renos",
-      "titleEn": "Santa, Elves & Reindeer",
-      "limit": 35,
-      "poolSize": 24,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/santa-elves-and-reindeer.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    },
-    {
-      "id": "kids-christmas-movies-christmas-for-little-ones",
-      "file": "rows/kids-christmas-movies-christmas-for-little-ones.json",
-      "title": "Navidad para los Pequeños",
-      "titleEn": "Christmas for Little Ones",
-      "limit": 35,
-      "poolSize": 22,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/christmas-for-little-ones.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    },
-    {
-      "id": "kids-christmas-movies-new-kids-christmas-movies",
-      "file": "rows/kids-christmas-movies-new-kids-christmas-movies.json",
-      "title": "Nuevas de Navidad para Niños",
-      "titleEn": "New Kids Christmas Movies",
-      "limit": 35,
-      "poolSize": 21,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/new-kids-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    },
-    {
-      "id": "kids-christmas-movies-more-christmas-fun-for-kids",
-      "file": "rows/kids-christmas-movies-more-christmas-fun-for-kids.json",
-      "title": "Más Diversión Navideña para Niños",
-      "titleEn": "More Christmas Fun for Kids",
-      "limit": 35,
-      "poolSize": 25,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/more-christmas-fun-for-kids.json",
-      "updatedAt": "2026-12-09T03:51:55Z"
-    }
-  ]
+  "rows": [],
+  "pool": {
+    "slots": 6,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-christmas-movies-top-rated-kids-christmas-movies",
+        "file": "rows/kids-christmas-movies-top-rated-kids-christmas-movies.json",
+        "title": "Mejor Calificadas de Navidad Infantil",
+        "titleEn": "Top-Rated Kids Christmas Movies",
+        "limit": 35,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/top-rated-kids-christmas-movies.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      },
+      {
+        "id": "kids-christmas-movies-animated-christmas-movies",
+        "file": "rows/kids-christmas-movies-animated-christmas-movies.json",
+        "title": "Películas Animadas de Navidad",
+        "titleEn": "Animated Christmas Movies",
+        "limit": 35,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/animated-christmas-movies.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      },
+      {
+        "id": "kids-christmas-movies-santa-elves-and-reindeer",
+        "file": "rows/kids-christmas-movies-santa-elves-and-reindeer.json",
+        "title": "Santa, Duendes y Renos",
+        "titleEn": "Santa, Elves & Reindeer",
+        "limit": 35,
+        "poolSize": 24,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/santa-elves-and-reindeer.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      },
+      {
+        "id": "kids-christmas-movies-christmas-for-little-ones",
+        "file": "rows/kids-christmas-movies-christmas-for-little-ones.json",
+        "title": "Navidad para los Pequeños",
+        "titleEn": "Christmas for Little Ones",
+        "limit": 35,
+        "poolSize": 22,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/christmas-for-little-ones.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      },
+      {
+        "id": "kids-christmas-movies-new-kids-christmas-movies",
+        "file": "rows/kids-christmas-movies-new-kids-christmas-movies.json",
+        "title": "Nuevas de Navidad para Niños",
+        "titleEn": "New Kids Christmas Movies",
+        "limit": 35,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/new-kids-christmas-movies.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      },
+      {
+        "id": "kids-christmas-movies-more-christmas-fun-for-kids",
+        "file": "rows/kids-christmas-movies-more-christmas-fun-for-kids.json",
+        "title": "Más Diversión Navideña para Niños",
+        "titleEn": "More Christmas Fun for Kids",
+        "limit": 35,
+        "poolSize": 25,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/christmas/more-christmas-fun-for-kids.json",
+        "updatedAt": "2026-12-09T03:57:48Z"
+      }
+    ]
+  }
 }

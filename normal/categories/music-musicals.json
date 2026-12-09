@@ -10,91 +10,97 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-gems-for-you",
-      "file": "rows/normal-music-and-musicals-movies-gems-for-you.json",
-      "title": "Joyas para Ti",
-      "titleEn": "Gems for You",
-      "limit": 35,
-      "poolSize": 36,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-comedy-movies",
-      "file": "rows/normal-music-and-musicals-movies-comedy-movies.json",
-      "title": "Películas de Comedia",
-      "titleEn": "Comedy Movies",
-      "limit": 35,
-      "poolSize": 36,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/comedy-movies.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-critically-acclaimed-movies",
-      "file": "rows/normal-music-and-musicals-movies-critically-acclaimed-movies.json",
-      "title": "Aclamadas por la Crítica",
-      "titleEn": "Critically Acclaimed",
-      "limit": 35,
-      "poolSize": 44,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/critically-acclaimed-movies.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-documentaries",
-      "file": "rows/normal-music-and-musicals-movies-documentaries.json",
-      "title": "Documentales",
-      "titleEn": "Documentaries",
-      "limit": 35,
-      "poolSize": 37,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/documentaries.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-drama-movies",
-      "file": "rows/normal-music-and-musicals-movies-drama-movies.json",
-      "title": "Películas de Drama",
-      "titleEn": "Drama Movies",
-      "limit": 35,
-      "poolSize": 44,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/drama-movies.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-international-tv-shows",
-      "file": "rows/normal-music-and-musicals-movies-international-tv-shows.json",
-      "title": "Series Internacionales",
-      "titleEn": "International TV Shows",
-      "limit": 35,
-      "poolSize": 35,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/international-tv-shows.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
-    },
-    {
-      "id": "normal-music-and-musicals-movies-only-on-streaming",
-      "file": "rows/normal-music-and-musicals-movies-only-on-streaming.json",
-      "title": "Solo en Streaming",
-      "titleEn": "Only on Streaming",
-      "limit": 35,
-      "poolSize": 35,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:51:49Z"
+      "updatedAt": "2026-12-09T03:57:42Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 7,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "normal-music-and-musicals-movies-gems-for-you",
+        "file": "rows/normal-music-and-musicals-movies-gems-for-you.json",
+        "title": "Joyas para Ti",
+        "titleEn": "Gems for You",
+        "limit": 35,
+        "poolSize": 36,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-comedy-movies",
+        "file": "rows/normal-music-and-musicals-movies-comedy-movies.json",
+        "title": "Películas de Comedia",
+        "titleEn": "Comedy Movies",
+        "limit": 35,
+        "poolSize": 36,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/comedy-movies.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-critically-acclaimed-movies",
+        "file": "rows/normal-music-and-musicals-movies-critically-acclaimed-movies.json",
+        "title": "Aclamadas por la Crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 35,
+        "poolSize": 44,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/critically-acclaimed-movies.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-documentaries",
+        "file": "rows/normal-music-and-musicals-movies-documentaries.json",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
+        "limit": 35,
+        "poolSize": 37,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/documentaries.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-drama-movies",
+        "file": "rows/normal-music-and-musicals-movies-drama-movies.json",
+        "title": "Películas de Drama",
+        "titleEn": "Drama Movies",
+        "limit": 35,
+        "poolSize": 44,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/drama-movies.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-international-tv-shows",
+        "file": "rows/normal-music-and-musicals-movies-international-tv-shows.json",
+        "title": "Series Internacionales",
+        "titleEn": "International TV Shows",
+        "limit": 35,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/international-tv-shows.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      },
+      {
+        "id": "normal-music-and-musicals-movies-only-on-streaming",
+        "file": "rows/normal-music-and-musicals-movies-only-on-streaming.json",
+        "title": "Solo en Streaming",
+        "titleEn": "Only on Streaming",
+        "limit": 35,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/only-on-streaming.json",
+        "updatedAt": "2026-12-09T03:57:42Z"
+      }
+    ]
+  }
 }

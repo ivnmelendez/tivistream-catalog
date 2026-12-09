@@ -1,40 +1,45 @@
 {
-  "rows": [
-    {
-      "id": "kids-feel-good-shows-animated",
-      "file": "rows/kids-feel-good-shows-animated.json",
-      "title": "Series Animadas",
-      "titleEn": "Animated TV",
-      "limit": 35,
-      "poolSize": 35,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/feel-good/animated.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
-    },
-    {
-      "id": "kids-feel-good-movies-only-on-streaming",
-      "file": "rows/kids-feel-good-movies-only-on-streaming.json",
-      "title": "Películas Solo en Streaming",
-      "titleEn": "Only on Streaming Movies",
-      "limit": 35,
-      "poolSize": 23,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/feel-good/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
-    },
-    {
-      "id": "kids-feel-good-movies-we-think-you-ll-love-these",
-      "file": "rows/kids-feel-good-movies-we-think-you-ll-love-these.json",
-      "title": "Películas Que Te Encantarán",
-      "titleEn": "We Think You'll Love These Movies",
-      "limit": 35,
-      "poolSize": 26,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/feel-good/we-think-you-ll-love-these.json",
-      "updatedAt": "2026-12-09T03:52:01Z"
-    }
-  ]
+  "rows": [],
+  "pool": {
+    "slots": 3,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-feel-good-shows-animated",
+        "file": "rows/kids-feel-good-shows-animated.json",
+        "title": "Series Animadas",
+        "titleEn": "Animated TV",
+        "limit": 35,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/feel-good/animated.json",
+        "updatedAt": "2026-12-09T03:57:55Z"
+      },
+      {
+        "id": "kids-feel-good-movies-only-on-streaming",
+        "file": "rows/kids-feel-good-movies-only-on-streaming.json",
+        "title": "Películas Solo en Streaming",
+        "titleEn": "Only on Streaming Movies",
+        "limit": 35,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/feel-good/only-on-streaming.json",
+        "updatedAt": "2026-12-09T03:57:55Z"
+      },
+      {
+        "id": "kids-feel-good-movies-we-think-you-ll-love-these",
+        "file": "rows/kids-feel-good-movies-we-think-you-ll-love-these.json",
+        "title": "Películas Que Te Encantarán",
+        "titleEn": "We Think You'll Love These Movies",
+        "limit": 35,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/feel-good/we-think-you-ll-love-these.json",
+        "updatedAt": "2026-12-09T03:57:55Z"
+      }
+    ]
+  }
 }

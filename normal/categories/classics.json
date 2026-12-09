@@ -10,19 +10,25 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/classics/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:51:35Z"
-    },
-    {
-      "id": "normal-classics-movies-gems-for-you",
-      "file": "rows/normal-classics-movies-gems-for-you.json",
-      "title": "Joyas para Ti",
-      "titleEn": "Gems for You",
-      "limit": 35,
-      "poolSize": 58,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/classics/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:51:35Z"
+      "updatedAt": "2026-12-09T03:57:28Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 1,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "normal-classics-movies-gems-for-you",
+        "file": "rows/normal-classics-movies-gems-for-you.json",
+        "title": "Joyas para Ti",
+        "titleEn": "Gems for You",
+        "limit": 35,
+        "poolSize": 58,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/classics/gems-for-you.json",
+        "updatedAt": "2026-12-09T03:57:28Z"
+      }
+    ]
+  }
 }

@@ -10,31 +10,37 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/girls-take-the-lead/popular.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-girls-take-the-lead-movies-animated",
-      "file": "rows/kids-girls-take-the-lead-movies-animated.json",
-      "title": "Películas Animadas",
-      "titleEn": "Animated Movies",
-      "limit": 35,
-      "poolSize": 36,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/girls-take-the-lead/animated.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
-    },
-    {
-      "id": "kids-girls-take-the-lead-shows-animated",
-      "file": "rows/kids-girls-take-the-lead-shows-animated.json",
-      "title": "Series Animadas",
-      "titleEn": "Animated TV",
-      "limit": 35,
-      "poolSize": 39,
-      "itemRotation": "daily",
-      "refresh": "manual",
-      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/girls-take-the-lead/animated.json",
-      "updatedAt": "2026-12-09T03:52:03Z"
+      "updatedAt": "2026-12-09T03:57:57Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 2,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "kids-girls-take-the-lead-movies-animated",
+        "file": "rows/kids-girls-take-the-lead-movies-animated.json",
+        "title": "Películas Animadas",
+        "titleEn": "Animated Movies",
+        "limit": 35,
+        "poolSize": 36,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/girls-take-the-lead/animated.json",
+        "updatedAt": "2026-12-09T03:57:57Z"
+      },
+      {
+        "id": "kids-girls-take-the-lead-shows-animated",
+        "file": "rows/kids-girls-take-the-lead-shows-animated.json",
+        "title": "Series Animadas",
+        "titleEn": "Animated TV",
+        "limit": 35,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "manual",
+        "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/girls-take-the-lead/animated.json",
+        "updatedAt": "2026-12-09T03:57:57Z"
+      }
+    ]
+  }
 }
