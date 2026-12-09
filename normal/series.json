@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "id": "github-latest-tvshow",
+      "file": "rows/github-latest-tvshow.json",
+      "title": "Últimas Series",
+      "titleEn": "Latest TV Shows",
+      "limit": 50,
+      "poolSize": 120,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/latest-tv-shows.json",
+      "updatedAt": "2026-12-09T02:59:29Z"
+    },
+    {
+      "id": "bingeworthy-tv",
+      "file": "rows/bingeworthy-tv.json",
+      "title": "Series para Maratonear",
+      "titleEn": "Bingeworthy TV",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/bingeworthy-tv.json",
+      "updatedAt": "2026-12-09T02:59:29Z"
+    },
+    {
+      "id": "true-crime-docs-series",
+      "file": "rows/true-crime-docs-series.json",
+      "title": "Series de crímenes reales",
+      "titleEn": "True Crime Shows",
+      "limit": 35,
+      "poolSize": 42,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/true-crime-docs-series.json",
+      "updatedAt": "2026-12-09T02:59:29Z"
+    },
+    {
+      "id": "british-crime-drama",
+      "file": "rows/british-crime-drama.json",
+      "title": "Crimen y Drama Británico",
+      "titleEn": "British Crime & Drama",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/british-crime-drama.json",
+      "updatedAt": "2026-12-09T02:59:29Z"
+    },
+    {
+      "id": "the-best-of-british-comedy-tv-shows",
+      "file": "rows/the-best-of-british-comedy-tv-shows.json",
+      "title": "Televisión de comedia británica",
+      "titleEn": "British Comedy TV",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/the-best-of-british-comedy-tv-shows.json",
+      "updatedAt": "2026-12-09T02:59:29Z"
+    }
+  ]
+}
