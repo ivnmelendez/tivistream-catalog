@@ -138,8 +138,11 @@ def init_db() -> sqlite3.Connection:
         )
         """
     )
-    # One-time cleanup: evict any cached series that missed ES metadata due to old 'series' vs 'tv' bug
-    conn.execute("DELETE FROM tmdb_cache WHERE media_type = 'series' AND (meta_json NOT LIKE '%\"description\"%' OR meta_json IS NULL)")
+    # One-time cleanup: evict any cached series that missed ES metadata (had "description": null from old 'series' vs 'tv' bug)
+    conn.execute(
+        "DELETE FROM tmdb_cache WHERE media_type = 'series' "
+        "AND (meta_json IS NULL OR meta_json LIKE '%\"description\": null%' OR meta_json NOT LIKE '%\"description\"%')"
+    )
     conn.commit()
     return conn
 
