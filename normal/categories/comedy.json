@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "id": "normal-comedy-movies-today-s-top-picks-for-you",
+      "file": "rows/normal-comedy-movies-today-s-top-picks-for-you.json",
+      "title": "Today's Top Picks for You",
+      "titleEn": "Today's Top Picks for You",
+      "limit": 35,
+      "poolSize": 43,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/today-s-top-picks-for-you.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-gems-for-you",
+      "file": "rows/normal-comedy-movies-gems-for-you.json",
+      "title": "Gems for You",
+      "titleEn": "Gems for You",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/gems-for-you.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-90-minute-films",
+      "file": "rows/normal-comedy-movies-90-minute-films.json",
+      "title": "90-Minute Films",
+      "titleEn": "90-Minute Films",
+      "limit": 35,
+      "poolSize": 61,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/90-minute-films.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-action-comedies",
+      "file": "rows/normal-comedy-movies-action-comedies.json",
+      "title": "Action Comedies",
+      "titleEn": "Action Comedies",
+      "limit": 35,
+      "poolSize": 43,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/action-comedies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-action-movies",
+      "file": "rows/normal-comedy-movies-action-movies.json",
+      "title": "Action Movies",
+      "titleEn": "Action Movies",
+      "limit": 35,
+      "poolSize": 41,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/action-movies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-asian-movies",
+      "file": "rows/normal-comedy-movies-asian-movies.json",
+      "title": "Asian Movies",
+      "titleEn": "Asian Movies",
+      "limit": 35,
+      "poolSize": 40,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/asian-movies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-automatic-mood-boosters",
+      "file": "rows/normal-comedy-movies-automatic-mood-boosters.json",
+      "title": "Automatic Mood Boosters",
+      "titleEn": "Automatic Mood Boosters",
+      "limit": 35,
+      "poolSize": 48,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/automatic-mood-boosters.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-children-and-family-movies",
+      "file": "rows/normal-comedy-movies-children-and-family-movies.json",
+      "title": "Children & Family Movies",
+      "titleEn": "Children & Family Movies",
+      "limit": 35,
+      "poolSize": 35,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/children-and-family-movies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-comedies",
+      "file": "rows/normal-comedy-movies-comedies.json",
+      "title": "Comedies",
+      "titleEn": "Comedies",
+      "limit": 35,
+      "poolSize": 50,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/comedies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    },
+    {
+      "id": "normal-comedy-movies-comedy-blockbuster-movies",
+      "file": "rows/normal-comedy-movies-comedy-blockbuster-movies.json",
+      "title": "Comedy Blockbuster Movies",
+      "titleEn": "Comedy Blockbuster Movies",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/comedies/comedy-blockbuster-movies.json",
+      "updatedAt": "2026-12-09T02:19:18Z"
+    }
+  ]
+}

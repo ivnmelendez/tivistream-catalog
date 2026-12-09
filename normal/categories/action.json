@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "id": "normal-action-movies-today-s-top-picks-for-you",
+      "file": "rows/normal-action-movies-today-s-top-picks-for-you.json",
+      "title": "Today's Top Picks for You",
+      "titleEn": "Today's Top Picks for You",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/today-s-top-picks-for-you.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-gems-for-you",
+      "file": "rows/normal-action-movies-gems-for-you.json",
+      "title": "Gems for You",
+      "titleEn": "Gems for You",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/gems-for-you.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-90-minute-films",
+      "file": "rows/normal-action-movies-90-minute-films.json",
+      "title": "90-Minute Films",
+      "titleEn": "90-Minute Films",
+      "limit": 35,
+      "poolSize": 47,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/90-minute-films.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-action-comedies",
+      "file": "rows/normal-action-movies-action-comedies.json",
+      "title": "Action Comedies",
+      "titleEn": "Action Comedies",
+      "limit": 35,
+      "poolSize": 45,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/action-comedies.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-action-movies",
+      "file": "rows/normal-action-movies-action-movies.json",
+      "title": "Action Movies",
+      "titleEn": "Action Movies",
+      "limit": 35,
+      "poolSize": 39,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/action-movies.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-action-thrillers",
+      "file": "rows/normal-action-movies-action-thrillers.json",
+      "title": "Action Thrillers",
+      "titleEn": "Action Thrillers",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/action-thrillers.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-adventure-movies",
+      "file": "rows/normal-action-movies-adventure-movies.json",
+      "title": "Adventure Movies",
+      "titleEn": "Adventure Movies",
+      "limit": 35,
+      "poolSize": 37,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/adventure-movies.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-asian-movies",
+      "file": "rows/normal-action-movies-asian-movies.json",
+      "title": "Asian Movies",
+      "titleEn": "Asian Movies",
+      "limit": 35,
+      "poolSize": 43,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/asian-movies.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-award-winning-films",
+      "file": "rows/normal-action-movies-award-winning-films.json",
+      "title": "Award-Winning Films",
+      "titleEn": "Award-Winning Films",
+      "limit": 35,
+      "poolSize": 39,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/award-winning-films.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    },
+    {
+      "id": "normal-action-movies-blockbuster-action-and-adventure-movies",
+      "file": "rows/normal-action-movies-blockbuster-action-and-adventure-movies.json",
+      "title": "Blockbuster Action & Adventure",
+      "titleEn": "Blockbuster Action & Adventure",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/action/blockbuster-action-and-adventure-movies.json",
+      "updatedAt": "2026-12-09T02:18:53Z"
+    }
+  ]
+}

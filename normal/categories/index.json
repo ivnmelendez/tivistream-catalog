@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "id": "action",
+      "file": "normal/categories/action.json",
+      "title": "Acción",
+      "titleEn": "Action"
+    },
+    {
+      "id": "comedy",
+      "file": "normal/categories/comedy.json",
+      "title": "Comedia",
+      "titleEn": "Comedy"
+    }
+  ]
+}

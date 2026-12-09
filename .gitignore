@@ -1,0 +1,9 @@
+# Local SQLite cache and secrets (never commit)
+.cache/
+*.sqlite
+*.sqlite-journal
+*.db
+.env
+__pycache__/
+*.pyc
+.DS_Store
