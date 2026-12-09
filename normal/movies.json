@@ -10,7 +10,7 @@
       "itemRotation": "none",
       "refresh": "daily",
       "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/trending-movies.json",
-      "updatedAt": "2026-12-09T03:56:59Z"
+      "updatedAt": "2026-12-09T05:49:41Z"
     },
     {
       "id": "movies-netflix",
@@ -21,7 +21,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-disney-plus",
@@ -32,7 +32,7 @@
       "poolSize": 54,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-hbo-max",
@@ -43,7 +43,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-prime-video",
@@ -54,7 +54,7 @@
       "poolSize": 87,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-apple-tv",
@@ -65,7 +65,7 @@
       "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-paramount-plus",
@@ -76,7 +76,7 @@
       "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-universal-plus",
@@ -87,7 +87,7 @@
       "poolSize": 36,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     },
     {
       "id": "movies-vix",
@@ -98,7 +98,7 @@
       "poolSize": 40,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:29:33Z"
+      "updatedAt": "2026-12-09T05:50:20Z"
     }
   ]
 }

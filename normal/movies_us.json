@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "id": "trakt-s-trending-movies",
+      "file": "rows/trakt-s-trending-movies.json",
+      "title": "Películas en Tendencia",
+      "titleEn": "Trending Movies",
+      "limit": 50,
+      "poolSize": 120,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/trending-movies.json",
+      "updatedAt": "2026-12-09T05:49:41Z"
+    },
+    {
+      "id": "movies-netflix-us",
+      "file": "rows/movies-netflix-us.json",
+      "title": "Películas de Netflix",
+      "titleEn": "Netflix Movies",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-disney-plus-us",
+      "file": "rows/movies-disney-plus-us.json",
+      "title": "Películas de Disney+",
+      "titleEn": "Disney+ Movies",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-hbo-max-us",
+      "file": "rows/movies-hbo-max-us.json",
+      "title": "Películas de Max",
+      "titleEn": "Max Movies",
+      "limit": 40,
+      "poolSize": 84,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-prime-video-us",
+      "file": "rows/movies-prime-video-us.json",
+      "title": "Películas de Prime Video",
+      "titleEn": "Prime Video Movies",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-apple-tv-us",
+      "file": "rows/movies-apple-tv-us.json",
+      "title": "Películas de Apple TV+",
+      "titleEn": "Apple TV+ Movies",
+      "limit": 40,
+      "poolSize": 39,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-hulu-us",
+      "file": "rows/movies-hulu-us.json",
+      "title": "Películas de Hulu",
+      "titleEn": "Hulu Movies",
+      "limit": 40,
+      "poolSize": 69,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    },
+    {
+      "id": "movies-peacock-us",
+      "file": "rows/movies-peacock-us.json",
+      "title": "Películas de Peacock",
+      "titleEn": "Peacock Movies",
+      "limit": 40,
+      "poolSize": 76,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T05:50:20Z"
+    }
+  ]
+}

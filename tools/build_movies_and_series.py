@@ -31,6 +31,18 @@ PLATFORMS = [
 ]
 
 
+PLATFORMS_US = [
+    ("netflix-us", "Netflix", "Netflix", "8", 15),
+    ("disney-plus-us", "Disney+", "Disney+", "337", 15),
+    ("hbo-max-us", "Max", "Max", "1899", 15),
+    ("prime-video-us", "Prime Video", "Prime Video", "9", 15),
+    ("apple-tv-us", "Apple TV+", "Apple TV+", "350", 10),
+    ("paramount-plus-us", "Paramount+", "Paramount+", "531", 10),
+    ("hulu-us", "Hulu", "Hulu", "15", 10),
+    ("peacock-us", "Peacock", "Peacock", "386", 10),
+]
+
+
 def fetch_tmdb_provider(
     tmdb_key: str,
     media_type: str,
@@ -38,6 +50,7 @@ def fetch_tmdb_provider(
     min_votes: int = 10,
     max_items: int = 100,
     recent_days: int = 365,
+    watch_region: str = "MX",
 ) -> list[dict]:
     """media_type: 'movie' or 'tv'."""
     today = datetime.now(timezone.utc).date()
@@ -56,7 +69,7 @@ def fetch_tmdb_provider(
                 params={
                     "api_key": tmdb_key,
                     "with_watch_providers": provider_ids,
-                    "watch_region": "MX",
+                    "watch_region": watch_region,
                     f"{date_field}.gte": since.isoformat(),
                     f"{date_field}.lte": today.isoformat(),
                     "sort_by": sort_override,
@@ -143,6 +156,19 @@ def main():
         row_dumps.append(({"id": s_id, "title": f"{name_en} Shows"}, s_raw))
         series_meta_defs.append((s_id, f"Series de {name_es}", f"{name_en} Shows"))
 
+    movie_meta_defs_us = []
+    series_meta_defs_us = []
+    for slug_key, name_es, name_en, provider_ids, min_votes in PLATFORMS_US:
+        m_id = f"movies-{slug_key}"
+        m_raw = fetch_tmdb_provider(tmdb_key, "movie", provider_ids, min_votes=min_votes, max_items=100, watch_region="US")
+        row_dumps.append(({"id": m_id, "title": f"{name_en} Movies"}, m_raw))
+        movie_meta_defs_us.append((m_id, f"Películas de {name_es}", f"{name_en} Movies"))
+
+        s_id = f"series-{slug_key}"
+        s_raw = fetch_tmdb_provider(tmdb_key, "tv", provider_ids, min_votes=min_votes, max_items=100, watch_region="US")
+        row_dumps.append(({"id": s_id, "title": f"{name_en} Shows"}, s_raw))
+        series_meta_defs_us.append((s_id, f"Series de {name_es}", f"{name_en} Shows"))
+
     hydrated = sc.hydrate_rows(conn, tmdb_key, row_dumps, pool_size=100, workers=10)
 
     def write_tab(out_path: Path, lead_row: dict | None, meta_defs: list[tuple[str, str, str]]):
@@ -184,6 +210,30 @@ def main():
 
     write_tab(REPO_ROOT / "normal" / "movies.json", trending_movie_row, movie_meta_defs)
     write_tab(REPO_ROOT / "normal" / "series.json", latest_tv_row, series_meta_defs)
+    write_tab(REPO_ROOT / "normal" / "movies_us.json", trending_movie_row, movie_meta_defs_us)
+    write_tab(REPO_ROOT / "normal" / "series_us.json", latest_tv_row, series_meta_defs_us)
+
+    # Also ensure kids/home.json has a rich rotating pool from kids/categories/*.json
+    kids_home_path = REPO_ROOT / "kids" / "home.json"
+    kids_cats_dir = REPO_ROOT / "kids" / "categories"
+    if kids_home_path.exists() and kids_cats_dir.exists():
+        kh = json.loads(kids_home_path.read_text(encoding="utf-8"))
+        kh_fixed = kh.get("rows") or []
+        seen_kids = {r.get("id") for r in kh_fixed}
+        kids_pool = []
+        for cf in sorted(kids_cats_dir.glob("*.json")):
+            if cf.name == "index.json":
+                continue
+            cdata = json.loads(cf.read_text(encoding="utf-8"))
+            for r in (cdata.get("rows") or []) + ((cdata.get("pool") or {}).get("rows") or []):
+                rid = r.get("id")
+                if rid and rid not in seen_kids:
+                    seen_kids.add(rid)
+                    kids_pool.append(r)
+        if kids_pool:
+            kh["pool"] = {"slots": min(14, len(kids_pool)), "periodHours": 24, "rows": kids_pool}
+            kids_home_path.write_text(json.dumps(kh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Updated kids/home.json: {len(kh_fixed)} fixed + {len(kids_pool)} pool (slots={min(14, len(kids_pool))})")
     conn.commit()
 
 
