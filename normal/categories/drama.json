@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-gems-for-you",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-action-and-adventure-movies",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/action-and-adventure-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-asian-movies",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/asian-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-award-winning-films",
@@ -58,7 +58,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/award-winning-films.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-black-behind-the-camera",
@@ -70,7 +70,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/black-behind-the-camera.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-critically-acclaimed-movies",
@@ -82,7 +82,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/critically-acclaimed-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-crowd-pleasers",
@@ -94,7 +94,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/crowd-pleasers.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-dramas-based-on-books",
@@ -106,7 +106,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/dramas-based-on-books.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-familiar-favorites",
@@ -118,7 +118,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/familiar-favorites.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-family-movies",
@@ -130,7 +130,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/family-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-french-language-movies-and-tv",
@@ -142,7 +142,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/french-language-movies-and-tv.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-image-award-nominees",
@@ -154,7 +154,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/image-award-nominees.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-movies-based-on-real-life",
@@ -166,7 +166,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/movies-based-on-real-life.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-only-on-streaming",
@@ -178,7 +178,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-moving-dramas",
@@ -190,7 +190,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/moving-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-drama-classics",
@@ -202,7 +202,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/drama-classics.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-powerful-dramas",
@@ -214,7 +214,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/powerful-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-character-driven-dramas",
@@ -226,7 +226,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/character-driven-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-everyones-watching-dramas",
@@ -238,7 +238,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/everyones-watching-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-fan-favorite-dramas",
@@ -250,7 +250,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/fan-favorite-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-emotional-dramas",
@@ -262,7 +262,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/emotional-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-timeless-dramas",
@@ -274,7 +274,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/timeless-dramas.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-psychological-movies",
@@ -286,7 +286,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/psychological-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-sci-fi-movies",
@@ -298,7 +298,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/sci-fi-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-thriller-movies",
@@ -310,7 +310,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/thriller-movies.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     },
     {
       "id": "normal-drama-movies-women-behind-the-camera",
@@ -322,7 +322,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/dramas/women-behind-the-camera.json",
-      "updatedAt": "2026-12-09T03:02:03Z"
+      "updatedAt": "2026-12-09T03:51:19Z"
     }
   ]
 }

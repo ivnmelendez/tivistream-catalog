@@ -291,6 +291,13 @@ class CatalogManagerWindow(QMainWindow):
                         if rid in title_map and row.get("title") != title_map[rid]:
                             row["title"] = title_map[rid]
                             changed = True
+                pool_obj = data.get("pool")
+                if isinstance(pool_obj, dict) and isinstance(pool_obj.get("rows"), list):
+                    for row in pool_obj["rows"]:
+                        rid = row.get("id")
+                        if rid in title_map and row.get("title") != title_map[rid]:
+                            row["title"] = title_map[rid]
+                            changed = True
                 if isinstance(data.get("categories"), list):
                     prefix = "kids_cat:" if "kids" in json_path.parts else "cat:"
                     for cat in data["categories"]:

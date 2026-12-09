@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/dive-into-mental-mayhem.json",
-      "updatedAt": "2026-12-09T03:05:10Z"
+      "updatedAt": "2026-12-09T03:51:40Z"
     },
     {
       "id": "normal-halloween-movies-enter-the-supernatural",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/enter-the-supernatural.json",
-      "updatedAt": "2026-12-09T03:05:10Z"
+      "updatedAt": "2026-12-09T03:51:40Z"
     },
     {
       "id": "normal-halloween-movies-newly-screaming-for-halloween",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/newly-screaming-for-halloween.json",
-      "updatedAt": "2026-12-09T03:05:10Z"
+      "updatedAt": "2026-12-09T03:51:40Z"
     },
     {
       "id": "normal-halloween-movies-scares-critics-love",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/scares-critics-love.json",
-      "updatedAt": "2026-12-09T03:05:10Z"
+      "updatedAt": "2026-12-09T03:51:40Z"
     }
   ]
 }

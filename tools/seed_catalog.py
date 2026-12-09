@@ -396,7 +396,8 @@ def process_layout(
     rows_dir.mkdir(parents=True, exist_ok=True)
     out_layout_path.parent.mkdir(parents=True, exist_ok=True)
 
-    layout_entries = []
+    pinned_entries = []
+    pool_entries = []
     for r, _ in row_dumps:
         rid = r["id"]
         slug = slugify(rid)
@@ -410,31 +411,44 @@ def process_layout(
             encoding="utf-8",
         )
 
-        is_live = rid in LIVE_ROW_IDS
+        is_live = rid in LIVE_ROW_IDS or (r.get("traktSortBy") or "").lower() != "random"
         title_en = r.get("title") or rid
         title_es = get_or_save_title_es(conn, rid, title_en)
 
-        layout_entries.append(
-            {
-                "id": rid,
-                "file": row_rel_path,
-                "title": title_es,
-                "titleEn": title_en,
-                "limit": 50 if is_live else 35,
-                "poolSize": len(items),
-                "itemRotation": "none" if is_live else "daily",
-                "refresh": "daily" if is_live else "manual",
-                "sourceUrl": r["url"],
-                "updatedAt": now_iso(),
-            }
-        )
+        entry = {
+            "id": rid,
+            "file": row_rel_path,
+            "title": title_es,
+            "titleEn": title_en,
+            "limit": 50 if rid in LIVE_ROW_IDS else 35,
+            "poolSize": len(items),
+            "itemRotation": "none" if rid in LIVE_ROW_IDS else "daily",
+            "refresh": "daily" if rid in LIVE_ROW_IDS else "manual",
+            "sourceUrl": r["url"],
+            "updatedAt": now_iso(),
+        }
+        if is_live:
+            pinned_entries.append(entry)
+        else:
+            pool_entries.append(entry)
+
+    is_home = out_layout_path.name == "home.json"
+    default_slots = 21 if is_home else 19
+    payload: dict[str, Any] = {"rows": pinned_entries}
+    if pool_entries:
+        payload["pool"] = {
+            "slots": min(default_slots, len(pool_entries)),
+            "periodHours": 24,
+            "rows": pool_entries,
+        }
 
     out_layout_path.write_text(
-        json.dumps({"rows": layout_entries}, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"  Wrote {len(layout_entries)} rows to {out_layout_path.relative_to(REPO_ROOT)}")
-    return len(layout_entries)
+    total_written = len(pinned_entries) + len(pool_entries)
+    print(f"  Wrote {len(pinned_entries)} fixed + {len(pool_entries)} pool rows to {out_layout_path.relative_to(REPO_ROOT)}")
+    return total_written
 
 
 def run_seed(

@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-gems-for-you",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-comedy-movies",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/comedy-movies.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-critically-acclaimed-movies",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/critically-acclaimed-movies.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-documentaries",
@@ -58,7 +58,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/documentaries.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-drama-movies",
@@ -70,7 +70,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/drama-movies.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-international-tv-shows",
@@ -82,7 +82,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/international-tv-shows.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     },
     {
       "id": "normal-music-and-musicals-movies-only-on-streaming",
@@ -94,7 +94,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/music-and-musicals/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:06:42Z"
+      "updatedAt": "2026-12-09T03:51:49Z"
     }
   ]
 }

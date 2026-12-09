@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-gems-for-you",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/gems-for-you.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-90-minute-films",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/90-minute-films.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-award-winning-films",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/award-winning-films.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-comedy-movies",
@@ -58,7 +58,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/comedy-movies.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-critically-acclaimed-movies",
@@ -70,7 +70,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/critically-acclaimed-movies.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-drama-movies",
@@ -82,7 +82,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/drama-movies.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     },
     {
       "id": "normal-independent-movies-only-on-streaming",
@@ -94,7 +94,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/only-on-streaming.json",
-      "updatedAt": "2026-12-09T03:05:40Z"
+      "updatedAt": "2026-12-09T03:51:43Z"
     }
   ]
 }

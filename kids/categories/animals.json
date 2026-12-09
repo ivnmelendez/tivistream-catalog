@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/animals/animated.json",
-      "updatedAt": "2026-12-09T03:07:33Z"
+      "updatedAt": "2026-12-09T03:51:57Z"
     },
     {
       "id": "kids-animals-shows-funny",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/animals/funny.json",
-      "updatedAt": "2026-12-09T03:07:33Z"
+      "updatedAt": "2026-12-09T03:51:57Z"
     },
     {
       "id": "kids-animals-shows-little-kids-tv",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/animals/little-kids-tv.json",
-      "updatedAt": "2026-12-09T03:07:33Z"
+      "updatedAt": "2026-12-09T03:51:57Z"
     },
     {
       "id": "kids-animals-shows-we-think-you-ll-love-these",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/animals/we-think-you-ll-love-these.json",
-      "updatedAt": "2026-12-09T03:07:33Z"
+      "updatedAt": "2026-12-09T03:51:57Z"
     }
   ]
 }

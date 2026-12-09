@@ -10,7 +10,7 @@
       "itemRotation": "none",
       "refresh": "daily",
       "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/latest-movies-digital-release.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-s-trending-movies",
@@ -22,7 +22,7 @@
       "itemRotation": "none",
       "refresh": "daily",
       "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/trending-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "github-latest-tvshow",
@@ -34,7 +34,7 @@
       "itemRotation": "none",
       "refresh": "daily",
       "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/latest-tv-shows.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "survival",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/sampleItems.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "visually-pleasing",
@@ -58,7 +58,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/visually-pleasing.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "bingeworthy-tv",
@@ -70,7 +70,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/bingeworthy-tv.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "action-sci-fi-fantasy",
@@ -82,7 +82,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/action-sci-fi-fantasy.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "exciting-european-movies",
@@ -94,7 +94,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/exciting-european-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "oscar-winners-best-picture",
@@ -106,7 +106,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/oscar-winners-best-picture.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "oscar-winners-best-cinematography",
@@ -118,7 +118,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/oscar-winners-best-cinematography.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "quirky-indies",
@@ -130,7 +130,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/quirky-indies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "survival-thrillers",
@@ -142,7 +142,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/survival-thrillers.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "astronomy-space",
@@ -154,7 +154,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/astronomy-space.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "dark-films",
@@ -166,7 +166,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/dark-films.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "90s-00s-nostalgia",
@@ -178,7 +178,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/90s-00s-nostalgia.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "true-crime-docs-series",
@@ -190,7 +190,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/true-crime-docs-series.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "suspenseful-rizreflects-lists",
@@ -202,7 +202,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/suspenseful-rizreflects-lists.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "star-power",
@@ -214,7 +214,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/star-power.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "big-popular-blockbusters",
@@ -226,7 +226,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/big-popular-blockbusters.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-90-minute-movies",
@@ -238,7 +238,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-90-minute-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-revenge-movies",
@@ -250,7 +250,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-revenge-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-comedy-movies-garycrawfordgc",
@@ -262,7 +262,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-comedy-movies-garycrawfordgc.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-thriller-movies-garycrawfordgc",
@@ -274,7 +274,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-thriller-movies-garycrawfordgc.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-sci-fi-movies-garycrawfordgc",
@@ -286,7 +286,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-sci-fi-movies-garycrawfordgc.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-conspiracy-theories",
@@ -298,7 +298,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-conspiracy-theories.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-survival-movies",
@@ -310,7 +310,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-survival-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-comfort-movies",
@@ -322,7 +322,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-comfort-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-top-bank-robbery-movies",
@@ -334,7 +334,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-top-bank-robbery-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-cult-classics",
@@ -346,7 +346,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-cult-classics.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "action-movies-2000-2020",
@@ -358,7 +358,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/action-movies-2000-2020.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "miro-s-feel-good",
@@ -370,7 +370,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/miro-s-feel-good.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "slapstick-comedies",
@@ -382,7 +382,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/slapstick-comedies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "emotional-movies",
@@ -394,7 +394,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/emotional-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "heart-warming-movies",
@@ -406,7 +406,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/heart-warming-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "inspiring-movies",
@@ -418,7 +418,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/inspiring-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "intense-movies",
@@ -430,7 +430,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/intense-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "lighthearted-movies",
@@ -442,7 +442,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/lighthearted-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "no-brainers-movies",
@@ -454,7 +454,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/no-brainers-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "slow-burners",
@@ -466,7 +466,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/slow-burners.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "touching-movies",
@@ -478,7 +478,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/touching-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "true-story-based",
@@ -490,7 +490,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/true-story-based.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "depressing-movies",
@@ -502,7 +502,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/depressing-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "well-acted",
@@ -514,7 +514,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/well-acted.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "sweet-movies",
@@ -526,7 +526,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/sweet-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "romance-movies",
@@ -538,7 +538,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/romance-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "romantic-comedies-movies123",
@@ -550,7 +550,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/romantic-comedies-movies123.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "sci-fi-movies",
@@ -562,7 +562,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/sci-fi-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "british-crime-drama",
@@ -574,7 +574,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/british-crime-drama.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "best-british-gangster-movies",
@@ -586,7 +586,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/best-british-gangster-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "the-best-of-british-comedy-tv-shows",
@@ -598,7 +598,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/the-best-of-british-comedy-tv-shows.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-crazy-plot-twists",
@@ -610,7 +610,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-crazy-plot-twists.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-vacations-gone-wrong",
@@ -622,7 +622,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-vacations-gone-wrong.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-movies-that-benefit-from-multiple-viewings",
@@ -634,7 +634,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-movies-that-benefit-from-multiple-viewings.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-romantic-comedy-movies-new",
@@ -646,7 +646,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-romantic-comedy-movies-new.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-best-of-the-best",
@@ -658,7 +658,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-best-of-the-best.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-comedy-movies",
@@ -670,7 +670,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-comedy-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-top-rated-crime-films",
@@ -682,7 +682,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-top-rated-crime-films.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-mystery-thrillers",
@@ -694,7 +694,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-mystery-thrillers.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-crime-movies",
@@ -706,7 +706,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-crime-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-laughs-and-laughter",
@@ -718,7 +718,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-laughs-and-laughter.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-family-favorites",
@@ -730,7 +730,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-family-favorites.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-2000s-movies",
@@ -742,7 +742,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-2000s-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "trakt-90s-classics",
@@ -754,7 +754,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/trakt-90s-classics.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-today-s-top-picks-for-you",
@@ -766,7 +766,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-award-winning-directors",
@@ -778,7 +778,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/award-winning-directors.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-award-winning-films",
@@ -790,7 +790,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/award-winning-films.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-blockbuster-action-and-adventure-movies",
@@ -802,7 +802,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-blockbuster-action-and-adventure-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-comedy-movies",
@@ -814,7 +814,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-comedy-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-critically-acclaimed-movies",
@@ -826,7 +826,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/critically-acclaimed-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-crowd-pleasers",
@@ -838,7 +838,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-crowd-pleasers.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-growing-up-millennial",
@@ -850,7 +850,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/growing-up-millennial.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-horror-movies",
@@ -862,7 +862,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-horror-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-late-night-comedy-movies",
@@ -874,7 +874,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/late-night-comedy-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-need-a-good-laugh",
@@ -886,7 +886,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-need-a-good-laugh.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-only-on-streaming",
@@ -898,7 +898,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-only-on-streaming.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-perfect-popcorn-films",
@@ -910,7 +910,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/perfect-popcorn-films.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-sci-fi-and-fantasy-movies",
@@ -922,7 +922,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/sci-fi-and-fantasy-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-sci-fi-movies",
@@ -934,7 +934,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/sci-fi-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     },
     {
       "id": "normal-movies-movies-thriller-movies",
@@ -946,7 +946,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/home/movies-thriller-movies.json",
-      "updatedAt": "2026-12-09T02:59:29Z"
+      "updatedAt": "2026-12-09T03:51:08Z"
     }
   ]
 }

@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/top-rated-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-streaming-christmas-picks",
@@ -22,7 +22,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/streaming-christmas-picks.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-new-christmas-movies",
@@ -34,7 +34,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/new-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-christmas-rom-coms",
@@ -46,7 +46,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-rom-coms.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-cozy-christmas-tv-movies",
@@ -58,7 +58,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-cozy-christmas-tv-movies-2010s",
@@ -70,7 +70,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies-2010s.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-cozy-christmas-tv-movies-1990s-and-2000s",
@@ -82,7 +82,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies-1990s-and-2000s.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-christmas-comedies",
@@ -94,7 +94,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-comedies.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-christmas-dramas",
@@ -106,7 +106,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-dramas.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-family-christmas-movies",
@@ -118,7 +118,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/family-christmas-movies.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-animated-christmas",
@@ -130,7 +130,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/animated-christmas.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     },
     {
       "id": "normal-christmas-movies-christmas-classics",
@@ -142,7 +142,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-classics.json",
-      "updatedAt": "2026-12-09T03:00:23Z"
+      "updatedAt": "2026-12-09T03:51:09Z"
     }
   ]
 }
