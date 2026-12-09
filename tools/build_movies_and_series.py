@@ -47,53 +47,65 @@ def fetch_tmdb_provider(
     sort_by = "primary_release_date.desc" if media_type == "movie" else "popularity.desc"
     items = []
     seen = set()
-    for page in range(1, 7):
-        r = requests.get(
-            f"{sc.TMDB_API}/discover/{media_type}",
-            params={
-                "api_key": tmdb_key,
-                "with_watch_providers": provider_ids,
-                "watch_region": "MX",
-                f"{date_field}.gte": since.isoformat(),
-                f"{date_field}.lte": today.isoformat(),
-                "sort_by": sort_by,
-                "vote_count.gte": min_votes,
-                "page": page,
-            },
-            timeout=15,
-        )
-        if not r.ok:
-            break
-        results = r.json().get("results") or []
-        if not results:
-            break
-        for it in results:
-            tid = it.get("id")
-            if not tid or tid in seen:
-                continue
-            seen.add(tid)
-            raw_title = (
-                it.get("title") or it.get("original_title")
-                if media_type == "movie"
-                else it.get("name") or it.get("original_name")
+
+    def _query(days: int, sort_override: str, max_pages: int):
+        since = today - timedelta(days=days)
+        for page in range(1, max_pages + 1):
+            r = requests.get(
+                f"{sc.TMDB_API}/discover/{media_type}",
+                params={
+                    "api_key": tmdb_key,
+                    "with_watch_providers": provider_ids,
+                    "watch_region": "MX",
+                    f"{date_field}.gte": since.isoformat(),
+                    f"{date_field}.lte": today.isoformat(),
+                    "sort_by": sort_override,
+                    "vote_count.gte": min_votes,
+                    "page": page,
+                },
+                timeout=15,
             )
-            raw_date = it.get("release_date") if media_type == "movie" else it.get("first_air_date")
-            items.append(
-                {
-                    "tmdbId": tid,
-                    "type": "movie" if media_type == "movie" else "tv",
-                    "title": raw_title or str(tid),
-                    "year": (raw_date or "")[:4],
-                    "overview": it.get("overview") or "",
-                    "rating": it.get("vote_average") or 0,
-                    "posterUrl": f"https://image.tmdb.org/t/p/w500{it['poster_path']}" if it.get("poster_path") else None,
-                    "backdropUrl": f"https://image.tmdb.org/t/p/w1280{it['backdrop_path']}" if it.get("backdrop_path") else None,
-                    "originCountries": it.get("origin_country") or [],
-                    "originalLanguage": it.get("original_language") or "",
-                }
-            )
-            if len(items) >= max_items:
-                return items
+            if not r.ok:
+                break
+            results = r.json().get("results") or []
+            if not results:
+                break
+            for it in results:
+                tid = it.get("id")
+                if not tid or tid in seen:
+                    continue
+                seen.add(tid)
+                raw_title = (
+                    it.get("title") or it.get("original_title")
+                    if media_type == "movie"
+                    else it.get("name") or it.get("original_name")
+                )
+                raw_date = it.get("release_date") if media_type == "movie" else it.get("first_air_date")
+                items.append(
+                    {
+                        "tmdbId": tid,
+                        "type": "movie" if media_type == "movie" else "tv",
+                        "title": raw_title or str(tid),
+                        "year": (raw_date or "")[:4],
+                        "overview": it.get("overview") or "",
+                        "rating": it.get("vote_average") or 0,
+                        "posterUrl": f"https://image.tmdb.org/t/p/w500{it['poster_path']}" if it.get("poster_path") else None,
+                        "backdropUrl": f"https://image.tmdb.org/t/p/w1280{it['backdrop_path']}" if it.get("backdrop_path") else None,
+                        "originCountries": it.get("origin_country") or [],
+                        "originalLanguage": it.get("original_language") or "",
+                    }
+                )
+                if len(items) >= max_items:
+                    return
+
+    # 1. First pass: last 365 days
+    _query(recent_days, sort_by, max_pages=5)
+    # 2. If fewer than 50 items, widen by +365 days (730d) keeping the same sort order
+    if len(items) < 50:
+        _query(recent_days + 365, sort_by, max_pages=5)
+    # 3. If still fewer than 50 items, widen another +365 days (1095d)
+    if len(items) < 50:
+        _query(recent_days + 730, sort_by, max_pages=5)
     return items
 
 

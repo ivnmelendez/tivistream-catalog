@@ -21,7 +21,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-disney-plus",
@@ -32,7 +32,7 @@
       "poolSize": 54,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-hbo-max",
@@ -40,10 +40,10 @@
       "title": "Películas de HBO Max",
       "titleEn": "HBO Max Movies",
       "limit": 40,
-      "poolSize": 43,
+      "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-prime-video",
@@ -54,7 +54,7 @@
       "poolSize": 87,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-apple-tv",
@@ -62,10 +62,10 @@
       "title": "Películas de Apple TV+",
       "titleEn": "Apple TV+ Movies",
       "limit": 40,
-      "poolSize": 11,
+      "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-paramount-plus",
@@ -73,10 +73,21 @@
       "title": "Películas de Paramount+",
       "titleEn": "Paramount+ Movies",
       "limit": 40,
-      "poolSize": 19,
+      "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
+    },
+    {
+      "id": "movies-universal-plus",
+      "file": "rows/movies-universal-plus.json",
+      "title": "Películas de Universal+",
+      "titleEn": "Universal+ Movies",
+      "limit": 40,
+      "poolSize": 36,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-09T04:29:33Z"
     },
     {
       "id": "movies-vix",
@@ -84,10 +95,10 @@
       "title": "Películas de ViX",
       "titleEn": "ViX Movies",
       "limit": 40,
-      "poolSize": 7,
+      "poolSize": 40,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:26:52Z"
+      "updatedAt": "2026-12-09T04:29:33Z"
     }
   ]
 }
