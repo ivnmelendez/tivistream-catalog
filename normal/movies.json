@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-disney-plus",
@@ -20,7 +20,7 @@
       "poolSize": 54,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-hbo-max",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-prime-video",
@@ -42,7 +42,7 @@
       "poolSize": 87,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-apple-tv",
@@ -53,7 +53,7 @@
       "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-paramount-plus",
@@ -64,7 +64,7 @@
       "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-peacock",
@@ -75,7 +75,7 @@
       "poolSize": 95,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-universal-plus",
@@ -86,7 +86,7 @@
       "poolSize": 36,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     },
     {
       "id": "movies-vix",
@@ -97,7 +97,7 @@
       "poolSize": 40,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:21:28Z"
+      "updatedAt": "2026-12-09T20:27:25Z"
     }
   ]
 }
