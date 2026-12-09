@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "id": "kids-for-little-ones-shows-for-littles-who-love-to-sing-and-dance",
+      "file": "rows/kids-for-little-ones-shows-for-littles-who-love-to-sing-and-dance.json",
+      "title": "Para Cantar y Bailar",
+      "titleEn": "For Littles Who Love to Sing and Dance TV",
+      "limit": 35,
+      "poolSize": 29,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/for-little-ones/for-littles-who-love-to-sing-and-dance.json",
+      "updatedAt": "2026-12-09T03:07:48Z"
+    },
+    {
+      "id": "kids-for-little-ones-movies-movies-for-the-whole-family",
+      "file": "rows/kids-for-little-ones-movies-movies-for-the-whole-family.json",
+      "title": "Películas para Toda la Familia",
+      "titleEn": "Movies for the Whole Family Movies",
+      "limit": 35,
+      "poolSize": 50,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/for-little-ones/movies-for-the-whole-family.json",
+      "updatedAt": "2026-12-09T03:07:48Z"
+    },
+    {
+      "id": "kids-for-little-ones-shows-quack-moo-bark-oink",
+      "file": "rows/kids-for-little-ones-shows-quack-moo-bark-oink.json",
+      "title": "¡Cuac, Muu, Guau, Oink!",
+      "titleEn": "Quack, Moo, Bark, Oink! TV",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/for-little-ones/quack-moo-bark-oink.json",
+      "updatedAt": "2026-12-09T03:07:48Z"
+    }
+  ]
+}

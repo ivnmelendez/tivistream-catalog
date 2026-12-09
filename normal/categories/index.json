@@ -1,16 +1,130 @@
 {
   "categories": [
     {
+      "id": "christmas",
+      "file": "normal/categories/christmas.json",
+      "title": "Navidad",
+      "titleEn": "Christmas"
+    },
+    {
       "id": "action",
       "file": "normal/categories/action.json",
       "title": "Acción",
       "titleEn": "Action"
     },
     {
+      "id": "drama",
+      "file": "normal/categories/drama.json",
+      "title": "Drama",
+      "titleEn": "Drama"
+    },
+    {
       "id": "comedy",
       "file": "normal/categories/comedy.json",
       "title": "Comedia",
       "titleEn": "Comedy"
+    },
+    {
+      "id": "thriller",
+      "file": "normal/categories/thriller.json",
+      "title": "Suspenso",
+      "titleEn": "Thriller"
+    },
+    {
+      "id": "fantasy",
+      "file": "normal/categories/fantasy.json",
+      "title": "Fantasía",
+      "titleEn": "Fantasy"
+    },
+    {
+      "id": "romance",
+      "file": "normal/categories/romance.json",
+      "title": "Romance",
+      "titleEn": "Romance"
+    },
+    {
+      "id": "family",
+      "file": "normal/categories/family.json",
+      "title": "Familia",
+      "titleEn": "Family"
+    },
+    {
+      "id": "anime",
+      "file": "normal/categories/anime.json",
+      "title": "Anime",
+      "titleEn": "Anime"
+    },
+    {
+      "id": "canadian",
+      "file": "normal/categories/canadian.json",
+      "title": "Cine Canadiense",
+      "titleEn": "Canadian"
+    },
+    {
+      "id": "classics",
+      "file": "normal/categories/classics.json",
+      "title": "Clásicos",
+      "titleEn": "Classics"
+    },
+    {
+      "id": "documentary",
+      "file": "normal/categories/documentary.json",
+      "title": "Documentales",
+      "titleEn": "Documentary"
+    },
+    {
+      "id": "halloween",
+      "file": "normal/categories/halloween.json",
+      "title": "Halloween",
+      "titleEn": "Halloween"
+    },
+    {
+      "id": "horror",
+      "file": "normal/categories/horror.json",
+      "title": "Terror",
+      "titleEn": "Horror"
+    },
+    {
+      "id": "independent",
+      "file": "normal/categories/independent.json",
+      "title": "Cine Independiente",
+      "titleEn": "Independent"
+    },
+    {
+      "id": "foreign",
+      "file": "normal/categories/foreign.json",
+      "title": "Cine Internacional",
+      "titleEn": "Foreign"
+    },
+    {
+      "id": "music-musicals",
+      "file": "normal/categories/music-musicals.json",
+      "title": "Música y Musicales",
+      "titleEn": "Music & Musicals"
+    },
+    {
+      "id": "sci-fi",
+      "file": "normal/categories/sci-fi.json",
+      "title": "Ciencia Ficción",
+      "titleEn": "Sci-Fi"
+    },
+    {
+      "id": "shorts",
+      "file": "normal/categories/shorts.json",
+      "title": "Cortometrajes",
+      "titleEn": "Shorts"
+    },
+    {
+      "id": "sports",
+      "file": "normal/categories/sports.json",
+      "title": "Deportes",
+      "titleEn": "Sports"
+    },
+    {
+      "id": "stand-up-comedy",
+      "file": "normal/categories/stand-up-comedy.json",
+      "title": "Stand-Up",
+      "titleEn": "Stand-Up Comedy"
     }
   ]
 }

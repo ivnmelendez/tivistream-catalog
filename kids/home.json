@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "id": "trakt-trending-kids-movies",
+      "file": "rows/trakt-trending-kids-movies.json",
+      "title": "Películas infantiles en tendencia",
+      "titleEn": "Trending Kids Movies",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/ds-master-34/lists/refs/heads/main/mdb/trending-kids-movies.json",
+      "updatedAt": "2026-12-09T03:07:18Z"
+    }
+  ]
+}

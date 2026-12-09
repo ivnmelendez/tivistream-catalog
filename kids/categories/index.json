@@ -1,0 +1,106 @@
+{
+  "categories": [
+    {
+      "id": "christmas",
+      "file": "kids/categories/christmas.json",
+      "title": "Navidad",
+      "titleEn": "Christmas"
+    },
+    {
+      "id": "action",
+      "file": "kids/categories/action.json",
+      "title": "Acción",
+      "titleEn": "Action"
+    },
+    {
+      "id": "adventure",
+      "file": "kids/categories/adventure.json",
+      "title": "Aventura",
+      "titleEn": "Adventure"
+    },
+    {
+      "id": "animal-time",
+      "file": "kids/categories/animal-time.json",
+      "title": "Hora de Animales",
+      "titleEn": "Animal Time"
+    },
+    {
+      "id": "animals",
+      "file": "kids/categories/animals.json",
+      "title": "Animales",
+      "titleEn": "Animals"
+    },
+    {
+      "id": "animation",
+      "file": "kids/categories/animation.json",
+      "title": "Animación",
+      "titleEn": "Animation"
+    },
+    {
+      "id": "cool-special-effects",
+      "file": "kids/categories/cool-special-effects.json",
+      "title": "Efectos Especiales Increíbles",
+      "titleEn": "Cool Special Effects"
+    },
+    {
+      "id": "family",
+      "file": "kids/categories/family.json",
+      "title": "Familia",
+      "titleEn": "Family"
+    },
+    {
+      "id": "fantasy",
+      "file": "kids/categories/fantasy.json",
+      "title": "Fantasía",
+      "titleEn": "Fantasy"
+    },
+    {
+      "id": "feel-good",
+      "file": "kids/categories/feel-good.json",
+      "title": "Para Sentirse Bien",
+      "titleEn": "Feel Good"
+    },
+    {
+      "id": "for-little-ones",
+      "file": "kids/categories/for-little-ones.json",
+      "title": "Para los Más Pequeños",
+      "titleEn": "For Little Ones"
+    },
+    {
+      "id": "friends",
+      "file": "kids/categories/friends.json",
+      "title": "Amigos",
+      "titleEn": "Friends"
+    },
+    {
+      "id": "girls-take-the-lead",
+      "file": "kids/categories/girls-take-the-lead.json",
+      "title": "Chicas al Mando",
+      "titleEn": "Girls Take the Lead"
+    },
+    {
+      "id": "lol",
+      "file": "kids/categories/lol.json",
+      "title": "Para Morirse de Risa",
+      "titleEn": "LOL"
+    },
+    {
+      "id": "nature",
+      "file": "kids/categories/nature.json",
+      "title": "Naturaleza",
+      "titleEn": "Nature"
+    },
+    {
+      "id": "sci-fi",
+      "file": "kids/categories/sci-fi.json",
+      "title": "Ciencia Ficción",
+      "titleEn": "Sci-Fi"
+    },
+    {
+      "id": "singing-dancing",
+      "file": "kids/categories/singing-dancing.json",
+      "title": "Canto y Baile",
+      "titleEn": "Singing & Dancing"
+    }
+  ]
+}

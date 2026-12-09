@@ -1,0 +1,172 @@
+{
+  "rows": [
+    {
+      "id": "normal-scifi-movies-today-s-top-picks-for-you",
+      "file": "rows/normal-scifi-movies-today-s-top-picks-for-you.json",
+      "title": "Selección de Hoy para Ti",
+      "titleEn": "Today's Top Picks for You",
+      "limit": 35,
+      "poolSize": 29,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/today-s-top-picks-for-you.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-gems-for-you",
+      "file": "rows/normal-scifi-movies-gems-for-you.json",
+      "title": "Joyas para Ti",
+      "titleEn": "Gems for You",
+      "limit": 35,
+      "poolSize": 36,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/gems-for-you.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-action-and-adventure-movies",
+      "file": "rows/normal-scifi-movies-action-and-adventure-movies.json",
+      "title": "Acción y Aventura",
+      "titleEn": "Action and Adventure Movies",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/action-and-adventure-movies.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-exciting-movies",
+      "file": "rows/normal-scifi-movies-exciting-movies.json",
+      "title": "Películas Emocionantes",
+      "titleEn": "Exciting Movies",
+      "limit": 35,
+      "poolSize": 40,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/exciting-movies.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-only-on-streaming",
+      "file": "rows/normal-scifi-movies-only-on-streaming.json",
+      "title": "Solo en Streaming",
+      "titleEn": "Only on Streaming",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/only-on-streaming.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-beyond-the-stars",
+      "file": "rows/normal-scifi-movies-beyond-the-stars.json",
+      "title": "Más Allá de las Estrellas",
+      "titleEn": "Beyond the Stars",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/beyond-the-stars.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-sci-fi-classics",
+      "file": "rows/normal-scifi-movies-sci-fi-classics.json",
+      "title": "Clásicos de Ciencia Ficción",
+      "titleEn": "Sci-Fi Classics",
+      "limit": 35,
+      "poolSize": 37,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-classics.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-future-worlds",
+      "file": "rows/normal-scifi-movies-future-worlds.json",
+      "title": "Mundos Futuristas",
+      "titleEn": "Future Worlds",
+      "limit": 35,
+      "poolSize": 40,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/future-worlds.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-sci-fi-essentials",
+      "file": "rows/normal-scifi-movies-sci-fi-essentials.json",
+      "title": "Esenciales de Ciencia Ficción",
+      "titleEn": "Sci-Fi Essentials",
+      "limit": 35,
+      "poolSize": 32,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-essentials.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-everyones-watching-sci-fi",
+      "file": "rows/normal-scifi-movies-everyones-watching-sci-fi.json",
+      "title": "Ciencia Ficción Que Todos Ven",
+      "titleEn": "Everyone's Watching Sci-Fi",
+      "limit": 35,
+      "poolSize": 82,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/everyones-watching-sci-fi.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-fan-favorite-sci-fi",
+      "file": "rows/normal-scifi-movies-fan-favorite-sci-fi.json",
+      "title": "Favoritas de Ciencia Ficción",
+      "titleEn": "Fan Favorite Sci-Fi",
+      "limit": 35,
+      "poolSize": 35,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/fan-favorite-sci-fi.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-space-and-beyond",
+      "file": "rows/normal-scifi-movies-space-and-beyond.json",
+      "title": "El Espacio y Más Allá",
+      "titleEn": "Space and Beyond",
+      "limit": 35,
+      "poolSize": 38,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/space-and-beyond.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-mind-bending-sci-fi",
+      "file": "rows/normal-scifi-movies-mind-bending-sci-fi.json",
+      "title": "Ciencia Ficción Alucinante",
+      "titleEn": "Mind-Bending Sci-Fi",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/mind-bending-sci-fi.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    },
+    {
+      "id": "normal-scifi-movies-sci-fi-and-fantasy-movies",
+      "file": "rows/normal-scifi-movies-sci-fi-and-fantasy-movies.json",
+      "title": "Ciencia Ficción y Fantasía",
+      "titleEn": "Sci-Fi & Fantasy Movies",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-and-fantasy-movies.json",
+      "updatedAt": "2026-12-09T03:06:55Z"
+    }
+  ]
+}

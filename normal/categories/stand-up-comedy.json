@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "id": "normal-stand-up-comedy-movies-today-s-top-picks-for-you",
+      "file": "rows/normal-stand-up-comedy-movies-today-s-top-picks-for-you.json",
+      "title": "Selección de Hoy para Ti",
+      "titleEn": "Today's Top Picks for You",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/today-s-top-picks-for-you.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-gems-for-you",
+      "file": "rows/normal-stand-up-comedy-movies-gems-for-you.json",
+      "title": "Joyas para Ti",
+      "titleEn": "Gems for You",
+      "limit": 35,
+      "poolSize": 32,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/gems-for-you.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-bold-and-brash",
+      "file": "rows/normal-stand-up-comedy-movies-bold-and-brash.json",
+      "title": "Sin Filtros",
+      "titleEn": "Bold and Brash",
+      "limit": 35,
+      "poolSize": 35,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/bold-and-brash.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-comedies",
+      "file": "rows/normal-stand-up-comedy-movies-comedies.json",
+      "title": "Comedias",
+      "titleEn": "Comedies",
+      "limit": 35,
+      "poolSize": 32,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/comedies.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-cringe-comedy",
+      "file": "rows/normal-stand-up-comedy-movies-cringe-comedy.json",
+      "title": "Comedia Incómoda",
+      "titleEn": "Cringe Comedy",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/cringe-comedy.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-need-a-good-laugh",
+      "file": "rows/normal-stand-up-comedy-movies-need-a-good-laugh.json",
+      "title": "¿Necesitas Reírte?",
+      "titleEn": "Need a Good Laugh?",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/need-a-good-laugh.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-oddballs-and-outcasts",
+      "file": "rows/normal-stand-up-comedy-movies-oddballs-and-outcasts.json",
+      "title": "Raros e Inadaptados",
+      "titleEn": "Oddballs & Outcasts",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/oddballs-and-outcasts.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-only-on-streaming",
+      "file": "rows/normal-stand-up-comedy-movies-only-on-streaming.json",
+      "title": "Solo en Streaming",
+      "titleEn": "Only on Streaming",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/only-on-streaming.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    },
+    {
+      "id": "normal-stand-up-comedy-movies-strong-black-lead",
+      "file": "rows/normal-stand-up-comedy-movies-strong-black-lead.json",
+      "title": "Protagonistas Afrodescendientes",
+      "titleEn": "Strong Black Lead",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/stand-up-comedy/strong-black-lead.json",
+      "updatedAt": "2026-12-09T03:07:17Z"
+    }
+  ]
+}

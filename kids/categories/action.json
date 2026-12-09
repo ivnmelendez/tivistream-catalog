@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "id": "kids-action-shows-popular",
+      "file": "rows/kids-action-shows-popular.json",
+      "title": "Series Populares",
+      "titleEn": "Popular TV",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/action/popular.json",
+      "updatedAt": "2026-12-09T03:07:25Z"
+    },
+    {
+      "id": "kids-action-shows-animated",
+      "file": "rows/kids-action-shows-animated.json",
+      "title": "Series Animadas",
+      "titleEn": "Animated TV",
+      "limit": 35,
+      "poolSize": 29,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/action/animated.json",
+      "updatedAt": "2026-12-09T03:07:25Z"
+    },
+    {
+      "id": "kids-action-movies-funny",
+      "file": "rows/kids-action-movies-funny.json",
+      "title": "Películas Divertidas",
+      "titleEn": "Funny Movies",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/action/funny.json",
+      "updatedAt": "2026-12-09T03:07:25Z"
+    }
+  ]
+}

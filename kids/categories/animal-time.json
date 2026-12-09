@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "id": "kids-animal-time-movies-everyone-s-watching",
+      "file": "rows/kids-animal-time-movies-everyone-s-watching.json",
+      "title": "Lo Que Todos Están Viendo",
+      "titleEn": "Everyone's Watching",
+      "limit": 35,
+      "poolSize": 27,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/everyone-s-watching.json",
+      "updatedAt": "2026-12-09T03:07:26Z"
+    },
+    {
+      "id": "kids-animal-time-movies-popular",
+      "file": "rows/kids-animal-time-movies-popular.json",
+      "title": "Populares",
+      "titleEn": "Popular",
+      "limit": 35,
+      "poolSize": 32,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/popular.json",
+      "updatedAt": "2026-12-09T03:07:26Z"
+    },
+    {
+      "id": "kids-animal-time-movies-we-think-you-ll-love-these",
+      "file": "rows/kids-animal-time-movies-we-think-you-ll-love-these.json",
+      "title": "Creemos Que Te Encantarán",
+      "titleEn": "We Think You'll Love These",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animal-time/we-think-you-ll-love-these.json",
+      "updatedAt": "2026-12-09T03:07:26Z"
+    }
+  ]
+}

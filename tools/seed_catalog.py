@@ -437,74 +437,163 @@ def process_layout(
     return len(layout_entries)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Seed tivistream-catalog v2 from DebridStream public lists.")
-    parser.add_argument("--pilot", action="store_true", help="Seed normal/home.json + 2 categories (action, comedy)")
-    parser.add_argument("--max-home-rows", type=int, default=None, help="Optional cap on home rows for quick test")
-    parser.add_argument("--pool-size", type=int, default=150, help="Max items stored per row JSON (default: 150)")
-    parser.add_argument("--workers", type=int, default=8, help="Concurrent TMDB workers (default: 8)")
-    args = parser.parse_args()
-
-    tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
+def run_seed(
+    tmdb_key: str,
+    targets: set[str],
+    pool_size: int = 120,
+    workers: int = 10,
+    pilot: bool = False,
+    max_home_rows: int | None = None,
+    log_fn=print,
+):
     conn = init_db()
     session = requests.Session()
     session.headers.update({"User-Agent": "TiviStream-Catalog-Seeder/2.0"})
 
-    # 1. Home
-    home_ds = fetch_json(session, f"{DS_PUB_BASE}/home.json")
-    process_layout(
-        session,
-        conn,
-        tmdb_key,
-        home_ds,
-        REPO_ROOT / "normal" / "home.json",
-        pool_size=args.pool_size,
-        workers=args.workers,
-        max_rows=args.max_home_rows,
-    )
-
-    # 2. Categories (pilot: action + comedy)
-    cat_index_ds = fetch_json(session, f"{DS_PUB_BASE}/newCollection/normal/index.json")
-    target_cats = [c for c in cat_index_ds if c.get("file") in ("action.json", "comedy.json")] if args.pilot else cat_index_ds
-
-    cat_index_out = []
-    for cat in target_cats:
-        cfile = cat["file"]
-        cid = slugify(cat.get("label") or cfile.replace(".json", ""))
-        label_en = cat.get("label") or cid
-        label_es = get_or_save_title_es(conn, f"cat:{cid}", label_en)
-        ds_cat_rows = fetch_json(session, f"{DS_PUB_BASE}/newCollection/normal/{cfile}")
-        count = process_layout(
+    # 1. Normal Home
+    if "home" in targets:
+        log_fn("==> Descargando normal/home.json...")
+        home_ds = fetch_json(session, f"{DS_PUB_BASE}/home.json")
+        process_layout(
             session,
             conn,
             tmdb_key,
-            ds_cat_rows,
-            REPO_ROOT / "normal" / "categories" / f"{cid}.json",
-            pool_size=args.pool_size,
-            workers=args.workers,
-            max_rows=10 if args.pilot else None,
+            home_ds,
+            REPO_ROOT / "normal" / "home.json",
+            pool_size=pool_size,
+            workers=workers,
+            max_rows=max_home_rows,
         )
-        if count > 0:
-            cat_index_out.append(
-                {
-                    "id": cid,
-                    "file": f"normal/categories/{cid}.json",
-                    "title": label_es,
-                    "titleEn": label_en,
-                }
-            )
 
-    (REPO_ROOT / "normal" / "categories" / "index.json").write_text(
-        json.dumps({"categories": cat_index_out}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    # 2. Normal Categories (21 genres)
+    if "normal_categories" in targets:
+        log_fn("==> Descargando normal/categories...")
+        cat_index_ds = fetch_json(session, f"{DS_PUB_BASE}/newCollection/normal/index.json")
+        target_cats = (
+            [c for c in cat_index_ds if c.get("file") in ("action.json", "comedy.json")]
+            if pilot
+            else cat_index_ds
+        )
+        cat_index_out = []
+        for cat in target_cats:
+            cfile = cat["file"]
+            cid = slugify(cat.get("label") or cfile.replace(".json", ""))
+            label_en = cat.get("label") or cid
+            label_es = get_or_save_title_es(conn, f"cat:{cid}", label_en)
+            ds_cat_rows = fetch_json(session, f"{DS_PUB_BASE}/newCollection/normal/{cfile}")
+            count = process_layout(
+                session,
+                conn,
+                tmdb_key,
+                ds_cat_rows,
+                REPO_ROOT / "normal" / "categories" / f"{cid}.json",
+                pool_size=pool_size,
+                workers=workers,
+                max_rows=10 if pilot else None,
+            )
+            if count > 0:
+                cat_index_out.append(
+                    {
+                        "id": cid,
+                        "file": f"normal/categories/{cid}.json",
+                        "title": label_es,
+                        "titleEn": label_en,
+                    }
+                )
+        (REPO_ROOT / "normal" / "categories" / "index.json").write_text(
+            json.dumps({"categories": cat_index_out}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    # 3. Kids Home
+    if "kids_home" in targets:
+        log_fn("==> Descargando kids/home.json...")
+        try:
+            kids_home_ds = fetch_json(session, f"{DS_PUB_BASE}/home-kids.json")
+            process_layout(
+                session,
+                conn,
+                tmdb_key,
+                kids_home_ds,
+                REPO_ROOT / "kids" / "home.json",
+                pool_size=pool_size,
+                workers=workers,
+            )
+        except Exception as e:
+            log_fn(f"  Error en kids/home.json: {e}")
+
+    # 4. Kids Categories (17 genres)
+    if "kids_categories" in targets:
+        log_fn("==> Descargando kids/categories...")
+        try:
+            kids_cat_ds = fetch_json(session, f"{DS_PUB_BASE}/newCollection/kids/index.json")
+            kids_cat_out = []
+            for cat in kids_cat_ds:
+                cfile = cat["file"]
+                cid = slugify(cat.get("label") or cfile.replace(".json", ""))
+                label_en = cat.get("label") or cid
+                label_es = get_or_save_title_es(conn, f"kids_cat:{cid}", label_en)
+                ds_cat_rows = fetch_json(session, f"{DS_PUB_BASE}/newCollection/kids/{cfile}")
+                count = process_layout(
+                    session,
+                    conn,
+                    tmdb_key,
+                    ds_cat_rows,
+                    REPO_ROOT / "kids" / "categories" / f"{cid}.json",
+                    pool_size=pool_size,
+                    workers=workers,
+                )
+                if count > 0:
+                    kids_cat_out.append(
+                        {
+                            "id": cid,
+                            "file": f"kids/categories/{cid}.json",
+                            "title": label_es,
+                            "titleEn": label_en,
+                        }
+                    )
+            (REPO_ROOT / "kids" / "categories").mkdir(parents=True, exist_ok=True)
+            (REPO_ROOT / "kids" / "categories" / "index.json").write_text(
+                json.dumps({"categories": kids_cat_out}, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+        except Exception as e:
+            log_fn(f"  Error en kids/categories: {e}")
 
     # Update root index.json timestamp
     idx_path = REPO_ROOT / "index.json"
     idx = json.loads(idx_path.read_text(encoding="utf-8"))
     idx["updatedAt"] = now_iso()
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("\nDone!")
+    log_fn("==> ¡Listo!")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Seed tivistream-catalog v2 from DebridStream public lists.")
+    parser.add_argument("--pilot", action="store_true", help="Seed normal/home.json + 2 categories (action, comedy)")
+    parser.add_argument("--all", action="store_true", help="Seed normal home, normal categories, kids home, kids categories")
+    parser.add_argument("--targets", default="", help="Comma-separated: home,normal_categories,kids_home,kids_categories")
+    parser.add_argument("--max-home-rows", type=int, default=None, help="Optional cap on home rows for quick test")
+    parser.add_argument("--pool-size", type=int, default=120, help="Max items stored per row JSON (default: 120)")
+    parser.add_argument("--workers", type=int, default=10, help="Concurrent TMDB workers (default: 10)")
+    args = parser.parse_args()
+
+    tmdb_key = os.environ.get("TMDB_API_KEY", "").strip()
+    if args.targets:
+        targets = {t.strip() for t in args.targets.split(",") if t.strip()}
+    elif args.all:
+        targets = {"home", "normal_categories", "kids_home", "kids_categories"}
+    else:
+        targets = {"home", "normal_categories"}
+
+    run_seed(
+        tmdb_key=tmdb_key,
+        targets=targets,
+        pool_size=args.pool_size,
+        workers=args.workers,
+        pilot=args.pilot,
+        max_home_rows=args.max_home_rows,
+    )
 
 
 if __name__ == "__main__":

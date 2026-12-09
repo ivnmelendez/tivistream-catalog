@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "id": "normal-independent-movies-today-s-top-picks-for-you",
+      "file": "rows/normal-independent-movies-today-s-top-picks-for-you.json",
+      "title": "Selección de Hoy para Ti",
+      "titleEn": "Today's Top Picks for You",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/today-s-top-picks-for-you.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-gems-for-you",
+      "file": "rows/normal-independent-movies-gems-for-you.json",
+      "title": "Joyas para Ti",
+      "titleEn": "Gems for You",
+      "limit": 35,
+      "poolSize": 32,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/gems-for-you.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-90-minute-films",
+      "file": "rows/normal-independent-movies-90-minute-films.json",
+      "title": "Películas de 90 Minutos",
+      "titleEn": "90-Minute Films",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/90-minute-films.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-award-winning-films",
+      "file": "rows/normal-independent-movies-award-winning-films.json",
+      "title": "Películas Premiadas",
+      "titleEn": "Award-Winning Films",
+      "limit": 35,
+      "poolSize": 31,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/award-winning-films.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-comedy-movies",
+      "file": "rows/normal-independent-movies-comedy-movies.json",
+      "title": "Películas de Comedia",
+      "titleEn": "Comedy Movies",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/comedy-movies.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-critically-acclaimed-movies",
+      "file": "rows/normal-independent-movies-critically-acclaimed-movies.json",
+      "title": "Aclamadas por la Crítica",
+      "titleEn": "Critically Acclaimed",
+      "limit": 35,
+      "poolSize": 29,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/critically-acclaimed-movies.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-drama-movies",
+      "file": "rows/normal-independent-movies-drama-movies.json",
+      "title": "Películas de Drama",
+      "titleEn": "Drama Movies",
+      "limit": 35,
+      "poolSize": 33,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/drama-movies.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    },
+    {
+      "id": "normal-independent-movies-only-on-streaming",
+      "file": "rows/normal-independent-movies-only-on-streaming.json",
+      "title": "Solo en Streaming",
+      "titleEn": "Only on Streaming",
+      "limit": 35,
+      "poolSize": 30,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/independent/only-on-streaming.json",
+      "updatedAt": "2026-12-09T03:05:40Z"
+    }
+  ]
+}

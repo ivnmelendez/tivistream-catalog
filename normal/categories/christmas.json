@@ -1,0 +1,148 @@
+{
+  "rows": [
+    {
+      "id": "normal-christmas-movies-top-rated-christmas-movies",
+      "file": "rows/normal-christmas-movies-top-rated-christmas-movies.json",
+      "title": "Mejor Calificadas de Navidad",
+      "titleEn": "Top-Rated Christmas Movies",
+      "limit": 35,
+      "poolSize": 81,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/top-rated-christmas-movies.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-streaming-christmas-picks",
+      "file": "rows/normal-christmas-movies-streaming-christmas-picks.json",
+      "title": "Selección Navideña en Streaming",
+      "titleEn": "Streaming Christmas Picks",
+      "limit": 35,
+      "poolSize": 101,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/streaming-christmas-picks.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-new-christmas-movies",
+      "file": "rows/normal-christmas-movies-new-christmas-movies.json",
+      "title": "Estrenos de Navidad",
+      "titleEn": "New Christmas Movies",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/new-christmas-movies.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-christmas-rom-coms",
+      "file": "rows/normal-christmas-movies-christmas-rom-coms.json",
+      "title": "Comedias Románticas de Navidad",
+      "titleEn": "Christmas Rom-Coms",
+      "limit": 35,
+      "poolSize": 67,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-rom-coms.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-cozy-christmas-tv-movies",
+      "file": "rows/normal-christmas-movies-cozy-christmas-tv-movies.json",
+      "title": "Películas Navideñas Acogedoras",
+      "titleEn": "Cozy Christmas TV Movies",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-cozy-christmas-tv-movies-2010s",
+      "file": "rows/normal-christmas-movies-cozy-christmas-tv-movies-2010s.json",
+      "title": "Navidad Acogedora: 2010s",
+      "titleEn": "Cozy Christmas TV Movies: 2010s",
+      "limit": 35,
+      "poolSize": 120,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies-2010s.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-cozy-christmas-tv-movies-1990s-and-2000s",
+      "file": "rows/normal-christmas-movies-cozy-christmas-tv-movies-1990s-and-2000s.json",
+      "title": "Navidad Acogedora: 90s y 2000s",
+      "titleEn": "Cozy Christmas TV Movies: 1990s & 2000s",
+      "limit": 35,
+      "poolSize": 37,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/cozy-christmas-tv-movies-1990s-and-2000s.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-christmas-comedies",
+      "file": "rows/normal-christmas-movies-christmas-comedies.json",
+      "title": "Comedias Navideñas",
+      "titleEn": "Christmas Comedies",
+      "limit": 35,
+      "poolSize": 55,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-comedies.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-christmas-dramas",
+      "file": "rows/normal-christmas-movies-christmas-dramas.json",
+      "title": "Dramas Navideños",
+      "titleEn": "Christmas Dramas",
+      "limit": 35,
+      "poolSize": 27,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-dramas.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-family-christmas-movies",
+      "file": "rows/normal-christmas-movies-family-christmas-movies.json",
+      "title": "Navidad en Familia",
+      "titleEn": "Family Christmas Movies",
+      "limit": 35,
+      "poolSize": 52,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/family-christmas-movies.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-animated-christmas",
+      "file": "rows/normal-christmas-movies-animated-christmas.json",
+      "title": "Navidad Animada",
+      "titleEn": "Animated Christmas",
+      "limit": 35,
+      "poolSize": 52,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/animated-christmas.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    },
+    {
+      "id": "normal-christmas-movies-christmas-classics",
+      "file": "rows/normal-christmas-movies-christmas-classics.json",
+      "title": "Clásicos de Navidad",
+      "titleEn": "Christmas Classics",
+      "limit": 35,
+      "poolSize": 46,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/christmas/christmas-classics.json",
+      "updatedAt": "2026-12-09T03:00:23Z"
+    }
+  ]
+}

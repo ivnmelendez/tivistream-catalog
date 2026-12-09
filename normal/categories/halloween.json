@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "id": "normal-halloween-movies-dive-into-mental-mayhem",
+      "file": "rows/normal-halloween-movies-dive-into-mental-mayhem.json",
+      "title": "Caos Mental",
+      "titleEn": "Dive Into Mental Mayhem",
+      "limit": 35,
+      "poolSize": 102,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/dive-into-mental-mayhem.json",
+      "updatedAt": "2026-12-09T03:05:10Z"
+    },
+    {
+      "id": "normal-halloween-movies-enter-the-supernatural",
+      "file": "rows/normal-halloween-movies-enter-the-supernatural.json",
+      "title": "Mundo Sobrenatural",
+      "titleEn": "Enter the Supernatural",
+      "limit": 35,
+      "poolSize": 99,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/enter-the-supernatural.json",
+      "updatedAt": "2026-12-09T03:05:10Z"
+    },
+    {
+      "id": "normal-halloween-movies-newly-screaming-for-halloween",
+      "file": "rows/normal-halloween-movies-newly-screaming-for-halloween.json",
+      "title": "Nuevos Sustos de Halloween",
+      "titleEn": "Newly Screaming for Halloween",
+      "limit": 35,
+      "poolSize": 81,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/newly-screaming-for-halloween.json",
+      "updatedAt": "2026-12-09T03:05:10Z"
+    },
+    {
+      "id": "normal-halloween-movies-scares-critics-love",
+      "file": "rows/normal-halloween-movies-scares-critics-love.json",
+      "title": "Terror Aclamado por la Crítica",
+      "titleEn": "Scares Critics Love",
+      "limit": 35,
+      "poolSize": 55,
+      "itemRotation": "daily",
+      "refresh": "manual",
+      "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/halloween/scares-critics-love.json",
+      "updatedAt": "2026-12-09T03:05:10Z"
+    }
+  ]
+}
