@@ -18,10 +18,10 @@
       "title": "Series de Netflix",
       "titleEn": "Netflix Shows",
       "limit": 40,
-      "poolSize": 100,
+      "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:05:47Z"
+      "updatedAt": "2026-12-09T04:10:33Z"
     },
     {
       "id": "series-disney-plus",
@@ -29,10 +29,10 @@
       "title": "Series de Disney+",
       "titleEn": "Disney+ Shows",
       "limit": 40,
-      "poolSize": 100,
+      "poolSize": 51,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:05:47Z"
+      "updatedAt": "2026-12-09T04:10:33Z"
     },
     {
       "id": "series-hbo-max",
@@ -40,21 +40,10 @@
       "title": "Series de HBO Max",
       "titleEn": "HBO Max Shows",
       "limit": 40,
-      "poolSize": 100,
+      "poolSize": 40,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:05:47Z"
-    },
-    {
-      "id": "series-prime-video",
-      "file": "rows/series-prime-video.json",
-      "title": "Series de Prime Video",
-      "titleEn": "Prime Video Shows",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-09T04:05:47Z"
+      "updatedAt": "2026-12-09T04:10:33Z"
     },
     {
       "id": "series-apple-tv",
@@ -62,10 +51,10 @@
       "title": "Series de Apple TV+",
       "titleEn": "Apple TV+ Shows",
       "limit": 40,
-      "poolSize": 100,
+      "poolSize": 15,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T04:05:47Z"
+      "updatedAt": "2026-12-09T04:10:33Z"
     }
   ]
 }

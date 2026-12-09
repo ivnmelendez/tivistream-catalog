@@ -38,6 +38,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
 sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
+import build_movies_and_series as bms
 
 
 def detect_default_tmdb_key() -> str:
@@ -76,14 +77,20 @@ class ScrapeWorker(QThread):
         try:
             stream = StreamToSignal(self.log)
             with redirect_stdout(stream):
-                sc.run_seed(
-                    tmdb_key=self.tmdb_key,
-                    targets=self.targets,
-                    pool_size=self.pool_size,
-                    workers=10,
-                    pilot=False,
-                    log_fn=lambda msg: self.log.emit(msg),
-                )
+                seed_targets = self.targets - {"movies_series"}
+                if seed_targets:
+                    sc.run_seed(
+                        tmdb_key=self.tmdb_key,
+                        targets=seed_targets,
+                        pool_size=self.pool_size,
+                        workers=10,
+                        pilot=False,
+                        log_fn=lambda msg: self.log.emit(msg),
+                    )
+                if "movies_series" in self.targets:
+                    self.log.emit("==> Actualizando Películas (pool) y Series de Plataformas (MX, últimos 365 días)...")
+                    os.environ["TMDB_API_KEY"] = self.tmdb_key
+                    bms.main()
             self.finished_ok.emit(True, "Scrapeo completado correctamente.")
         except Exception as e:
             self.finished_ok.emit(False, f"Error: {e}")
@@ -138,7 +145,9 @@ class CatalogManagerWindow(QMainWindow):
         self.cb_kids_home.setChecked(True)
         self.cb_kids_cats = QCheckBox("Kids: Categorías (17 géneros)")
         self.cb_kids_cats.setChecked(True)
-        for cb in (self.cb_home, self.cb_norm_cats, self.cb_kids_home, self.cb_kids_cats):
+        self.cb_movies_series = QCheckBox("Películas + Series Plataformas (MX)")
+        self.cb_movies_series.setChecked(True)
+        for cb in (self.cb_home, self.cb_norm_cats, self.cb_kids_home, self.cb_kids_cats, self.cb_movies_series):
             checks.addWidget(cb)
         layout.addLayout(checks)
 
@@ -212,6 +221,8 @@ class CatalogManagerWindow(QMainWindow):
             targets.add("kids_home")
         if self.cb_kids_cats.isChecked():
             targets.add("kids_categories")
+        if self.cb_movies_series.isChecked():
+            targets.add("movies_series")
         if not targets:
             QMessageBox.warning(self, "Nada seleccionado", "Selecciona al menos una sección para scrapear.")
             return

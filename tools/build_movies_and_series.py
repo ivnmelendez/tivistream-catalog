@@ -9,6 +9,7 @@ Builds:
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -27,7 +28,9 @@ SERIES_PROVIDERS = [
 ]
 
 
-def fetch_tmdb_provider_series(tmdb_key: str, provider_id: int, max_items: int = 100) -> list[dict]:
+def fetch_tmdb_provider_series(tmdb_key: str, provider_id: int, max_items: int = 100, recent_days: int = 365) -> list[dict]:
+    today = datetime.now(timezone.utc).date()
+    since = today - timedelta(days=recent_days)
     items = []
     seen = set()
     for page in range(1, 7):
@@ -36,9 +39,11 @@ def fetch_tmdb_provider_series(tmdb_key: str, provider_id: int, max_items: int =
             params={
                 "api_key": tmdb_key,
                 "with_watch_providers": str(provider_id),
-                "watch_region": "US",
-                "sort_by": "popularity.desc",
-                "vote_count.gte": 20,
+                "watch_region": "MX",
+                "first_air_date.gte": since.isoformat(),
+                "first_air_date.lte": today.isoformat(),
+                "sort_by": "first_air_date.desc",
+                "vote_count.gte": 10,
                 "page": page,
             },
             timeout=15,
