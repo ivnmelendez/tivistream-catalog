@@ -316,14 +316,14 @@ def build_nuvio_item(raw: dict, imdb_id: str, meta: dict) -> dict:
         "genres_en",
         "runtime",
         "rating",
-        "age_rating",
         "age_rating_us",
-        "origin_countries",
         "original_language",
         "cast",
         "director",
         "seasons",
     ):
+        if field == "runtime" and stremio_type == "series":
+            continue
         val = meta.get(field)
         if val:
             out[field] = val
@@ -342,10 +342,8 @@ def build_nuvio_item(raw: dict, imdb_id: str, meta: dict) -> dict:
         out["description_en"] = raw["overview"]
     if not out.get("rating") and raw.get("rating"):
         out["rating"] = raw["rating"]
-    if not out.get("runtime") and raw.get("runTimeMinutes"):
+    if stremio_type != "series" and not out.get("runtime") and raw.get("runTimeMinutes"):
         out["runtime"] = f"{raw['runTimeMinutes']} min"
-    if not out.get("origin_countries") and raw.get("originCountries"):
-        out["origin_countries"] = raw["originCountries"]
     if not out.get("original_language") and raw.get("originalLanguage"):
         out["original_language"] = raw["originalLanguage"]
 
