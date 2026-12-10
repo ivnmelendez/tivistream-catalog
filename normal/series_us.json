@@ -9,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-disney-plus-us",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-hbo-max-us",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-prime-video-us",
@@ -42,7 +42,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-apple-tv-us",
@@ -50,10 +50,10 @@
       "title": "Series de Apple TV+",
       "titleEn": "Apple TV+ Shows",
       "limit": 40,
-      "poolSize": 78,
+      "poolSize": 77,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-hulu-us",
@@ -64,7 +64,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     },
     {
       "id": "series-peacock-us",
@@ -75,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-09T20:27:25Z"
+      "updatedAt": "2026-12-10T05:52:26Z"
     }
   ]
 }
