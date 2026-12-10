@@ -39,6 +39,7 @@ REPO_ROOT = TOOLS_DIR.parent
 sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 import build_movies_and_series as bms
+import build_home_head as bhh
 
 
 def detect_default_tmdb_key() -> str:
@@ -327,6 +328,7 @@ class CatalogManagerWindow(QMainWindow):
 
     def _git_push(self):
         try:
+            bhh.build_all()
             subprocess.run(["git", "-C", str(REPO_ROOT), "add", "."], check=True)
             status = subprocess.run(
                 ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],
@@ -339,8 +341,17 @@ class CatalogManagerWindow(QMainWindow):
                 return
             msg = f"Update catalog v2 ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
             subprocess.run(["git", "-C", str(REPO_ROOT), "commit", "-m", msg], check=True)
+            gen_sha = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "rev-parse", "--short=12", "HEAD"],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+            bhh.stamp_index_gen(gen_sha)
+            subprocess.run(["git", "-C", str(REPO_ROOT), "add", "index.json"], check=True)
+            subprocess.run(["git", "-C", str(REPO_ROOT), "commit", "-m", f"Stamp catalog gen {gen_sha}"], check=True)
             subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], check=True)
-            QMessageBox.information(self, "Publicado", "Cambios subidos correctamente a ivnmelendez/tivistream-catalog.")
+            QMessageBox.information(self, "Publicado", f"Cambios subidos (gen {gen_sha}) a ivnmelendez/tivistream-catalog.")
         except Exception as e:
             QMessageBox.critical(self, "Error en Git", str(e))
 
