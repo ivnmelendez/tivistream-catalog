@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/classics/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T20:26:29Z"
+      "updatedAt": "2026-12-10T19:00:57Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/classics/gems-for-you.json",
-        "updatedAt": "2026-12-09T20:26:29Z"
+        "updatedAt": "2026-12-10T19:00:57Z"
       }
     ]
   }

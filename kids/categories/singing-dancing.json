@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/singing-and-dancing/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T20:27:04Z"
+      "updatedAt": "2026-12-10T19:01:08Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/singing-and-dancing/watch-with-the-family.json",
-        "updatedAt": "2026-12-09T20:27:04Z"
+        "updatedAt": "2026-12-10T19:01:08Z"
       }
     ]
   }

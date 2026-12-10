@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-09T20:26:46Z"
+      "updatedAt": "2026-12-10T19:01:01Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/gems-for-you.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-action-and-adventure-movies",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/action-and-adventure-movies.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-exciting-movies",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/exciting-movies.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-only-on-streaming",
@@ -63,7 +63,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/only-on-streaming.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-beyond-the-stars",
@@ -75,7 +75,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/beyond-the-stars.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-sci-fi-classics",
@@ -87,7 +87,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-classics.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-future-worlds",
@@ -99,7 +99,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/future-worlds.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-sci-fi-essentials",
@@ -111,7 +111,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-essentials.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-everyones-watching-sci-fi",
@@ -123,7 +123,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/everyones-watching-sci-fi.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-fan-favorite-sci-fi",
@@ -135,7 +135,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/fan-favorite-sci-fi.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-space-and-beyond",
@@ -147,7 +147,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/space-and-beyond.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-mind-bending-sci-fi",
@@ -159,7 +159,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/mind-bending-sci-fi.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       },
       {
         "id": "normal-scifi-movies-sci-fi-and-fantasy-movies",
@@ -171,7 +171,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/sci-fi/sci-fi-and-fantasy-movies.json",
-        "updatedAt": "2026-12-09T20:26:46Z"
+        "updatedAt": "2026-12-10T19:01:01Z"
       }
     ]
   }

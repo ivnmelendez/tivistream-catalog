@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/fantasy/everyone-s-watching.json",
-      "updatedAt": "2026-12-09T20:26:58Z"
+      "updatedAt": "2026-12-10T19:01:05Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/fantasy/animated.json",
-        "updatedAt": "2026-12-09T20:26:58Z"
+        "updatedAt": "2026-12-10T19:01:05Z"
       },
       {
         "id": "kids-fantasy-movies-watch-with-the-family",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/fantasy/watch-with-the-family.json",
-        "updatedAt": "2026-12-09T20:26:58Z"
+        "updatedAt": "2026-12-10T19:01:05Z"
       }
     ]
   }
