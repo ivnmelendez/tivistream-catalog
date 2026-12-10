@@ -167,6 +167,59 @@ def fetch_json(session: requests.Session, url: str, timeout: int = 20) -> Any:
     return resp.json()
 
 
+def fetch_tmdb_credits_and_seasons(tmdb_key: str, tmdb_type: str, tmdb_id: int) -> dict[str, Any]:
+    """Fetches top 3 cast names, 1-2 directors/creators, and (for TV) number_of_seasons in 1 TMDB call."""
+    out: dict[str, Any] = {}
+    if not tmdb_key:
+        return out
+    try:
+        r = requests.get(
+            f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
+            params={"api_key": tmdb_key, "append_to_response": "credits"},
+            timeout=15,
+        )
+        if not r.ok:
+            return out
+        data = r.json()
+        credits = data.get("credits") or {}
+        cast_names: list[str] = []
+        for c in (credits.get("cast") or []):
+            name = (c.get("name") or "").strip()
+            if name and name not in cast_names:
+                cast_names.append(name)
+                if len(cast_names) >= 3:
+                    break
+        if cast_names:
+            out["cast"] = cast_names
+
+        directors: list[str] = []
+        if tmdb_type == "tv":
+            for creator in (data.get("created_by") or []):
+                name = (creator.get("name") or "").strip()
+                if name and name not in directors:
+                    directors.append(name)
+                    if len(directors) >= 2:
+                        break
+        if not directors:
+            for crew in (credits.get("crew") or []):
+                if crew.get("job") == "Director":
+                    name = (crew.get("name") or "").strip()
+                    if name and name not in directors:
+                        directors.append(name)
+                        if len(directors) >= 2:
+                            break
+        if directors:
+            out["director"] = directors
+
+        if tmdb_type == "tv":
+            seasons = data.get("number_of_seasons")
+            if isinstance(seasons, int) and seasons > 0:
+                out["seasons"] = seasons
+    except Exception:
+        pass
+    return out
+
+
 def resolve_tmdb_item(
     tmdb_key: str,
     media_type: str,
@@ -220,6 +273,10 @@ def resolve_tmdb_item(
         except Exception:
             pass
 
+    extra = fetch_tmdb_credits_and_seasons(tmdb_key, tmdb_type, tmdb_id)
+    if extra:
+        meta.update(extra)
+
     if origin_countries:
         meta["origin_countries"] = origin_countries
     if original_language:
@@ -263,6 +320,9 @@ def build_nuvio_item(raw: dict, imdb_id: str, meta: dict) -> dict:
         "age_rating_us",
         "origin_countries",
         "original_language",
+        "cast",
+        "director",
+        "seasons",
     ):
         val = meta.get(field)
         if val:
