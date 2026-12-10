@@ -303,6 +303,7 @@ def sync_new_images_rclone(
                 "--checkers",
                 str(transfers),
                 "--no-traverse",
+                "--s3-no-check-bucket",
                 "--header-upload",
                 f"Cache-Control: {IMMUTABLE_CACHE_CONTROL}",
             ],
