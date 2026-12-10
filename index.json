@@ -1,16 +1,19 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T05:51:36Z",
+  "updatedAt": "2026-12-10T17:50:46Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
     "series": "normal/series.json",
     "movies_us": "normal/movies_us.json",
     "series_us": "normal/series_us.json",
-    "categories": "normal/categories/index.json"
+    "categories": "normal/categories/index.json",
+    "homeHead": "normal/home-head.json"
   },
   "kids": {
     "home": "kids/home.json",
-    "categories": "kids/categories/index.json"
-  }
+    "categories": "kids/categories/index.json",
+    "homeHead": "kids/home-head.json"
+  },
+  "gen": "d214788c9ee8"
 }
