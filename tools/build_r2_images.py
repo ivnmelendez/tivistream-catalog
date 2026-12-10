@@ -145,20 +145,49 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Count unique assets and pending uploads without downloading")
     parser.add_argument("--workers", type=int, default=6, help="Parallel download/convert/upload workers (default: 6)")
     parser.add_argument("--limit", type=int, default=0, help="Optional cap on assets to process in this run (0 = all)")
+    parser.add_argument("--export-dir", type=str, default=None, help="Convert locally into <dir>/p and <dir>/b for bulk rclone upload")
+    parser.add_argument("--mark-dir-uploaded", type=str, default=None, help="Record all .webp files from <dir> in the local manifest after rclone finishes")
     parser.add_argument("--stamp-index", type=str, default=None, help="Public R2 base URL to stamp into index.json after upload")
     args = parser.parse_args()
 
-    posters, backdrops = collect_unique_assets()
     manifest = load_manifest()
     uploaded: dict[str, int] = manifest.setdefault("uploaded", {})
 
+    if args.mark_dir_uploaded:
+        export_root = Path(args.mark_dir_uploaded)
+        added = 0
+        for sub in ("p", "b"):
+            sub_dir = export_root / sub
+            if not sub_dir.exists():
+                continue
+            for fp in sub_dir.glob("*.webp"):
+                key = f"{sub}/{fp.name}"
+                if key not in uploaded:
+                    uploaded[key] = fp.stat().st_size
+                    added += 1
+        save_manifest(manifest)
+        print(f"Marked {added:,} exported WebP files as uploaded (manifest total: {len(uploaded):,}).")
+        if args.stamp_index:
+            stamp_index_image_base(args.stamp_index)
+            print(f"Stamped index.json with imageBaseUrl={args.stamp_index.rstrip('/')}")
+        return
+
+    posters, backdrops = collect_unique_assets()
+    export_root = Path(args.export_dir) if args.export_dir else None
+
     pending: list[tuple[str, str, int, int]] = []
     for key, url in posters.items():
-        if key not in uploaded:
-            pending.append((key, url, POSTER_WIDTH, POSTER_QUALITY))
+        if key in uploaded:
+            continue
+        if export_root and (export_root / key).exists():
+            continue
+        pending.append((key, url, POSTER_WIDTH, POSTER_QUALITY))
     for key, url in backdrops.items():
-        if key not in uploaded:
-            pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
+        if key in uploaded:
+            continue
+        if export_root and (export_root / key).exists():
+            continue
+        pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
 
     total_assets = len(posters) + len(backdrops)
     print(f"Unique catalog assets: {len(posters):,} posters (p/500) + {len(backdrops):,} backdrops (b/780) = {total_assets:,}")
@@ -177,7 +206,13 @@ def main() -> None:
     if pending:
         import requests
 
+        if export_root:
+            (export_root / "p").mkdir(parents=True, exist_ok=True)
+            (export_root / "b").mkdir(parents=True, exist_ok=True)
+
         session = requests.Session()
+        adapter = requests.adapters.HTTPAdapter(pool_connections=max(args.workers, 16), pool_maxsize=max(args.workers, 16))
+        session.mount("https://", adapter)
         lock = threading.Lock()
         done_count = 0
         fail_count = 0
@@ -190,14 +225,24 @@ def main() -> None:
                 resp = session.get(url, timeout=20)
                 resp.raise_for_status()
                 webp_bytes = convert_to_webp(resp.content, width, quality)
-                upload_via_wrangler(args.bucket, key, webp_bytes)
+                if export_root:
+                    out_path = export_root / key
+                    tmp_path = out_path.with_suffix(".tmp")
+                    tmp_path.write_bytes(webp_bytes)
+                    tmp_path.replace(out_path)
+                else:
+                    upload_via_wrangler(args.bucket, key, webp_bytes)
                 with lock:
-                    uploaded[key] = len(webp_bytes)
+                    if not export_root:
+                        uploaded[key] = len(webp_bytes)
                     done_count += 1
                     total_bytes += len(webp_bytes)
-                    if done_count % 50 == 0:
-                        save_manifest(manifest)
-                        print(f"  Progress: {done_count:,}/{len(pending):,} uploaded ({total_bytes / (1024 * 1024):.1f} MB)")
+                    step = 200 if export_root else 50
+                    if done_count % step == 0:
+                        if not export_root:
+                            save_manifest(manifest)
+                        action = "exported" if export_root else "uploaded"
+                        print(f"  Progress: {done_count:,}/{len(pending):,} {action} ({total_bytes / (1024 * 1024):.1f} MB)")
             except Exception as e:
                 with lock:
                     fail_count += 1
@@ -206,12 +251,14 @@ def main() -> None:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
             list(pool.map(process_one, pending))
 
-        save_manifest(manifest)
-        print(f"Done: {done_count:,} uploaded ({total_bytes / (1024 * 1024):.1f} MB), {fail_count:,} failed.")
+        if not export_root:
+            save_manifest(manifest)
+        action = "exported" if export_root else "uploaded"
+        print(f"Done: {done_count:,} {action} ({total_bytes / (1024 * 1024):.1f} MB), {fail_count:,} failed.")
     else:
-        print("Nothing to upload.")
+        print("Nothing to process.")
 
-    if args.stamp_index:
+    if args.stamp_index and not export_root:
         stamp_index_image_base(args.stamp_index)
         print(f"Stamped index.json with imageBaseUrl={args.stamp_index.rstrip('/')}")
 
