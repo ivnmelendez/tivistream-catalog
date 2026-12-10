@@ -2,7 +2,8 @@
 """
 TiviStream Catalog v2 Manager (PySide6 - macOS)
 Minimalist UI to scrape DebridStream public lists into tivistream-catalog (v2),
-manage Spanish row titles, inspect the local SQLite TMDB cache, and push to GitHub.
+manage Spanish row titles, inspect the local SQLite TMDB/R2 cache, sync new
+WebP artwork to Cloudflare R2, and push to GitHub.
 """
 import io
 import json
@@ -40,6 +41,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 import build_movies_and_series as bms
 import build_home_head as bhh
+import build_r2_images as br2
 
 
 def detect_default_tmdb_key() -> str:
@@ -68,11 +70,12 @@ class ScrapeWorker(QThread):
     log = Signal(str)
     finished_ok = Signal(bool, str)
 
-    def __init__(self, tmdb_key: str, targets: set[str], pool_size: int):
+    def __init__(self, tmdb_key: str, targets: set[str], pool_size: int, sync_r2: bool = True):
         super().__init__()
         self.tmdb_key = tmdb_key
         self.targets = targets
         self.pool_size = pool_size
+        self.sync_r2 = sync_r2
 
     def run(self):
         try:
@@ -92,9 +95,31 @@ class ScrapeWorker(QThread):
                     self.log.emit("==> Actualizando Películas (pool) y Series de Plataformas (MX, últimos 365 días)...")
                     os.environ["TMDB_API_KEY"] = self.tmdb_key
                     bms.main()
+                if self.sync_r2:
+                    try:
+                        br2.sync_new_images_rclone(log_fn=lambda msg: self.log.emit(msg))
+                    except Exception as r2_err:
+                        self.log.emit(
+                            f"WARN R2 sync omitido: {r2_err} (puedes reintentarlo con el botón 'Sincronizar R2')."
+                        )
             self.finished_ok.emit(True, "Scrapeo completado correctamente.")
         except Exception as e:
             self.finished_ok.emit(False, f"Error: {e}")
+
+
+class R2SyncWorker(QThread):
+    log = Signal(str)
+    finished_ok = Signal(bool, str)
+
+    def run(self):
+        try:
+            uploaded, failed = br2.sync_new_images_rclone(log_fn=lambda msg: self.log.emit(msg))
+            if uploaded == 0 and failed == 0:
+                self.finished_ok.emit(True, "R2 ya estaba al día (0 imágenes nuevas pendientes).")
+            else:
+                self.finished_ok.emit(True, f"Sincronización R2 terminada: {uploaded:,} subidas, {failed:,} fallidas.")
+        except Exception as e:
+            self.finished_ok.emit(False, f"Error en R2: {e}")
 
 
 class CatalogManagerWindow(QMainWindow):
@@ -103,7 +128,9 @@ class CatalogManagerWindow(QMainWindow):
         self.setWindowTitle("TiviStream Catalog v2 Manager")
         self.resize(980, 680)
         self.conn = sc.init_db()
+        br2.init_r2_db(self.conn)
         self.worker: ScrapeWorker | None = None
+        self.r2_worker: R2SyncWorker | None = None
 
         tabs = QTabWidget()
         tabs.addTab(self._build_scrape_tab(), "Scrapear y Publicar")
@@ -152,12 +179,24 @@ class CatalogManagerWindow(QMainWindow):
             checks.addWidget(cb)
         layout.addLayout(checks)
 
+        r2_row = QHBoxLayout()
+        self.cb_r2_sync = QCheckBox("Subir imágenes nuevas a Cloudflare R2 (WebP) al terminar el scrapeo")
+        self.cb_r2_sync.setChecked(True)
+        r2_row.addWidget(self.cb_r2_sync)
+        r2_row.addStretch(1)
+        layout.addLayout(r2_row)
+
         # Action buttons
         btns = QHBoxLayout()
         self.btn_scrape = QPushButton("Scrapear / Actualizar Seleccionados")
         self.btn_scrape.setStyleSheet("padding: 8px 16px; font-weight: bold;")
         self.btn_scrape.clicked.connect(self._start_scrape)
         btns.addWidget(self.btn_scrape)
+
+        self.btn_r2_sync = QPushButton("Sincronizar R2 (WebP)")
+        self.btn_r2_sync.setStyleSheet("padding: 8px 16px;")
+        self.btn_r2_sync.clicked.connect(self._start_r2_sync)
+        btns.addWidget(self.btn_r2_sync)
 
         self.btn_push = QPushButton("Subir cambios a GitHub (tivistream-catalog)")
         self.btn_push.setStyleSheet("padding: 8px 16px;")
@@ -207,9 +246,10 @@ class CatalogManagerWindow(QMainWindow):
         cached_titles = cur.fetchone()[0]
         cur2 = self.conn.execute("SELECT COUNT(*) FROM row_titles")
         row_count = cur2.fetchone()[0]
+        r2_count = br2.count_uploaded_images(self.conn)
         self.stats_label.setText(
-            f"Caché SQLite local: {cached_titles:,} títulos hidratados (0 llamadas repetidas a TMDB)  |  "
-            f"{row_count} filas registradas  |  Repo: {REPO_ROOT}"
+            f"Caché SQLite: {cached_titles:,} títulos  |  {row_count} filas  |  "
+            f"{r2_count:,} imágenes en R2  |  Repo: {REPO_ROOT}"
         )
 
     def _start_scrape(self):
@@ -229,12 +269,14 @@ class CatalogManagerWindow(QMainWindow):
             return
 
         self.btn_scrape.setEnabled(False)
+        self.btn_r2_sync.setEnabled(False)
         self.log_box.clear()
         self.log_box.append(f"Iniciando scrapeo ({', '.join(sorted(targets))})...")
         self.worker = ScrapeWorker(
             tmdb_key=self.tmdb_input.text().strip(),
             targets=targets,
             pool_size=self.pool_spin.value(),
+            sync_r2=self.cb_r2_sync.isChecked(),
         )
         self.worker.log.connect(self.log_box.append)
         self.worker.finished_ok.connect(self._on_scrape_done)
@@ -242,6 +284,7 @@ class CatalogManagerWindow(QMainWindow):
 
     def _on_scrape_done(self, ok: bool, msg: str):
         self.btn_scrape.setEnabled(True)
+        self.btn_r2_sync.setEnabled(True)
         self.log_box.append(f"\n{msg}")
         self._refresh_stats()
         self._load_titles_table()
@@ -249,6 +292,26 @@ class CatalogManagerWindow(QMainWindow):
             QMessageBox.information(self, "Listo", msg)
         else:
             QMessageBox.critical(self, "Error", msg)
+
+    def _start_r2_sync(self):
+        self.btn_scrape.setEnabled(False)
+        self.btn_r2_sync.setEnabled(False)
+        self.log_box.clear()
+        self.log_box.append("Verificando imágenes nuevas para Cloudflare R2...")
+        self.r2_worker = R2SyncWorker()
+        self.r2_worker.log.connect(self.log_box.append)
+        self.r2_worker.finished_ok.connect(self._on_r2_sync_done)
+        self.r2_worker.start()
+
+    def _on_r2_sync_done(self, ok: bool, msg: str):
+        self.btn_scrape.setEnabled(True)
+        self.btn_r2_sync.setEnabled(True)
+        self.log_box.append(f"\n{msg}")
+        self._refresh_stats()
+        if ok:
+            QMessageBox.information(self, "R2", msg)
+        else:
+            QMessageBox.critical(self, "Error en R2", msg)
 
     def _load_titles_table(self):
         cur = self.conn.execute("SELECT row_id, title_en, title_es FROM row_titles ORDER BY row_id")
