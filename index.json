@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T19:02:55Z",
+  "updatedAt": "2026-12-11T02:58:01Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -16,5 +16,82 @@
     "homeHead": "kids/home-head.json"
   },
   "gen": "e678d72cbc56",
-  "imageBaseUrl": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev"
+  "imageBaseUrl": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev",
+  "profileShowcase": {
+    "normal": [
+      {
+        "id": "tt10098420",
+        "type": "movie",
+        "title": "Drummer Boy",
+        "year": 2026,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/5KF459N6jOfRV7kV9XV7ZQdCLKK.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/bx056S0x0dp7qt5HSQFx5Sc0KAc.png",
+        "genres": [
+          "Bélica",
+          "Romance",
+          "Música"
+        ],
+        "genres_en": [
+          "War",
+          "Romance",
+          "Music"
+        ]
+      },
+      {
+        "id": "tt36475261",
+        "type": "series",
+        "title": "Pride and Prejudice",
+        "year": 2026,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/yeoijfjaZkx17Pcw2jsrz7pU0a7.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/8edJROu9HTo1Khiraz5npdrz12d.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/dM6yg0hDcbnfFIMea4OBQI7ZC2p.png",
+        "genres": [
+          "Drama"
+        ],
+        "genres_en": [
+          "Drama"
+        ]
+      }
+    ],
+    "kids": [
+      {
+        "id": "tt16995302",
+        "type": "movie",
+        "title": "The Man with the Bag",
+        "year": 2026,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/qFpfbl1zKyZswhlHvHcwZWjSpz6.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/cxNapqIxbpCRssRJckLb9YnQ4LA.png",
+        "genres": [
+          "Familia",
+          "Comedia",
+          "Acción"
+        ],
+        "genres_en": [
+          "Family",
+          "Comedy",
+          "Action"
+        ]
+      },
+      {
+        "id": "tt14164922",
+        "type": "series",
+        "title": "Asterix & Obelix: The Big Fight",
+        "year": 2025,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/rLUC7hOsXtYCg1DfUIVpnes4VJX.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/ibzy2dErY2KRMsAVL1kgIb86e7i.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/n9QM6x9a7S1ovFFSDYOVV0Kpe4V.png",
+        "genres": [
+          "Animación",
+          "Action & Adventure",
+          "Comedia"
+        ],
+        "genres_en": [
+          "Animation",
+          "Action & Adventure",
+          "Comedy"
+        ]
+      }
+    ]
+  }
 }
