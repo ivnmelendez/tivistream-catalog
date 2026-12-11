@@ -167,6 +167,8 @@ def _pick_showcase_slide(row_file_rel: str | None, preferred_type: str | None = 
         "year": pick.get("year"),
         "backdrop": bg,
     }
+    if pick.get("title_es"):
+        slide["title_es"] = pick["title_es"]
     if pick.get("logo"):
         slide["logo"] = pick["logo"]
     if pick.get("logo_en"):

@@ -258,20 +258,41 @@ def resolve_tmdb_item(
         except Exception:
             pass
 
-    # Fallback to es-ES overview if es-MX had no Spanish description
-    if not meta.get("description") and tmdb_key:
-        try:
-            r_es = requests.get(
-                f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
-                params={"api_key": tmdb_key, "language": "es-ES"},
-                timeout=12,
-            )
-            if r_es.ok:
-                ov = (r_es.json().get("overview") or "").strip()
-                if ov:
-                    meta["description"] = ov
-        except Exception:
-            pass
+    # Fetch official Spanish title (es-MX, fallback es-ES) and es-ES overview fallback
+    if tmdb_key:
+        if not meta.get("title_es"):
+            try:
+                r_mx = requests.get(
+                    f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
+                    params={"api_key": tmdb_key, "language": "es-MX"},
+                    timeout=12,
+                )
+                if r_mx.ok:
+                    d_mx = r_mx.json()
+                    t_mx = (d_mx.get("title") if tmdb_type == "movie" else d_mx.get("name") or "").strip()
+                    if t_mx:
+                        meta["title_es"] = t_mx
+            except Exception:
+                pass
+        if not meta.get("description") or not meta.get("title_es"):
+            try:
+                r_es = requests.get(
+                    f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
+                    params={"api_key": tmdb_key, "language": "es-ES"},
+                    timeout=12,
+                )
+                if r_es.ok:
+                    d_es = r_es.json()
+                    if not meta.get("description"):
+                        ov = (d_es.get("overview") or "").strip()
+                        if ov:
+                            meta["description"] = ov
+                    if not meta.get("title_es"):
+                        t_es = (d_es.get("title") if tmdb_type == "movie" else d_es.get("name") or "").strip()
+                        if t_es:
+                            meta["title_es"] = t_es
+            except Exception:
+                pass
 
     extra = fetch_tmdb_credits_and_seasons(tmdb_key, tmdb_type, tmdb_id)
     if extra:
@@ -294,11 +315,15 @@ def build_nuvio_item(raw: dict, imdb_id: str, meta: dict) -> dict:
     except Exception:
         year_int = None
 
+    en_title = (raw.get("title") or imdb_id).strip()
     out: dict[str, Any] = {
         "id": imdb_id,
         "type": stremio_type,
-        "title": raw.get("title") or imdb_id,
+        "title": en_title,
     }
+    title_es = (meta.get("title_es") or "").strip()
+    if title_es and title_es.lower() != en_title.lower():
+        out["title_es"] = title_es
     if year_int:
         out["year"] = year_int
     if raw.get("tmdbId"):

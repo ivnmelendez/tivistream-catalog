@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:59:08Z",
+  "updatedAt": "2026-12-11T18:21:53Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -44,6 +44,7 @@
         "title": "Pride and Prejudice",
         "year": 2026,
         "backdrop": "https://image.tmdb.org/t/p/w1280/yeoijfjaZkx17Pcw2jsrz7pU0a7.jpg",
+        "title_es": "Orgullo y prejuicio",
         "logo": "https://image.tmdb.org/t/p/w500/8edJROu9HTo1Khiraz5npdrz12d.png",
         "logo_en": "https://image.tmdb.org/t/p/w500/dM6yg0hDcbnfFIMea4OBQI7ZC2p.png",
         "genres": [
@@ -61,6 +62,7 @@
         "title": "The Man with the Bag",
         "year": 2026,
         "backdrop": "https://image.tmdb.org/t/p/w1280/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
+        "title_es": "Misión bolsa mágica",
         "logo": "https://image.tmdb.org/t/p/w500/qFpfbl1zKyZswhlHvHcwZWjSpz6.png",
         "logo_en": "https://image.tmdb.org/t/p/w500/cxNapqIxbpCRssRJckLb9YnQ4LA.png",
         "genres": [
@@ -80,6 +82,7 @@
         "title": "Asterix & Obelix: The Big Fight",
         "year": 2025,
         "backdrop": "https://image.tmdb.org/t/p/w1280/rLUC7hOsXtYCg1DfUIVpnes4VJX.jpg",
+        "title_es": "Astérix y Obélix: El combate de los jefes",
         "logo": "https://image.tmdb.org/t/p/w500/ibzy2dErY2KRMsAVL1kgIb86e7i.png",
         "logo_en": "https://image.tmdb.org/t/p/w500/n9QM6x9a7S1ovFFSDYOVV0Kpe4V.png",
         "genres": [
