@@ -14,7 +14,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/adventures.json",
-        "updatedAt": "2026-12-10T19:01:07Z"
+        "updatedAt": "2026-12-11T17:57:29Z"
       },
       {
         "id": "kids-friends-shows-animated",
@@ -26,7 +26,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/animated.json",
-        "updatedAt": "2026-12-10T19:01:07Z"
+        "updatedAt": "2026-12-11T17:57:29Z"
       },
       {
         "id": "kids-friends-shows-funny",
@@ -38,7 +38,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/funny.json",
-        "updatedAt": "2026-12-10T19:01:07Z"
+        "updatedAt": "2026-12-11T17:57:29Z"
       },
       {
         "id": "kids-friends-shows-girls-take-the-lead",
@@ -50,7 +50,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/friends/girls-take-the-lead.json",
-        "updatedAt": "2026-12-10T19:01:07Z"
+        "updatedAt": "2026-12-11T17:57:29Z"
       },
       {
         "id": "kids-friends-movies-we-think-you-ll-love-these",
@@ -62,7 +62,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/friends/we-think-you-ll-love-these.json",
-        "updatedAt": "2026-12-10T19:01:07Z"
+        "updatedAt": "2026-12-11T17:57:29Z"
       }
     ]
   }

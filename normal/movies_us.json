@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-disney-plus-us",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-hbo-max-us",
@@ -31,7 +31,7 @@
       "poolSize": 84,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-prime-video-us",
@@ -42,7 +42,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-apple-tv-us",
@@ -53,7 +53,7 @@
       "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-hulu-us",
@@ -64,7 +64,7 @@
       "poolSize": 70,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "movies-peacock-us",
@@ -72,10 +72,10 @@
       "title": "Películas de Peacock",
       "titleEn": "Peacock Movies",
       "limit": 40,
-      "poolSize": 77,
+      "poolSize": 78,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     }
   ]
 }

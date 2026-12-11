@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/today-s-top-picks-for-you.json",
-      "updatedAt": "2026-12-10T19:00:57Z"
+      "updatedAt": "2026-12-11T17:56:41Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/gems-for-you.json",
-        "updatedAt": "2026-12-10T19:00:57Z"
+        "updatedAt": "2026-12-11T17:56:41Z"
       },
       {
         "id": "normal-canadian-movies-comedy-movies",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/comedy-movies.json",
-        "updatedAt": "2026-12-10T19:00:57Z"
+        "updatedAt": "2026-12-11T17:56:41Z"
       },
       {
         "id": "normal-canadian-movies-drama-movies",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/movies/canadian/drama-movies.json",
-        "updatedAt": "2026-12-10T19:00:57Z"
+        "updatedAt": "2026-12-11T17:56:41Z"
       }
     ]
   }

@@ -9,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-disney-plus-us",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-hbo-max-us",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-prime-video-us",
@@ -42,7 +42,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-apple-tv-us",
@@ -53,7 +53,7 @@
       "poolSize": 77,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-hulu-us",
@@ -64,7 +64,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     },
     {
       "id": "series-peacock-us",
@@ -75,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-10T19:01:50Z"
+      "updatedAt": "2026-12-11T17:58:53Z"
     }
   ]
 }

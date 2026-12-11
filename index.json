@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T02:58:01Z",
+  "updatedAt": "2026-12-11T17:59:08Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -20,21 +20,22 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt10098420",
+        "id": "tt31450459",
         "type": "movie",
-        "title": "Drummer Boy",
+        "title": "Digger",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/5KF459N6jOfRV7kV9XV7ZQdCLKK.jpg",
-        "logo": "https://image.tmdb.org/t/p/w500/bx056S0x0dp7qt5HSQFx5Sc0KAc.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/6O26KPKK9uCHHRXOxWkgaKGD51c.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/yihRNwM4YjIaDHGd3K9pHCfJweo.png",
         "genres": [
-          "Bélica",
-          "Romance",
-          "Música"
+          "Comedia",
+          "Drama",
+          "Ciencia ficción"
         ],
         "genres_en": [
-          "War",
-          "Romance",
-          "Music"
+          "Comedy",
+          "Drama",
+          "Science Fiction"
         ]
       },
       {
