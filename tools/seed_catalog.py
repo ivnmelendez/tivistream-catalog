@@ -258,7 +258,7 @@ def resolve_tmdb_item(
         except Exception:
             pass
 
-    # Fetch official Spanish title (es-MX, fallback es-ES) and es-ES overview fallback
+    # Fetch official Spanish (Mexico) title strictly from es-MX (no es-ES title fallback)
     if tmdb_key:
         if not meta.get("title_es"):
             try:
@@ -270,11 +270,13 @@ def resolve_tmdb_item(
                 if r_mx.ok:
                     d_mx = r_mx.json()
                     t_mx = (d_mx.get("title") if tmdb_type == "movie" else d_mx.get("name") or "").strip()
-                    if t_mx:
+                    orig_mx = (d_mx.get("original_title") if tmdb_type == "movie" else d_mx.get("original_name") or "").strip()
+                    orig_lang_mx = (d_mx.get("original_language") or "").strip().lower()
+                    if t_mx and not (orig_mx and t_mx.lower() == orig_mx.lower() and orig_lang_mx and orig_lang_mx != "es"):
                         meta["title_es"] = t_mx
             except Exception:
                 pass
-        if not meta.get("description") or not meta.get("title_es"):
+        if not meta.get("description"):
             try:
                 r_es = requests.get(
                     f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
@@ -283,14 +285,9 @@ def resolve_tmdb_item(
                 )
                 if r_es.ok:
                     d_es = r_es.json()
-                    if not meta.get("description"):
-                        ov = (d_es.get("overview") or "").strip()
-                        if ov:
-                            meta["description"] = ov
-                    if not meta.get("title_es"):
-                        t_es = (d_es.get("title") if tmdb_type == "movie" else d_es.get("name") or "").strip()
-                        if t_es:
-                            meta["title_es"] = t_es
+                    ov = (d_es.get("overview") or "").strip()
+                    if ov:
+                        meta["description"] = ov
             except Exception:
                 pass
 

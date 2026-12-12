@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Backfills official Spanish titles (`title_es`, from TMDB `es-MX` with `es-ES` fallback)
+Backfills official Spanish (Mexico) titles (`title_es`, strictly from TMDB `es-MX`)
 into `.cache/catalog_cache.sqlite`, patches all existing `rows/*.json` files in place,
 and rebuilds `normal/home-head.json`, `kids/home-head.json`, and `index.json`.
 Uses Python stdlib only.
@@ -53,17 +53,21 @@ def _fetch_tmdb_title(tmdb_key: str, tmdb_type: str, tmdb_id: int, lang: str) ->
             if resp.status != 200:
                 return ""
             data = json.loads(resp.read().decode("utf-8"))
-        raw = data.get("title") if tmdb_type == "movie" else data.get("name")
-        return (raw or "").strip()
+        raw = (data.get("title") if tmdb_type == "movie" else data.get("name") or "").strip()
+        original = (data.get("original_title") if tmdb_type == "movie" else data.get("original_name") or "").strip()
+        orig_lang = (data.get("original_language") or "").strip().lower()
+        # Reject untranslated foreign original_title/original_name (e.g. Polish "Wśród nocnej ciszy")
+        if raw and original and raw.lower() == original.lower() and orig_lang and orig_lang != "es":
+            return ""
+        return raw
     except Exception:
         return ""
 
 
 def fetch_title_es(tmdb_key: str, tmdb_type: str, tmdb_id: int) -> str:
-    title = _fetch_tmdb_title(tmdb_key, tmdb_type, tmdb_id, "es-MX")
-    if title:
-        return title
-    return _fetch_tmdb_title(tmdb_key, tmdb_type, tmdb_id, "es-ES")
+    # Strictly Mexico Spanish (es-MX) only — no es-ES fallback.
+    # If es-MX has no localized title, leave empty so apps fall back to English title.
+    return _fetch_tmdb_title(tmdb_key, tmdb_type, tmdb_id, "es-MX")
 
 
 def main():
