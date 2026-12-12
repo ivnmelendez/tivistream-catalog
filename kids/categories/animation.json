@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animated/everyone-s-watching.json",
-      "updatedAt": "2026-12-11T17:57:18Z"
+      "updatedAt": "2026-12-12T05:23:12Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animated/action.json",
-        "updatedAt": "2026-12-11T17:57:18Z"
+        "updatedAt": "2026-12-12T05:23:12Z"
       },
       {
         "id": "kids-animated-movies-animated",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animated/animated.json",
-        "updatedAt": "2026-12-11T17:57:18Z"
+        "updatedAt": "2026-12-12T05:23:12Z"
       },
       {
         "id": "kids-animated-movies-gems-for-you",
@@ -51,7 +51,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animated/gems-for-you.json",
-        "updatedAt": "2026-12-11T17:57:18Z"
+        "updatedAt": "2026-12-12T05:23:12Z"
       },
       {
         "id": "kids-animated-movies-girls-take-the-lead",
@@ -63,7 +63,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/animated/girls-take-the-lead.json",
-        "updatedAt": "2026-12-11T17:57:18Z"
+        "updatedAt": "2026-12-12T05:23:12Z"
       }
     ]
   }

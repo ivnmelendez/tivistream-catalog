@@ -9,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-disney-plus",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-hbo-max",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-prime-video",
@@ -42,7 +42,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-apple-tv",
@@ -53,7 +53,7 @@
       "poolSize": 75,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-paramount-plus",
@@ -64,7 +64,7 @@
       "poolSize": 74,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-peacock",
@@ -75,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-universal-plus",
@@ -86,7 +86,7 @@
       "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     },
     {
       "id": "series-vix",
@@ -97,7 +97,7 @@
       "poolSize": 69,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-11T17:58:53Z"
+      "updatedAt": "2026-12-12T05:24:14Z"
     }
   ]
 }
