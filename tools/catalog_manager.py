@@ -42,6 +42,7 @@ import seed_catalog as sc
 import build_movies_and_series as bms
 import build_home_head as bhh
 import build_r2_images as br2
+import backfill_ratings as br
 
 
 def detect_default_tmdb_key() -> str:
@@ -70,9 +71,10 @@ class ScrapeWorker(QThread):
     log = Signal(str)
     finished_ok = Signal(bool, str)
 
-    def __init__(self, tmdb_key: str, targets: set[str], pool_size: int, sync_r2: bool = True):
+    def __init__(self, tmdb_key: str, mdblist_key: str, targets: set[str], pool_size: int, sync_r2: bool = True):
         super().__init__()
         self.tmdb_key = tmdb_key
+        self.mdblist_key = mdblist_key
         self.targets = targets
         self.pool_size = pool_size
         self.sync_r2 = sync_r2
@@ -95,6 +97,20 @@ class ScrapeWorker(QThread):
                     self.log.emit("==> Actualizando Películas (pool) y Series de Plataformas (MX, últimos 365 días)...")
                     os.environ["TMDB_API_KEY"] = self.tmdb_key
                     bms.main()
+                if self.mdblist_key:
+                    self.log.emit("==> Sincronizando ratings Rotten Tomatoes / IMDb (MDBList) para títulos nuevos...")
+                    br.save_mdblist_key(self.mdblist_key)
+                    conn = sc.init_db()
+                    br.sync_missing_ratings(
+                        conn=conn,
+                        api_key=self.mdblist_key,
+                        batch_size=100,
+                        delay=0.35,
+                        log_fn=lambda msg: self.log.emit(msg),
+                    )
+                    conn.close()
+                else:
+                    self.log.emit("WARN MDBList API Key vacía — omitiendo ratings RT/IMDb para títulos nuevos.")
                 if self.sync_r2:
                     try:
                         br2.sync_new_images_rclone(log_fn=lambda msg: self.log.emit(msg))
@@ -129,6 +145,7 @@ class CatalogManagerWindow(QMainWindow):
         self.resize(980, 680)
         self.conn = sc.init_db()
         br2.init_r2_db(self.conn)
+        br.init_ratings_table(self.conn)
         self.worker: ScrapeWorker | None = None
         self.r2_worker: R2SyncWorker | None = None
 
@@ -149,12 +166,17 @@ class CatalogManagerWindow(QMainWindow):
         self.stats_label.setStyleSheet("font-weight: bold; padding: 4px 0;")
         layout.addWidget(self.stats_label)
 
-        # TMDB key + Pool size
+        # TMDB key + MDBList key + Pool size
         row_cfg = QHBoxLayout()
         row_cfg.addWidget(QLabel("TMDB API Key:"))
         self.tmdb_input = QLineEdit(detect_default_tmdb_key())
         self.tmdb_input.setEchoMode(QLineEdit.PasswordEchoOnEdit)
         row_cfg.addWidget(self.tmdb_input, 1)
+
+        row_cfg.addWidget(QLabel("MDBList API Key:"))
+        self.mdblist_input = QLineEdit(br.detect_default_mdblist_key())
+        self.mdblist_input.setEchoMode(QLineEdit.PasswordEchoOnEdit)
+        row_cfg.addWidget(self.mdblist_input, 1)
 
         row_cfg.addWidget(QLabel("Pool Size:"))
         self.pool_spin = QSpinBox()
@@ -246,10 +268,11 @@ class CatalogManagerWindow(QMainWindow):
         cached_titles = cur.fetchone()[0]
         cur2 = self.conn.execute("SELECT COUNT(*) FROM row_titles")
         row_count = cur2.fetchone()[0]
+        ratings_count = br.count_cached_ratings(self.conn)
         r2_count = br2.count_uploaded_images(self.conn)
         self.stats_label.setText(
-            f"Caché SQLite: {cached_titles:,} títulos  |  {row_count} filas  |  "
-            f"{r2_count:,} imágenes en R2  |  Repo: {REPO_ROOT}"
+            f"Caché SQLite: {cached_titles:,} títulos  |  {ratings_count:,} ratings RT/IMDb  |  "
+            f"{row_count} filas  |  {r2_count:,} imágenes en R2  |  Repo: {REPO_ROOT}"
         )
 
     def _start_scrape(self):
@@ -274,6 +297,7 @@ class CatalogManagerWindow(QMainWindow):
         self.log_box.append(f"Iniciando scrapeo ({', '.join(sorted(targets))})...")
         self.worker = ScrapeWorker(
             tmdb_key=self.tmdb_input.text().strip(),
+            mdblist_key=self.mdblist_input.text().strip(),
             targets=targets,
             pool_size=self.pool_spin.value(),
             sync_r2=self.cb_r2_sync.isChecked(),

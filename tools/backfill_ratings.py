@@ -29,7 +29,30 @@ TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
 CACHE_DIR = REPO_ROOT / ".cache"
 DB_PATH = CACHE_DIR / "catalog_cache.sqlite"
+MDBLIST_KEY_PATH = CACHE_DIR / "mdblist_api_key"
 MDBLIST_API = "https://api.mdblist.com"
+
+
+def detect_default_mdblist_key() -> str:
+    env_key = os.environ.get("MDBLIST_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    if MDBLIST_KEY_PATH.exists():
+        return MDBLIST_KEY_PATH.read_text(encoding="utf-8", errors="ignore").strip()
+    return ""
+
+
+def save_mdblist_key(api_key: str) -> None:
+    key = api_key.strip()
+    if not key:
+        return
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    MDBLIST_KEY_PATH.write_text(key + "\n", encoding="utf-8")
+
+
+def count_cached_ratings(conn: sqlite3.Connection) -> int:
+    init_ratings_table(conn)
+    return int(conn.execute("SELECT COUNT(*) FROM mdblist_ratings").fetchone()[0])
 
 
 def now_iso() -> str:
@@ -237,22 +260,21 @@ def patch_row_files(ratings_map: dict[tuple[str, int], tuple[int | None, int | N
     return patched_files, patched_items
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Backfill Rotten Tomatoes and IMDb ratings via MDBList batch API.")
-    parser.add_argument("--api-key", default="", help="MDBList API key (defaults to MDBLIST_API_KEY env var)")
-    parser.add_argument("--batch-size", type=int, default=100, help="IDs per MDBList POST batch (default: 100)")
-    parser.add_argument("--delay", type=float, default=0.35, help="Delay in seconds between batches (default: 0.35)")
-    parser.add_argument("--patch-only", action="store_true", help="Skip API calls and only patch rows/*.json from SQLite")
-    parser.add_argument("--force", action="store_true", help="Re-fetch even titles already present in mdblist_ratings")
-    args = parser.parse_args()
-
-    api_key = (args.api_key or os.environ.get("MDBLIST_API_KEY", "")).strip()
-    if not args.patch_only and not api_key:
-        print("ERROR: Provide MDBLIST_API_KEY env var or --api-key (or use --patch-only).")
-        sys.exit(1)
-
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH)
+def sync_missing_ratings(
+    conn: sqlite3.Connection,
+    api_key: str,
+    batch_size: int = 100,
+    delay: float = 0.35,
+    patch_only: bool = False,
+    force: bool = False,
+    log_fn=print,
+) -> tuple[int, int]:
+    """
+    Fetches MDBList ratings (rt_score, rt_audience, imdb_rating) ONLY for titles
+    not yet present in `mdblist_ratings`, caches them in SQLite (`mdblist_ratings`
+    and `tmdb_cache.meta_json`), and patches `rows/*.json`.
+    Returns (fetched_count, patched_items).
+    """
     init_ratings_table(conn)
 
     all_titles = collect_all_titles(conn)
@@ -262,41 +284,41 @@ def main() -> None:
     ).fetchall():
         existing[(mtype, int(tid))] = (rt_s, rt_a, imdb_r)
 
-    if args.force:
+    if force:
         missing_movies = sorted(tid for (mtype, tid) in all_titles if mtype == "movie")
         missing_series = sorted(tid for (mtype, tid) in all_titles if mtype == "series")
     else:
         missing_movies = sorted(tid for (mtype, tid) in all_titles if mtype == "movie" and (mtype, tid) not in existing)
         missing_series = sorted(tid for (mtype, tid) in all_titles if mtype == "series" and (mtype, tid) not in existing)
 
-    print(
-        f"Unique titles: {len(all_titles)} | Cached ratings: {len(existing)} | "
-        f"To fetch: {len(missing_movies)} movies + {len(missing_series)} series",
-        flush=True,
+    log_fn(
+        f"Ratings MDBList -> Únicos: {len(all_titles)} | En caché: {len(existing)} | "
+        f"Nuevos por consultar: {len(missing_movies)} películas + {len(missing_series)} series"
     )
 
-    if not args.patch_only and (missing_movies or missing_series):
+    fetched_count = 0
+    if not patch_only and (missing_movies or missing_series):
         rate_limited = False
-        batch_size = max(1, min(args.batch_size, 200))
-        total_batches = (len(missing_movies) + batch_size - 1) // batch_size + (
-            len(missing_series) + batch_size - 1
-        ) // batch_size
+        bsize = max(1, min(batch_size, 200))
+        total_batches = (len(missing_movies) + bsize - 1) // bsize + (
+            len(missing_series) + bsize - 1
+        ) // bsize
         batch_num = 0
 
         for media_type, id_list in (("movie", missing_movies), ("series", missing_series)):
             if rate_limited:
                 break
-            for i in range(0, len(id_list), batch_size):
-                chunk = id_list[i : i + batch_size]
+            for i in range(0, len(id_list), bsize):
+                chunk = id_list[i : i + bsize]
                 batch_num += 1
                 status, fetched, remaining = fetch_mdblist_batch(api_key, media_type, chunk)
 
                 if status == 429:
-                    print(f"  Hit HTTP 429 rate limit at batch {batch_num}/{total_batches}. Stopping cleanly.", flush=True)
+                    log_fn(f"  Límite diario (HTTP 429) en lote {batch_num}/{total_batches}. Guardando avance.")
                     rate_limited = True
                     break
                 if status != 200:
-                    print(f"  Batch {batch_num}/{total_batches} ({media_type}) failed with HTTP {status}; skipping chunk.", flush=True)
+                    log_fn(f"  Lote {batch_num}/{total_batches} ({media_type}) falló con HTTP {status}; omitiendo.")
                     time.sleep(1.0)
                     continue
 
@@ -306,6 +328,7 @@ def main() -> None:
                     vals = fetched.get(tid, (None, None, None))
                     existing[(media_type, tid)] = vals
                     rows_to_save.append((media_type, tid, vals[0], vals[1], vals[2], ts))
+                fetched_count += len(chunk)
 
                 conn.executemany(
                     """
@@ -318,32 +341,58 @@ def main() -> None:
                 conn.commit()
 
                 if batch_num % 10 == 0 or batch_num == total_batches:
-                    print(
-                        f"  Batch {batch_num}/{total_batches} ({media_type}): "
-                        f"returned {len(fetched)}/{len(chunk)} | remaining quota: {remaining}",
-                        flush=True,
+                    log_fn(
+                        f"  Lote {batch_num}/{total_batches} ({media_type}): "
+                        f"{len(fetched)}/{len(chunk)} recibidos | cuota restante: {remaining}"
                     )
-                if args.delay > 0 and batch_num < total_batches:
-                    time.sleep(args.delay)
+                if delay > 0 and batch_num < total_batches:
+                    time.sleep(delay)
 
-    # Stats
     total_cached = len(existing)
     with_rt = sum(1 for v in existing.values() if v[0] is not None)
     with_aud = sum(1 for v in existing.values() if v[1] is not None)
     with_imdb = sum(1 for v in existing.values() if v[2] is not None)
-    print(
-        f"Coverage in SQLite ({total_cached} titles): "
+    log_fn(
+        f"Cobertura SQLite ({total_cached} títulos): "
         f"rt_score={with_rt} ({with_rt*100/max(total_cached,1):.1f}%) | "
         f"rt_audience={with_aud} ({with_aud*100/max(total_cached,1):.1f}%) | "
-        f"imdb_rating={with_imdb} ({with_imdb*100/max(total_cached,1):.1f}%)",
-        flush=True,
+        f"imdb_rating={with_imdb} ({with_imdb*100/max(total_cached,1):.1f}%)"
     )
 
     synced = sync_to_tmdb_cache(conn, existing)
-    print(f"Synced ratings into {synced} tmdb_cache rows.", flush=True)
+    if synced:
+        log_fn(f"Sincronizados {synced} registros en tmdb_cache.")
 
     patched_files, patched_items = patch_row_files(existing)
-    print(f"Patched {patched_items} items across {patched_files} row JSON files.", flush=True)
+    log_fn(f"Actualizados {patched_items} ítems en {patched_files} archivos de rows/.")
+    return fetched_count, patched_items
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Backfill Rotten Tomatoes and IMDb ratings via MDBList batch API.")
+    parser.add_argument("--api-key", default="", help="MDBList API key (defaults to MDBLIST_API_KEY env or .cache/mdblist_api_key)")
+    parser.add_argument("--batch-size", type=int, default=100, help="IDs per MDBList POST batch (default: 100)")
+    parser.add_argument("--delay", type=float, default=0.35, help="Delay in seconds between batches (default: 0.35)")
+    parser.add_argument("--patch-only", action="store_true", help="Skip API calls and only patch rows/*.json from SQLite")
+    parser.add_argument("--force", action="store_true", help="Re-fetch even titles already present in mdblist_ratings")
+    args = parser.parse_args()
+
+    api_key = (args.api_key or detect_default_mdblist_key()).strip()
+    if not args.patch_only and not api_key:
+        print("ERROR: Provide MDBLIST_API_KEY env var, .cache/mdblist_api_key, or --api-key (or use --patch-only).")
+        sys.exit(1)
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    sync_missing_ratings(
+        conn=conn,
+        api_key=api_key,
+        batch_size=args.batch_size,
+        delay=args.delay,
+        patch_only=args.patch_only,
+        force=args.force,
+        log_fn=lambda m: print(m, flush=True),
+    )
 
 
 if __name__ == "__main__":

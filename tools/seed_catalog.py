@@ -258,9 +258,13 @@ def resolve_tmdb_item(
         except Exception:
             pass
 
-    # Fetch official Spanish (Mexico) title strictly from es-MX (no es-ES title fallback)
+    # Fetch official Spanish (Mexico) title & full non-truncated overviews (avoiding 320-char cutoffs)
     if tmdb_key:
-        if not meta.get("title_es"):
+        need_title_es = not meta.get("title_es")
+        need_desc_es = not meta.get("description") or len(meta.get("description") or "") == 320
+        need_desc_en = not meta.get("description_en") or len(meta.get("description_en") or "") == 320
+
+        if need_title_es or need_desc_es:
             try:
                 r_mx = requests.get(
                     f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
@@ -269,14 +273,21 @@ def resolve_tmdb_item(
                 )
                 if r_mx.ok:
                     d_mx = r_mx.json()
-                    t_mx = (d_mx.get("title") if tmdb_type == "movie" else d_mx.get("name") or "").strip()
-                    orig_mx = (d_mx.get("original_title") if tmdb_type == "movie" else d_mx.get("original_name") or "").strip()
-                    orig_lang_mx = (d_mx.get("original_language") or "").strip().lower()
-                    if t_mx and not (orig_mx and t_mx.lower() == orig_mx.lower() and orig_lang_mx and orig_lang_mx != "es"):
-                        meta["title_es"] = t_mx
+                    if need_title_es:
+                        t_mx = (d_mx.get("title") if tmdb_type == "movie" else d_mx.get("name") or "").strip()
+                        orig_mx = (d_mx.get("original_title") if tmdb_type == "movie" else d_mx.get("original_name") or "").strip()
+                        orig_lang_mx = (d_mx.get("original_language") or "").strip().lower()
+                        if t_mx and not (orig_mx and t_mx.lower() == orig_mx.lower() and orig_lang_mx and orig_lang_mx != "es"):
+                            meta["title_es"] = t_mx
+                    if need_desc_es:
+                        ov_mx = (d_mx.get("overview") or "").strip()
+                        if ov_mx:
+                            meta["description"] = ov_mx
+                            need_desc_es = False
             except Exception:
                 pass
-        if not meta.get("description"):
+
+        if need_desc_es:
             try:
                 r_es = requests.get(
                     f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
@@ -288,6 +299,21 @@ def resolve_tmdb_item(
                     ov = (d_es.get("overview") or "").strip()
                     if ov:
                         meta["description"] = ov
+            except Exception:
+                pass
+
+        if need_desc_en:
+            try:
+                r_en = requests.get(
+                    f"{TMDB_API}/{tmdb_type}/{tmdb_id}",
+                    params={"api_key": tmdb_key, "language": "en-US"},
+                    timeout=12,
+                )
+                if r_en.ok:
+                    d_en = r_en.json()
+                    ov_en = (d_en.get("overview") or "").strip()
+                    if ov_en:
+                        meta["description_en"] = ov_en
             except Exception:
                 pass
 
