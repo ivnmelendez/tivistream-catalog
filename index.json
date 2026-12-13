@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-12T05:24:53Z",
+  "updatedAt": "2026-12-13T03:19:44Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -39,19 +39,20 @@
         ]
       },
       {
-        "id": "tt36475261",
+        "id": "tt31614143",
         "type": "series",
-        "title": "Pride and Prejudice",
+        "title": "The Murder of JonBenét Ramsey",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/yeoijfjaZkx17Pcw2jsrz7pU0a7.jpg",
-        "title_es": "Orgullo y prejuicio",
-        "logo": "https://image.tmdb.org/t/p/w500/8edJROu9HTo1Khiraz5npdrz12d.png",
-        "logo_en": "https://image.tmdb.org/t/p/w500/dM6yg0hDcbnfFIMea4OBQI7ZC2p.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
+        "title_es": "El asesinato de JonBenét Ramsey",
+        "logo": "https://image.tmdb.org/t/p/w500/AhgrVNYtCNt4AOBkoGb3NsAZv0q.png",
         "genres": [
-          "Drama"
+          "Drama",
+          "Crimen"
         ],
         "genres_en": [
-          "Drama"
+          "Drama",
+          "Crime"
         ]
       }
     ],
