@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:28:13Z",
+  "updatedAt": "2026-12-14T05:33:11Z",
   "rows": [
     {
       "id": "futbol",
@@ -94,6 +94,17 @@
       ],
       "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-1-16d11732.webp",
       "updatedAt": "2026-12-14T05:28:13Z"
+    },
+    {
+      "id": "espn-2",
+      "name": "ESPN 2",
+      "rowId": "deportes-24-7",
+      "category": "Deportes 24/7",
+      "aliases": [
+        "espn 2"
+      ],
+      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-2-1bf10392.webp",
+      "updatedAt": "2026-12-14T05:33:11Z"
     }
   ]
 }
