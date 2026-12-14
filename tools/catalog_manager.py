@@ -1328,6 +1328,7 @@ class CatalogManagerWindow(QMainWindow):
 
         query = self.sports_search_input.text().strip().lower()
         filt = self.sports_filter_combo.currentData()
+        today_local = datetime.now().astimezone().date()
 
         rows: list[dict] = []
         for ev in merged:
@@ -1337,6 +1338,17 @@ class CatalogManagerWindow(QMainWindow):
             is_pinned = eid in pinned_set or bool(ev.get("pinned"))
             ov = overrides_map.get(eid) or {}
             has_ov = bool(ov) or is_pinned
+            local_dt = se.parse_event_local_dt(ev)
+
+            # Only show today's local events (matching the TV app), unless viewing hidden/custom/modified or pinned
+            if filt not in ("hidden", "custom", "modified") and not is_custom and not is_pinned:
+                if local_dt is not None:
+                    if local_dt.date() != today_local:
+                        continue
+                else:
+                    raw_date = str(ev.get("date") or "").strip()[:10]
+                    if raw_date and raw_date != today_local.isoformat():
+                        continue
 
             if filt == "hidden":
                 if not is_hidden:

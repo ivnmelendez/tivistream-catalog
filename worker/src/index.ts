@@ -2,7 +2,7 @@ const GITHUB_RAW_REPO =
   "https://raw.githubusercontent.com/ivnmelendez/tivistream-catalog";
 const GITHUB_RAW_MAIN = `${GITHUB_RAW_REPO}/main`;
 const IMMUTABLE_TTL_SECONDS = 31536000; // 1 year
-const SPORTS_TTL_SECONDS = 300; // 5 minutes edge cache (keeps live scores fresh & API calls minimal)
+const SPORTS_TTL_SECONDS = 7200; // 2 hours edge cache (schedule rarely changes; apps compute LIVE/Finished locally)
 const VERSIONED_PATH_RE = /^\/g\/([0-9a-f]{7,40})\/(.+\.json)$/i;
 
 interface Env {
@@ -124,17 +124,28 @@ function isLiveStatus(status: string): boolean {
 }
 
 async function fetchEventsForDate(apiKey: string, dateStr: string): Promise<SportsDbRawEvent[]> {
-  try {
-    const res = await fetch(
-      `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/eventsday.php?d=${encodeURIComponent(dateStr)}`,
-      { headers: { Accept: "application/json" } }
-    );
-    if (!res.ok) return [];
-    const data = (await res.json()) as { events?: SportsDbRawEvent[] | null };
-    return Array.isArray(data?.events) ? data.events : [];
-  } catch {
-    return [];
+  const endpoint = `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/eventsday.php?d=${encodeURIComponent(dateStr)}`;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(endpoint, { headers: { Accept: "application/json" } });
+      if (res.ok) {
+        const data = (await res.json()) as { events?: SportsDbRawEvent[] | null };
+        return Array.isArray(data?.events) ? data.events : [];
+      }
+      if (attempt === 0 && (res.status === 429 || res.status >= 500)) {
+        await new Promise((r) => setTimeout(r, 350));
+        continue;
+      }
+      return [];
+    } catch {
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 350));
+        continue;
+      }
+      return [];
+    }
   }
+  return [];
 }
 
 async function fetchLivescoresV2(apiKey: string): Promise<SportsDbRawEvent[]> {
@@ -200,44 +211,36 @@ async function handleSportsToday(
   const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
   const dates = [formatUtcDate(yesterday), formatUtcDate(now), formatUtcDate(tomorrow)];
 
-  const [prevEvents, todayEvents, nextEvents, liveEvents, overridesFile] = await Promise.all([
+  const [prevEvents, todayEvents, nextEvents, overridesFile] = await Promise.all([
     fetchEventsForDate(apiKey, dates[0]),
     fetchEventsForDate(apiKey, dates[1]),
     fetchEventsForDate(apiKey, dates[2]),
-    fetchLivescoresV2(apiKey),
     fetchSportsOverrides(bypassCache),
   ]);
 
-  const liveById = new Map<string, SportsDbRawEvent>();
-  for (const live of liveEvents) {
-    const id = cleanStr(live.idEvent);
-    if (id) liveById.set(id, live);
-  }
-
   const byId = new Map<string, NormalizedSportsEvent>();
-  const allRaw = [...prevEvents, ...todayEvents, ...nextEvents, ...liveEvents];
+  const allRaw = [...prevEvents, ...todayEvents, ...nextEvents];
 
   for (const raw of allRaw) {
     const id = cleanStr(raw.idEvent);
     const eventName = cleanStr(raw.strEvent);
     if (!id || !eventName) continue;
 
-    const live = liveById.get(id);
-    const home = cleanStr(raw.strHomeTeam || live?.strHomeTeam);
-    const away = cleanStr(raw.strAwayTeam || live?.strAwayTeam);
-    const sport = cleanStr(raw.strSport || live?.strSport);
-    const league = cleanStr(raw.strLeague || live?.strLeague);
-    const leagueId = cleanStr(raw.idLeague || live?.idLeague);
-    const date = cleanStr(raw.dateEvent || live?.dateEvent);
-    const time = cleanStr(raw.strTime || live?.strTime);
-    const timestamp = cleanStr(raw.strTimestamp || live?.strTimestamp);
-    const thumb = cleanStr(raw.strThumb || live?.strThumb || raw.strBanner || live?.strBanner);
-    const homeBadge = cleanStr(raw.strHomeTeamBadge || live?.strHomeTeamBadge);
-    const awayBadge = cleanStr(raw.strAwayTeamBadge || live?.strAwayTeamBadge);
-    const rawStatus = cleanStr(live?.strProgress || live?.strStatus || raw.strProgress || raw.strStatus);
-    const homeScore = cleanScore(live?.intHomeScore ?? raw.intHomeScore);
-    const awayScore = cleanScore(live?.intAwayScore ?? raw.intAwayScore);
-    const isLive = (live !== undefined && isLiveStatus(rawStatus || "LIVE")) || isLiveStatus(rawStatus);
+    const home = cleanStr(raw.strHomeTeam);
+    const away = cleanStr(raw.strAwayTeam);
+    const sport = cleanStr(raw.strSport);
+    const league = cleanStr(raw.strLeague);
+    const leagueId = cleanStr(raw.idLeague);
+    const date = cleanStr(raw.dateEvent);
+    const time = cleanStr(raw.strTime);
+    const timestamp = cleanStr(raw.strTimestamp);
+    const thumb = cleanStr(raw.strThumb || raw.strBanner);
+    const homeBadge = cleanStr(raw.strHomeTeamBadge);
+    const awayBadge = cleanStr(raw.strAwayTeamBadge);
+    const rawStatus = cleanStr(raw.strProgress || raw.strStatus);
+    const homeScore = cleanScore(raw.intHomeScore);
+    const awayScore = cleanScore(raw.intAwayScore);
+    const isLive = isLiveStatus(rawStatus);
 
     const existing = byId.get(id);
     if (!existing) {
@@ -364,17 +367,34 @@ async function handleSportsToday(
     events,
   });
 
+  const responseCacheControl =
+    events.length > 0 && !bypassCache
+      ? `public, max-age=${SPORTS_TTL_SECONDS}, s-maxage=${SPORTS_TTL_SECONDS}`
+      : "no-store";
+
   const response = new Response(payload, {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": `public, max-age=${SPORTS_TTL_SECONDS}, s-maxage=${SPORTS_TTL_SECONDS}`,
+      "Cache-Control": responseCacheControl,
       "Access-Control-Allow-Origin": "*",
       "X-Catalog-Source": "tivistream-sports-cdn",
     },
   });
 
-  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  // Never poison the shared edge cache with an empty 0-event response from a transient upstream blip
+  if (events.length > 0) {
+    const cacheable = new Response(payload, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": `public, max-age=${SPORTS_TTL_SECONDS}, s-maxage=${SPORTS_TTL_SECONDS}`,
+        "Access-Control-Allow-Origin": "*",
+        "X-Catalog-Source": "tivistream-sports-cdn",
+      },
+    });
+    ctx.waitUntil(cache.put(cacheKey, cacheable));
+  }
   return response;
 }
 

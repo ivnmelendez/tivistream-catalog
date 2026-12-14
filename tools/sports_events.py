@@ -127,13 +127,17 @@ def save_overrides(data: dict) -> dict:
 
 def fetch_worker_events(bypass_cache: bool = True) -> tuple[list[dict], str]:
     """Fetches `/sports/today.json` from the live Cloudflare Worker. Returns (events, generatedAt)."""
+    import time
     import requests
 
     origin = detect_worker_origin().rstrip("/")
     url = f"{origin}/sports/today.json"
     if bypass_cache:
-        url += "?refresh=1"
-    resp = requests.get(url, headers={"Accept": "application/json"}, timeout=20)
+        url += f"?refresh=1&t={int(time.time())}"
+    headers = {"Accept": "application/json"}
+    if bypass_cache:
+        headers["Cache-Control"] = "no-cache"
+    resp = requests.get(url, headers=headers, timeout=20)
     resp.raise_for_status()
     payload = resp.json()
     events = payload.get("events") if isinstance(payload, dict) else []
