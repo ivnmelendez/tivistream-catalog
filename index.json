@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T01:19:53Z",
+  "updatedAt": "2026-12-14T01:39:22Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -95,5 +95,13 @@
         ]
       }
     ]
-  }
+  },
+  "xtreamExcludedIds": [
+    "tt29256561",
+    "tt46082332"
+  ],
+  "xtreamExcludedTmdbIds": [
+    1185344,
+    1772726
+  ]
 }

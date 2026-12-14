@@ -1,0 +1,28 @@
+{
+  "mode": "xtream_only",
+  "updatedAt": "2026-12-14T01:38:49Z",
+  "paused": [
+    {
+      "id": "tt46082332",
+      "tmdb_id": 1772726,
+      "type": "movie",
+      "title": "Confession",
+      "title_es": "",
+      "year": 2026,
+      "poster": "https://image.tmdb.org/t/p/w500/kPId5qdaCPVOSeZYHaYXFYQmEFy.jpg",
+      "rows_count": 1,
+      "paused_at": "2026-12-14T01:38:49Z"
+    },
+    {
+      "id": "tt29256561",
+      "tmdb_id": 1185344,
+      "type": "movie",
+      "title": "The Beast",
+      "title_es": "La bestia bajo fuego",
+      "year": 2026,
+      "poster": "https://image.tmdb.org/t/p/w500/31Xvjl1aYKd7sBwUmV0VJYiIly2.jpg",
+      "rows_count": 2,
+      "paused_at": "2026-12-14T01:38:26Z"
+    }
+  ]
+}

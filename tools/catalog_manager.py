@@ -15,10 +15,16 @@ from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal
+import concurrent.futures
+import hashlib
+import re
+
+from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
+    QComboBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -27,6 +33,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSpinBox,
+    QSplitter,
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
@@ -37,12 +44,14 @@ from PySide6.QtWidgets import (
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
+POSTER_THUMB_CACHE = REPO_ROOT / ".cache" / "poster_thumbs"
 sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 import build_movies_and_series as bms
 import build_home_head as bhh
 import build_r2_images as br2
 import backfill_ratings as br
+import paused_titles as pt
 
 
 def detect_default_tmdb_key() -> str:
@@ -97,6 +106,7 @@ class ScrapeWorker(QThread):
                     self.log.emit("==> Actualizando Películas (pool) y Series de Plataformas (MX, últimos 365 días)...")
                     os.environ["TMDB_API_KEY"] = self.tmdb_key
                     bms.main()
+                pt.sync_exclusions_to_index(log_fn=lambda msg: self.log.emit(msg))
                 if self.mdblist_key:
                     self.log.emit("==> Sincronizando ratings Rotten Tomatoes / IMDb (MDBList) para títulos nuevos...")
                     br.save_mdblist_key(self.mdblist_key)
@@ -138,24 +148,98 @@ class R2SyncWorker(QThread):
             self.finished_ok.emit(False, f"Error en R2: {e}")
 
 
+class PosterThumbLoader(QObject):
+    """Async poster thumbnail loader with disk + RAM cache so search results never block UI."""
+    loaded = Signal(str, bytes)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        POSTER_THUMB_CACHE.mkdir(parents=True, exist_ok=True)
+        self._pool = concurrent.futures.ThreadPoolExecutor(max_workers=6)
+        self._in_flight: set[str] = set()
+        self._ram_cache: dict[str, QPixmap] = {}
+
+    @staticmethod
+    def _thumb_url(url: str) -> str:
+        if "image.tmdb.org/t/p/" in url:
+            return re.sub(r"/t/p/[^/]+/", "/t/p/w185/", url, count=1)
+        return url
+
+    def get_cached(self, url: str) -> QPixmap | None:
+        if not url:
+            return None
+        pm = self._ram_cache.get(url)
+        if pm is not None:
+            return pm
+        cache_path = POSTER_THUMB_CACHE / f"{hashlib.md5(url.encode('utf-8')).hexdigest()}.img"
+        if cache_path.exists():
+            raw = cache_path.read_bytes()
+            pm = QPixmap()
+            if pm.loadFromData(raw):
+                scaled = pm.scaled(46, 68, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
+                self._ram_cache[url] = scaled
+                return scaled
+        return None
+
+    def request(self, url: str) -> None:
+        if not url or url in self._ram_cache or url in self._in_flight:
+            return
+        self._in_flight.add(url)
+        self._pool.submit(self._fetch, url)
+
+    def _fetch(self, url: str) -> None:
+        try:
+            import requests
+            cache_path = POSTER_THUMB_CACHE / f"{hashlib.md5(url.encode('utf-8')).hexdigest()}.img"
+            if cache_path.exists():
+                self.loaded.emit(url, cache_path.read_bytes())
+                return
+            resp = requests.get(self._thumb_url(url), timeout=10)
+            if resp.status_code == 200 and resp.content:
+                cache_path.write_bytes(resp.content)
+                self.loaded.emit(url, resp.content)
+        except Exception:
+            pass
+        finally:
+            self._in_flight.discard(url)
+
+    def store_pixmap(self, url: str, raw: bytes) -> QPixmap | None:
+        pm = QPixmap()
+        if pm.loadFromData(raw):
+            scaled = pm.scaled(46, 68, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
+            self._ram_cache[url] = scaled
+            return scaled
+        return None
+
+
 class CatalogManagerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("TiviStream Catalog v2 Manager")
-        self.resize(980, 680)
+        self.resize(1060, 740)
         self.conn = sc.init_db()
         br2.init_r2_db(self.conn)
         br.init_ratings_table(self.conn)
         self.worker: ScrapeWorker | None = None
         self.r2_worker: R2SyncWorker | None = None
+        self.poster_loader = PosterThumbLoader(self)
+        self.poster_loader.loaded.connect(self._on_poster_loaded)
+        self._poster_labels_by_url: dict[str, list[QLabel]] = {}
+        self._catalog_index: list[dict] = []
+        self._pause_search_timer = QTimer(self)
+        self._pause_search_timer.setSingleShot(True)
+        self._pause_search_timer.setInterval(150)
+        self._pause_search_timer.timeout.connect(self._render_catalog_search_results)
 
         tabs = QTabWidget()
         tabs.addTab(self._build_scrape_tab(), "Scrapear y Publicar")
         tabs.addTab(self._build_titles_tab(), "Títulos en Español")
+        tabs.addTab(self._build_paused_tab(), "Pausados (Solo Xtream)")
         self.setCentralWidget(tabs)
 
         self._refresh_stats()
         self._load_titles_table()
+        self._reload_paused_tab()
 
     # --- Tab 1: Scrape & Push ---
     def _build_scrape_tab(self) -> QWidget:
@@ -263,6 +347,256 @@ class CatalogManagerWindow(QMainWindow):
         layout.addWidget(self.titles_table, 1)
         return w
 
+    # --- Tab 3: Paused / Stand-by Titles ---
+    def _build_paused_tab(self) -> QWidget:
+        w = QWidget()
+        root = QVBoxLayout(w)
+
+        info = QLabel(
+            "Busca películas o series del catálogo y ponlas en Stand-by para ocultarlas solo en modo Xtream "
+            "(Android TV, iOS y tvOS) vía index.json. En modo Addon siguen saliendo normal y rows/*.json no se toca."
+        )
+        info.setWordWrap(True)
+        info.setStyleSheet("color: #888; padding: 2px 0 6px 0;")
+        root.addWidget(info)
+
+        splitter = QSplitter(Qt.Vertical)
+
+        # Top pane: Search catalog titles
+        top_widget = QWidget()
+        top_layout = QVBoxLayout(top_widget)
+        top_layout.setContentsMargins(0, 0, 0, 0)
+
+        search_bar = QHBoxLayout()
+        self.pause_search_input = QLineEdit()
+        self.pause_search_input.setPlaceholderText("Buscar película o serie (título EN/ES, año o ID tt... / TMDB)...")
+        self.pause_search_input.textChanged.connect(lambda _: self._pause_search_timer.start())
+        search_bar.addWidget(self.pause_search_input, 1)
+
+        self.pause_type_filter = QComboBox()
+        self.pause_type_filter.addItems(["Todos", "Películas", "Series"])
+        self.pause_type_filter.currentIndexChanged.connect(lambda _: self._render_catalog_search_results())
+        search_bar.addWidget(self.pause_type_filter)
+
+        btn_reload_cat = QPushButton("Recargar catálogo")
+        btn_reload_cat.clicked.connect(self._reload_paused_tab)
+        search_bar.addWidget(btn_reload_cat)
+        top_layout.addLayout(search_bar)
+
+        self.catalog_search_status = QLabel("")
+        self.catalog_search_status.setStyleSheet("font-size: 12px; color: #777;")
+        top_layout.addWidget(self.catalog_search_status)
+
+        self.catalog_search_table = QTableWidget(0, 6)
+        self.catalog_search_table.setHorizontalHeaderLabels(["Póster", "Título", "Año", "Tipo", "Filas", "Acción"])
+        self.catalog_search_table.verticalHeader().setVisible(False)
+        self.catalog_search_table.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.catalog_search_table.setSelectionMode(QTableWidget.NoSelection)
+        hdr_s = self.catalog_search_table.horizontalHeader()
+        hdr_s.setSectionResizeMode(0, QHeaderView.Fixed)
+        self.catalog_search_table.setColumnWidth(0, 60)
+        hdr_s.setSectionResizeMode(1, QHeaderView.Stretch)
+        hdr_s.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        hdr_s.setSectionResizeMode(3, QHeaderView.ResizeToContents)
+        hdr_s.setSectionResizeMode(4, QHeaderView.ResizeToContents)
+        hdr_s.setSectionResizeMode(5, QHeaderView.Fixed)
+        self.catalog_search_table.setColumnWidth(5, 115)
+        top_layout.addWidget(self.catalog_search_table, 1)
+
+        # Bottom pane: Currently Paused (Stand-by) titles
+        bot_widget = QWidget()
+        bot_layout = QVBoxLayout(bot_widget)
+        bot_layout.setContentsMargins(0, 6, 0, 0)
+
+        bot_hdr = QHBoxLayout()
+        self.paused_list_label = QLabel("En Stand-by — Solo Xtream (0 títulos)")
+        self.paused_list_label.setStyleSheet("font-weight: bold; font-size: 13px;")
+        bot_hdr.addWidget(self.paused_list_label)
+        bot_hdr.addStretch(1)
+        bot_layout.addLayout(bot_hdr)
+
+        self.paused_table = QTableWidget(0, 6)
+        self.paused_table.setHorizontalHeaderLabels(["Póster", "Título", "Año", "Tipo", "Pausado", "Acción"])
+        self.paused_table.verticalHeader().setVisible(False)
+        self.paused_table.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.paused_table.setSelectionMode(QTableWidget.NoSelection)
+        hdr_p = self.paused_table.horizontalHeader()
+        hdr_p.setSectionResizeMode(0, QHeaderView.Fixed)
+        self.paused_table.setColumnWidth(0, 60)
+        hdr_p.setSectionResizeMode(1, QHeaderView.Stretch)
+        hdr_p.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        hdr_p.setSectionResizeMode(3, QHeaderView.ResizeToContents)
+        hdr_p.setSectionResizeMode(4, QHeaderView.ResizeToContents)
+        hdr_p.setSectionResizeMode(5, QHeaderView.Fixed)
+        self.paused_table.setColumnWidth(5, 115)
+        bot_layout.addWidget(self.paused_table, 1)
+
+        splitter.addWidget(top_widget)
+        splitter.addWidget(bot_widget)
+        splitter.setStretchFactor(0, 3)
+        splitter.setStretchFactor(1, 2)
+        root.addWidget(splitter, 1)
+        return w
+
+    def _make_poster_cell(self, poster_url: str) -> QWidget:
+        lbl = QLabel()
+        lbl.setFixedSize(46, 68)
+        lbl.setAlignment(Qt.AlignCenter)
+        lbl.setStyleSheet("background: #1E1E22; border-radius: 4px; color: #666; font-size: 10px;")
+        if poster_url:
+            cached = self.poster_loader.get_cached(poster_url)
+            if cached is not None:
+                lbl.setPixmap(cached)
+            else:
+                lbl.setText("...")
+                self._poster_labels_by_url.setdefault(poster_url, []).append(lbl)
+                self.poster_loader.request(poster_url)
+        else:
+            lbl.setText("N/A")
+        wrap = QWidget()
+        lay = QHBoxLayout(wrap)
+        lay.setContentsMargins(6, 4, 6, 4)
+        lay.setAlignment(Qt.AlignCenter)
+        lay.addWidget(lbl)
+        return wrap
+
+    def _on_poster_loaded(self, url: str, raw: bytes):
+        pm = self.poster_loader.store_pixmap(url, raw)
+        if pm is None:
+            return
+        labels = self._poster_labels_by_url.pop(url, [])
+        for lbl in labels:
+            try:
+                lbl.setText("")
+                lbl.setPixmap(pm)
+            except RuntimeError:
+                pass
+
+    def _reload_paused_tab(self):
+        self._catalog_index = pt.index_catalog_titles()
+        self._poster_labels_by_url.clear()
+        self._render_paused_table()
+        self._render_catalog_search_results()
+
+    def _render_catalog_search_results(self):
+        query = self.pause_search_input.text().strip().lower()
+        type_idx = self.pause_type_filter.currentIndex()
+        want_type = None if type_idx == 0 else ("movie" if type_idx == 1 else "series")
+        paused_ids, paused_tids = pt.get_paused_keys()
+
+        matches = []
+        for entry in self._catalog_index:
+            if pt.is_item_paused(entry, paused_ids, paused_tids):
+                continue
+            if want_type and entry.get("type") != want_type:
+                continue
+            if query:
+                hay = " ".join(
+                    [
+                        str(entry.get("title") or ""),
+                        str(entry.get("title_es") or ""),
+                        str(entry.get("year") or ""),
+                        str(entry.get("id") or ""),
+                        str(entry.get("tmdb_id") or ""),
+                    ]
+                ).lower()
+                if query not in hay:
+                    continue
+            matches.append(entry)
+
+        shown = matches[:60]
+        active_total = max(0, len(self._catalog_index) - len(paused_ids))
+        self.catalog_search_status.setText(
+            f"Mostrando {len(shown)} de {len(matches):,} coincidencias ({active_total:,} títulos activos en Xtream)"
+        )
+        self.catalog_search_table.setRowCount(len(shown))
+        for r, entry in enumerate(shown):
+            self.catalog_search_table.setRowHeight(r, 78)
+            self.catalog_search_table.setCellWidget(r, 0, self._make_poster_cell(entry.get("poster") or ""))
+
+            title_es = entry.get("title_es") or ""
+            title_en = entry.get("title") or ""
+            display = title_es if title_es else title_en
+            if title_es and title_en and title_es.lower() != title_en.lower():
+                display = f"{title_es}\n({title_en})  •  {entry['id']}"
+            else:
+                display = f"{display}\n{entry['id']}"
+            self.catalog_search_table.setItem(r, 1, QTableWidgetItem(display))
+            self.catalog_search_table.setItem(r, 2, QTableWidgetItem(str(entry.get("year") or "—")))
+            kind_txt = "Serie" if entry.get("type") == "series" else "Película"
+            self.catalog_search_table.setItem(r, 3, QTableWidgetItem(kind_txt))
+            rows_list = entry.get("rows") or []
+            rows_item = QTableWidgetItem(f"{len(rows_list)} fila" + ("s" if len(rows_list) != 1 else ""))
+            rows_item.setToolTip(", ".join(rows_list))
+            self.catalog_search_table.setItem(r, 4, rows_item)
+
+            btn = QPushButton("Pausar")
+            btn.setStyleSheet(
+                "QPushButton { background: #B85D00; color: white; font-weight: bold; padding: 6px 12px; border-radius: 5px; }"
+                "QPushButton:hover { background: #D46B08; }"
+            )
+            btn.clicked.connect(lambda _checked=False, e=entry: self._pause_catalog_title(e))
+            btn_wrap = QWidget()
+            bl = QHBoxLayout(btn_wrap)
+            bl.setContentsMargins(8, 16, 8, 16)
+            bl.addWidget(btn)
+            self.catalog_search_table.setCellWidget(r, 5, btn_wrap)
+
+    def _render_paused_table(self):
+        entries = pt.load_paused_entries()
+        self.paused_list_label.setText(
+            f"En Stand-by — Solo Xtream ({len(entries)} título" + ("s" if len(entries) != 1 else "") + ")"
+        )
+        self.paused_table.setRowCount(len(entries))
+        for r, entry in enumerate(entries):
+            self.paused_table.setRowHeight(r, 78)
+            self.paused_table.setCellWidget(r, 0, self._make_poster_cell(entry.get("poster") or ""))
+
+            title_es = entry.get("title_es") or ""
+            title_en = entry.get("title") or ""
+            display = title_es if title_es else title_en
+            if title_es and title_en and title_es.lower() != title_en.lower():
+                display = f"{title_es}\n({title_en})  •  {entry['id']}"
+            else:
+                display = f"{display}\n{entry['id']}"
+            self.paused_table.setItem(r, 1, QTableWidgetItem(display))
+            self.paused_table.setItem(r, 2, QTableWidgetItem(str(entry.get("year") or "—")))
+            kind_txt = "Serie" if entry.get("type") == "series" else "Película"
+            self.paused_table.setItem(r, 3, QTableWidgetItem(kind_txt))
+            paused_at = str(entry.get("paused_at") or "")[:10]
+            rows_cnt = entry.get("rows_count")
+            meta_txt = f"{paused_at}\n(Solo Xtream)" if not rows_cnt else f"{paused_at}\n({rows_cnt} filas • Xtream)"
+            self.paused_table.setItem(r, 4, QTableWidgetItem(meta_txt))
+
+            btn = QPushButton("Reanudar")
+            btn.setStyleSheet(
+                "QPushButton { background: #1E7E34; color: white; font-weight: bold; padding: 6px 12px; border-radius: 5px; }"
+                "QPushButton:hover { background: #239B3E; }"
+            )
+            btn.clicked.connect(lambda _checked=False, iid=entry["id"], t=display.splitlines()[0]: self._resume_catalog_title(iid, t))
+            btn_wrap = QWidget()
+            bl = QHBoxLayout(btn_wrap)
+            bl.setContentsMargins(8, 16, 8, 16)
+            bl.addWidget(btn)
+            self.paused_table.setCellWidget(r, 5, btn_wrap)
+
+    def _pause_catalog_title(self, entry: dict):
+        rows_cnt = pt.pause_title(entry)
+        self._render_paused_table()
+        self._render_catalog_search_results()
+        self._refresh_stats()
+        title = entry.get("title_es") or entry.get("title") or entry.get("id")
+        self.log_box.append(
+            f"[Stand-by Xtream] Pausado '{title}' ({entry.get('id')}) en index.json (presente en {rows_cnt} filas; Addons sin cambios)."
+        )
+
+    def _resume_catalog_title(self, item_id: str, title: str):
+        pt.resume_title(item_id)
+        self._render_paused_table()
+        self._render_catalog_search_results()
+        self._refresh_stats()
+        self.log_box.append(f"[Stand-by Xtream] Reanudado '{title}' ({item_id}) en index.json.")
+
     def _refresh_stats(self):
         cur = self.conn.execute("SELECT COUNT(*) FROM tmdb_cache")
         cached_titles = cur.fetchone()[0]
@@ -270,9 +604,10 @@ class CatalogManagerWindow(QMainWindow):
         row_count = cur2.fetchone()[0]
         ratings_count = br.count_cached_ratings(self.conn)
         r2_count = br2.count_uploaded_images(self.conn)
+        paused_count = len(pt.load_paused_entries())
         self.stats_label.setText(
             f"Caché SQLite: {cached_titles:,} títulos  |  {ratings_count:,} ratings RT/IMDb  |  "
-            f"{row_count} filas  |  {r2_count:,} imágenes en R2  |  Repo: {REPO_ROOT}"
+            f"{row_count} filas  |  {r2_count:,} imágenes en R2  |  {paused_count} en Stand-by  |  Repo: {REPO_ROOT}"
         )
 
     def _start_scrape(self):
@@ -312,6 +647,7 @@ class CatalogManagerWindow(QMainWindow):
         self.log_box.append(f"\n{msg}")
         self._refresh_stats()
         self._load_titles_table()
+        self._reload_paused_tab()
         if ok:
             QMessageBox.information(self, "Listo", msg)
         else:
@@ -415,6 +751,7 @@ class CatalogManagerWindow(QMainWindow):
 
     def _git_push(self):
         try:
+            pt.sync_exclusions_to_index()
             bhh.build_all()
             subprocess.run(["git", "-C", str(REPO_ROOT), "add", "."], check=True)
             status = subprocess.run(

@@ -256,6 +256,19 @@ def stamp_index_gen(gen_sha: str | None = None) -> Path:
     showcase = build_profile_showcase()
     if showcase.get("normal") or showcase.get("kids"):
         data["profileShowcase"] = showcase
+    try:
+        import paused_titles as pt
+        ids, tmdb_ids = pt.get_paused_keys()
+        if ids:
+            data["xtreamExcludedIds"] = sorted(ids)
+        else:
+            data.pop("xtreamExcludedIds", None)
+        if tmdb_ids:
+            data["xtreamExcludedTmdbIds"] = sorted(tmdb_ids)
+        else:
+            data.pop("xtreamExcludedTmdbIds", None)
+    except Exception:
+        pass
     index_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return index_path
 
