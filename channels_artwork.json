@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:17:22Z",
+  "updatedAt": "2026-12-14T05:28:13Z",
   "rows": [
     {
       "id": "futbol",
@@ -92,8 +92,8 @@
       "aliases": [
         "espn 1"
       ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-1-737a74ac.webp",
-      "updatedAt": "2026-12-14T05:17:22Z"
+      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-1-16d11732.webp",
+      "updatedAt": "2026-12-14T05:28:13Z"
     }
   ]
 }
