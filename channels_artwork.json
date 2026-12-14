@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T19:20:50Z",
+  "updatedAt": "2026-12-14T22:40:32Z",
   "rows": [
     {
       "id": "futbol",
@@ -81,139 +81,7 @@
       "id": "abiertos",
       "title": "Abiertos / Nacionales",
       "section": "live_tv"
-    },
-    {
-      "id": "espn",
-      "title": "ESPN",
-      "section": "sports"
-    },
-    {
-      "id": "tudn",
-      "title": "TUDN",
-      "section": "sports"
     }
   ],
-  "channels": [
-    {
-      "id": "espn-1",
-      "name": "ESPN 1",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 1"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-1-16d11732.webp",
-      "updatedAt": "2026-12-14T18:54:11Z"
-    },
-    {
-      "id": "espn-2",
-      "name": "ESPN 2",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 2"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-2-1bf10392.webp",
-      "updatedAt": "2026-12-14T18:54:16Z"
-    },
-    {
-      "id": "espn-3",
-      "name": "ESPN 3",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 3"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-3-b25ecb09.webp",
-      "updatedAt": "2026-12-14T18:54:22Z"
-    },
-    {
-      "id": "espn-4",
-      "name": "ESPN 4",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 4"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-4-927c21a4.webp",
-      "updatedAt": "2026-12-14T18:54:27Z"
-    },
-    {
-      "id": "espn-5",
-      "name": "ESPN 5",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 5"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-5-7611a568.webp",
-      "updatedAt": "2026-12-14T18:54:31Z"
-    },
-    {
-      "id": "espn-6",
-      "name": "ESPN 6",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 6"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-6-04c5f58a.webp",
-      "updatedAt": "2026-12-14T18:54:35Z"
-    },
-    {
-      "id": "espn-7",
-      "name": "ESPN 7",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn 7"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-7-9f347803.webp",
-      "updatedAt": "2026-12-14T18:54:39Z"
-    },
-    {
-      "id": "espn-deportes",
-      "name": "ESPN DEPORTES",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn deportes"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-deportes-9b942768.webp",
-      "updatedAt": "2026-12-14T18:54:42Z"
-    },
-    {
-      "id": "espn-premium",
-      "name": "ESPN PREMIUM",
-      "rowId": "espn",
-      "category": "ESPN",
-      "aliases": [
-        "espn premium"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-premium-81d8a2cc.webp",
-      "updatedAt": "2026-12-14T18:54:46Z"
-    },
-    {
-      "id": "tudn-1",
-      "name": "TUDN 1",
-      "rowId": "tudn",
-      "category": "TUDN",
-      "aliases": [
-        "tudn 1"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/tudn-d7863021.webp",
-      "updatedAt": "2026-12-14T19:20:50Z"
-    },
-    {
-      "id": "tudn-2",
-      "name": "TUDN 2",
-      "rowId": "tudn",
-      "category": "TUDN",
-      "aliases": [
-        "tudn 2"
-      ],
-      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/tudn-2-d7863021.webp",
-      "updatedAt": "2026-12-14T19:19:12Z"
-    }
-  ]
+  "channels": []
 }
