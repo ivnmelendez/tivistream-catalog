@@ -805,16 +805,37 @@ class CatalogManagerWindow(QMainWindow):
         left_lay.addWidget(lbl_rows)
 
         self.chan_rows_list = QListWidget()
-        self.chan_rows_list.setMinimumWidth(200)
-        self.chan_rows_list.setMaximumWidth(250)
-        self.chan_rows_list.currentItemChanged.connect(lambda _cur, _prev: self._render_channels_table())
+        self.chan_rows_list.setMinimumWidth(210)
+        self.chan_rows_list.setMaximumWidth(260)
+        self.chan_rows_list.currentItemChanged.connect(self._on_channel_row_selected)
         left_lay.addWidget(self.chan_rows_list, 1)
 
-        row_btns = QHBoxLayout()
+        row_btns_top = QHBoxLayout()
         btn_new_row = QPushButton("+ Nueva fila")
         btn_new_row.clicked.connect(self._create_new_channel_row)
-        row_btns.addWidget(btn_new_row)
-        left_lay.addLayout(row_btns)
+        row_btns_top.addWidget(btn_new_row)
+        self.btn_edit_row = QPushButton("Editar")
+        self.btn_edit_row.clicked.connect(self._edit_selected_channel_row)
+        row_btns_top.addWidget(self.btn_edit_row)
+        left_lay.addLayout(row_btns_top)
+
+        row_btns_bot = QHBoxLayout()
+        self.btn_row_up = QPushButton("▲")
+        self.btn_row_up.setToolTip("Subir fila en el orden")
+        self.btn_row_up.setFixedWidth(36)
+        self.btn_row_up.clicked.connect(lambda: self._move_selected_channel_row(-1))
+        row_btns_bot.addWidget(self.btn_row_up)
+
+        self.btn_row_down = QPushButton("▼")
+        self.btn_row_down.setToolTip("Bajar fila en el orden")
+        self.btn_row_down.setFixedWidth(36)
+        self.btn_row_down.clicked.connect(lambda: self._move_selected_channel_row(1))
+        row_btns_bot.addWidget(self.btn_row_down)
+
+        self.btn_delete_row = QPushButton("Borrar fila")
+        self.btn_delete_row.clicked.connect(self._delete_selected_channel_row)
+        row_btns_bot.addWidget(self.btn_delete_row, 1)
+        left_lay.addLayout(row_btns_bot)
 
         right_pane = QWidget()
         right_lay = QVBoxLayout(right_pane)
@@ -898,6 +919,22 @@ class CatalogManagerWindow(QMainWindow):
         val = item.data(Qt.UserRole)
         return str(val) if val and val != "__ALL__" else None
 
+    def _selected_channel_row_id(self) -> str | None:
+        item = self.chan_rows_list.currentItem()
+        if item is None:
+            return None
+        rid = item.data(Qt.UserRole + 1)
+        return str(rid) if rid else None
+
+    def _update_channel_row_buttons(self):
+        has_row = self._selected_channel_row_id() is not None
+        for btn in (self.btn_edit_row, self.btn_row_up, self.btn_row_down, self.btn_delete_row):
+            btn.setEnabled(has_row)
+
+    def _on_channel_row_selected(self, _cur, _prev):
+        self._update_channel_row_buttons()
+        self._render_channels_table(refresh_sidebar=False)
+
     def _refresh_channel_rows_sidebar(self, keep_selection: str | None = None):
         data = ca.load_channels_artwork()
         rows = data.get("rows") or []
@@ -914,27 +951,31 @@ class CatalogManagerWindow(QMainWindow):
 
         it_all = QListWidgetItem(f"Todas las filas  ({len(all_channels)})")
         it_all.setData(Qt.UserRole, "__ALL__")
+        it_all.setData(Qt.UserRole + 1, None)
         self.chan_rows_list.addItem(it_all)
 
-        # Order: Deportes rows first, then TV en vivo rows
+        # Order: Deportes rows first, then TV en vivo rows (preserving exact JSON order within each section)
         ordered_rows = sorted(
             rows,
             key=lambda r: 0 if str(r.get("section") or "live_tv") == "sports" else 1,
         )
         sel_row_idx = 0
         for idx, r in enumerate(ordered_rows, start=1):
+            rid = str(r.get("id") or "")
             title = str(r.get("title") or "")
             sec = str(r.get("section") or "live_tv")
             icon = "🏆" if sec == "sports" else "📺"
             cnt = counts.get(title, 0)
             it = QListWidgetItem(f"{icon} {title}  ({cnt})")
             it.setData(Qt.UserRole, title)
+            it.setData(Qt.UserRole + 1, rid)
             self.chan_rows_list.addItem(it)
             if target_sel and title.lower() == target_sel.lower():
                 sel_row_idx = idx
 
         self.chan_rows_list.setCurrentRow(sel_row_idx)
         self.chan_rows_list.blockSignals(False)
+        self._update_channel_row_buttons()
 
     def _create_new_channel_row(self):
         title, ok = QInputDialog.getText(self, "Nueva fila", "Nombre de la nueva fila (ej. Boxeo, Liga MX, Anime TV):")
@@ -955,6 +996,80 @@ class CatalogManagerWindow(QMainWindow):
         self._refresh_channel_rows_sidebar(keep_selection=row["title"])
         self._render_channels_table(refresh_sidebar=False)
         self.log_box.append(f"[Canales] Creada fila '{row['title']}' en {sec_label}.")
+
+    def _edit_selected_channel_row(self):
+        rid = self._selected_channel_row_id()
+        if not rid:
+            return
+        rows = ca.get_rows()
+        current = next((r for r in rows if str(r.get("id") or "") == rid), None)
+        if not current:
+            return
+        old_title = str(current.get("title") or "")
+        old_sec = str(current.get("section") or "live_tv")
+
+        new_title, ok = QInputDialog.getText(
+            self,
+            "Editar fila",
+            "Nuevo nombre de la fila:",
+            text=old_title,
+        )
+        if not ok or not new_title.strip():
+            return
+        sec_choices = ["🏆 Deportes", "📺 TV en vivo"]
+        sec_idx = 0 if old_sec == "sports" else 1
+        sec_label, ok2 = QInputDialog.getItem(
+            self,
+            "Sección de la app",
+            f"¿En qué pantalla de Android TV va '{new_title.strip()}'?",
+            sec_choices,
+            sec_idx,
+            False,
+        )
+        if not ok2:
+            return
+        new_sec = "sports" if "Deportes" in sec_label else "live_tv"
+        try:
+            updated = ca.update_row(rid, new_title.strip(), section=new_sec)
+        except ValueError as e:
+            QMessageBox.warning(self, "No se pudo editar", str(e))
+            return
+        self._refresh_channel_rows_sidebar(keep_selection=updated["title"])
+        self._render_channels_table(refresh_sidebar=False)
+        self.log_box.append(f"[Canales] Fila editada: '{old_title}' → '{updated['title']}' ({sec_label}).")
+
+    def _move_selected_channel_row(self, delta: int):
+        rid = self._selected_channel_row_id()
+        title = self._selected_channel_row_title()
+        if not rid or not title:
+            return
+        if ca.move_row(rid, delta):
+            self._refresh_channel_rows_sidebar(keep_selection=title)
+            self._render_channels_table(refresh_sidebar=False)
+            dir_lbl = "arriba" if delta < 0 else "abajo"
+            self.log_box.append(f"[Canales] Movida fila '{title}' hacia {dir_lbl}.")
+
+    def _delete_selected_channel_row(self):
+        rid = self._selected_channel_row_id()
+        title = self._selected_channel_row_title()
+        if not rid or not title:
+            return
+        data = ca.load_channels_artwork()
+        in_row = [
+            ch for ch in (data.get("channels") or [])
+            if str(ch.get("rowId") or "").strip() == rid
+            or str(ch.get("category") or "").strip().lower() == title.lower()
+        ]
+        msg = f"¿Eliminar la fila '{title}'?"
+        if in_row:
+            msg += f"\n\nEsta fila tiene {len(in_row)} canal(es) asignado(s), que también se eliminarán de channels_artwork.json."
+        res = QMessageBox.question(self, "Borrar fila", msg, QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+        if res != QMessageBox.Yes:
+            return
+        ca.delete_row(rid, delete_channels=True)
+        self._refresh_channel_rows_sidebar(keep_selection="__ALL__")
+        self._render_channels_table(refresh_sidebar=False)
+        self.log_box.append(f"[Canales] Eliminada fila '{title}' ({len(in_row)} canales).")
 
     def _open_xtream_creds_dialog(self):
         dlg = XtreamCredsDialog(self)

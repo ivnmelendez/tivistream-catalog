@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:54:46Z",
+  "updatedAt": "2026-12-14T19:20:50Z",
   "rows": [
     {
       "id": "futbol",
@@ -85,6 +85,11 @@
     {
       "id": "espn",
       "title": "ESPN",
+      "section": "sports"
+    },
+    {
+      "id": "tudn",
+      "title": "TUDN",
       "section": "sports"
     }
   ],
@@ -187,6 +192,28 @@
       ],
       "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/espn-premium-81d8a2cc.webp",
       "updatedAt": "2026-12-14T18:54:46Z"
+    },
+    {
+      "id": "tudn-1",
+      "name": "TUDN 1",
+      "rowId": "tudn",
+      "category": "TUDN",
+      "aliases": [
+        "tudn 1"
+      ],
+      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/tudn-d7863021.webp",
+      "updatedAt": "2026-12-14T19:20:50Z"
+    },
+    {
+      "id": "tudn-2",
+      "name": "TUDN 2",
+      "rowId": "tudn",
+      "category": "TUDN",
+      "aliases": [
+        "tudn 2"
+      ],
+      "banner": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev/channels/tudn-2-d7863021.webp",
+      "updatedAt": "2026-12-14T19:19:12Z"
     }
   ]
 }

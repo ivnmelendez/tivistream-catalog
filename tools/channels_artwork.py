@@ -161,10 +161,75 @@ def add_row(title: str, section: str = "live_tv") -> dict:
     return row
 
 
-def delete_row(row_id: str) -> dict:
+def update_row(row_id: str, title: str, section: str = "live_tv") -> dict:
     data = load_channels_artwork()
     rid = str(row_id).strip()
+    clean_title = title.strip()
+    if not clean_title:
+        raise ValueError("El nombre de la fila no puede estar vacío.")
+    clean_sec = "sports" if section == "sports" else "live_tv"
+
+    target = next((r for r in data["rows"] if str(r.get("id") or "") == rid), None)
+    if target is None:
+        raise ValueError(f"No se encontró la fila '{rid}'.")
+
+    for other in data["rows"]:
+        if str(other.get("id") or "") != rid and str(other.get("title") or "").strip().lower() == clean_title.lower():
+            raise ValueError(f"Ya existe una fila llamada '{clean_title}'.")
+
+    old_title = str(target.get("title") or "").strip()
+    target["title"] = clean_title
+    target["section"] = clean_sec
+
+    for ch in data["channels"]:
+        ch_rid = str(ch.get("rowId") or "").strip()
+        ch_cat = str(ch.get("category") or "").strip()
+        if ch_rid == rid or (not ch_rid and old_title and ch_cat.lower() == old_title.lower()):
+            ch["rowId"] = rid
+            ch["category"] = clean_title
+
+    save_channels_artwork(data)
+    return dict(target)
+
+
+def move_row(row_id: str, delta: int) -> bool:
+    """Moves a row up (delta=-1) or down (delta=+1) within its section in channels_artwork.json."""
+    if delta == 0:
+        return False
+    data = load_channels_artwork()
+    rid = str(row_id).strip()
+    rows = data["rows"]
+    idx = next((i for i, r in enumerate(rows) if str(r.get("id") or "") == rid), None)
+    if idx is None:
+        return False
+
+    sec = str(rows[idx].get("section") or "live_tv")
+    same_sec_indices = [i for i, r in enumerate(rows) if str(r.get("section") or "live_tv") == sec]
+    pos = same_sec_indices.index(idx)
+    new_pos = pos + (-1 if delta < 0 else 1)
+    if new_pos < 0 or new_pos >= len(same_sec_indices):
+        return False
+
+    swap_idx = same_sec_indices[new_pos]
+    rows[idx], rows[swap_idx] = rows[swap_idx], rows[idx]
+    save_channels_artwork(data)
+    return True
+
+
+def delete_row(row_id: str, delete_channels: bool = False) -> dict:
+    data = load_channels_artwork()
+    rid = str(row_id).strip()
+    target = next((r for r in data["rows"] if str(r.get("id") or "") == rid), None)
+    old_title = str(target.get("title") or "").strip() if target else ""
     data["rows"] = [r for r in data["rows"] if str(r.get("id") or "") != rid]
+    if delete_channels:
+        data["channels"] = [
+            ch for ch in data["channels"]
+            if not (
+                str(ch.get("rowId") or "").strip() == rid
+                or (old_title and str(ch.get("category") or "").strip().lower() == old_title.lower())
+            )
+        ]
     return save_channels_artwork(data)
 
 
