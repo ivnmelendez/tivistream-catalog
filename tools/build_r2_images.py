@@ -50,6 +50,8 @@ POSTER_WIDTH = 500
 POSTER_QUALITY = 80
 BACKDROP_WIDTH = 780
 BACKDROP_QUALITY = 78
+BACKDROP_HD_WIDTH = 1280
+BACKDROP_HD_QUALITY = 80
 IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable"
 DEFAULT_RCLONE_REMOTE = "r2"
 DEFAULT_BUCKET = "tivistream-images"
@@ -127,10 +129,11 @@ def count_uploaded_images(conn: sqlite3.Connection) -> int:
     return int(conn.execute("SELECT COUNT(*) FROM r2_images").fetchone()[0])
 
 
-def collect_unique_assets() -> tuple[dict[str, str], dict[str, str]]:
-    """Returns (posters, backdrops) mapping R2 object key -> source TMDB URL."""
+def collect_unique_assets() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Returns (posters, backdrops_780, backdrops_1280) mapping R2 object key -> source TMDB URL."""
     posters: dict[str, str] = {}
     backdrops: dict[str, str] = {}
+    backdrops_hd: dict[str, str] = {}
     rows_dir = REPO_ROOT / "rows"
     for path in sorted(rows_dir.glob("*.json")):
         try:
@@ -148,7 +151,9 @@ def collect_unique_assets() -> tuple[dict[str, str], dict[str, str]]:
             if m_b:
                 key = f"b/{m_b.group(1)}.webp"
                 backdrops.setdefault(key, f"https://image.tmdb.org/t/p/w780/{m_b.group(1)}.jpg")
-    return posters, backdrops
+                hd_key = f"b1280/{m_b.group(1)}.webp"
+                backdrops_hd.setdefault(hd_key, f"https://image.tmdb.org/t/p/w1280/{m_b.group(1)}.jpg")
+    return posters, backdrops, backdrops_hd
 
 
 def convert_to_webp(raw_bytes: bytes, target_width: int, quality: int) -> bytes:
@@ -223,7 +228,7 @@ def sync_new_images_rclone(
     conn = init_r2_db()
     try:
         uploaded = get_uploaded_keys(conn)
-        posters, backdrops = collect_unique_assets()
+        posters, backdrops, backdrops_hd = collect_unique_assets()
         pending: list[tuple[str, str, int, int]] = []
         for key, url in posters.items():
             if key not in uploaded:
@@ -231,6 +236,9 @@ def sync_new_images_rclone(
         for key, url in backdrops.items():
             if key not in uploaded:
                 pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
+        for key, url in backdrops_hd.items():
+            if key not in uploaded:
+                pending.append((key, url, BACKDROP_HD_WIDTH, BACKDROP_HD_QUALITY))
 
         if not pending:
             log_fn(f"==> R2 al día: 0 imágenes nuevas pendientes ({len(uploaded):,} ya en R2).")
@@ -248,6 +256,7 @@ def sync_new_images_rclone(
             shutil.rmtree(PENDING_DIR, ignore_errors=True)
         (PENDING_DIR / "p").mkdir(parents=True, exist_ok=True)
         (PENDING_DIR / "b").mkdir(parents=True, exist_ok=True)
+        (PENDING_DIR / "b1280").mkdir(parents=True, exist_ok=True)
 
         session = requests.Session()
         adapter = requests.adapters.HTTPAdapter(
@@ -394,7 +403,7 @@ def main() -> None:
         if args.mark_dir_uploaded:
             export_root = Path(args.mark_dir_uploaded)
             to_add: list[tuple[str, int]] = []
-            for sub in ("p", "b"):
+            for sub in ("p", "b", "b1280"):
                 sub_dir = export_root / sub
                 if not sub_dir.exists():
                     continue
@@ -409,8 +418,10 @@ def main() -> None:
                 print(f"Stamped index.json with imageBaseUrl={args.stamp_index.rstrip('/')}")
             return
 
-        posters, backdrops = collect_unique_assets()
+        posters, backdrops, backdrops_hd = collect_unique_assets()
         export_root = Path(args.export_dir) if args.export_dir else None
+        if export_root:
+            (export_root / "b1280").mkdir(parents=True, exist_ok=True)
 
         pending: list[tuple[str, str, int, int]] = []
         for key, url in posters.items():
@@ -425,14 +436,20 @@ def main() -> None:
             if export_root and (export_root / key).exists():
                 continue
             pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
+        for key, url in backdrops_hd.items():
+            if key in uploaded:
+                continue
+            if export_root and (export_root / key).exists():
+                continue
+            pending.append((key, url, BACKDROP_HD_WIDTH, BACKDROP_HD_QUALITY))
 
-        total_assets = len(posters) + len(backdrops)
-        print(f"Unique catalog assets: {len(posters):,} posters (p/500) + {len(backdrops):,} backdrops (b/780) = {total_assets:,}")
+        total_assets = len(posters) + len(backdrops) + len(backdrops_hd)
+        print(f"Unique catalog assets: {len(posters):,} posters (p/500) + {len(backdrops):,} backdrops (b/780) + {len(backdrops_hd):,} HD backdrops (b1280/1280) = {total_assets:,}")
         print(f"Already in SQLite:     {len(uploaded):,}")
         print(f"Pending conversion:    {len(pending):,}")
 
         if args.dry_run:
-            est_mb = (len(posters) * 32 + len(backdrops) * 55) / 1024.0
+            est_mb = (len(posters) * 32 + len(backdrops) * 55 + len(backdrops_hd) * 135) / 1024.0
             print(f"Estimated total R2 storage: ~{est_mb:.0f} MB (well within 10 GB free tier)")
             return
 

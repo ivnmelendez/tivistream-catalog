@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-13T15:35:27Z",
+  "updatedAt": "2026-12-14T01:19:52Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -20,22 +20,19 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt31450459",
+        "id": "tt37593192",
         "type": "movie",
-        "title": "Digger",
+        "title": "Bad Day",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
-        "logo": "https://image.tmdb.org/t/p/w500/6O26KPKK9uCHHRXOxWkgaKGD51c.png",
-        "logo_en": "https://image.tmdb.org/t/p/w500/yihRNwM4YjIaDHGd3K9pHCfJweo.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/a1Vxv9ExM4LyyQukguWqlQrx8xe.jpg",
+        "title_es": "Un mal día",
+        "logo": "https://image.tmdb.org/t/p/w500/sywwfvzUNcavsGyewi0vkbvLm8x.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/w5bdZywMRQNZioxieecRuKkyvyH.png",
         "genres": [
-          "Comedia",
-          "Drama",
-          "Ciencia ficción"
+          "Comedia"
         ],
         "genres_en": [
-          "Comedy",
-          "Drama",
-          "Science Fiction"
+          "Comedy"
         ]
       },
       {

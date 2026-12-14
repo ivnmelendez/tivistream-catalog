@@ -9,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-disney-plus",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-hbo-max",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-prime-video",
@@ -42,7 +42,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-apple-tv",
@@ -53,7 +53,7 @@
       "poolSize": 75,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-paramount-plus",
@@ -61,10 +61,10 @@
       "title": "Series de Paramount+",
       "titleEn": "Paramount+ Shows",
       "limit": 40,
-      "poolSize": 74,
+      "poolSize": 73,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-peacock",
@@ -75,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-universal-plus",
@@ -83,10 +83,10 @@
       "title": "Series de Universal+",
       "titleEn": "Universal+ Shows",
       "limit": 40,
-      "poolSize": 73,
+      "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "series-vix",
@@ -94,10 +94,10 @@
       "title": "Series de ViX",
       "titleEn": "ViX Shows",
       "limit": 40,
-      "poolSize": 69,
+      "poolSize": 68,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     }
   ]
 }

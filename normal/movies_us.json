@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-disney-plus-us",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-hbo-max-us",
@@ -28,10 +28,10 @@
       "title": "Películas de Max",
       "titleEn": "Max Movies",
       "limit": 40,
-      "poolSize": 85,
+      "poolSize": 84,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-prime-video-us",
@@ -42,7 +42,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-apple-tv-us",
@@ -50,10 +50,10 @@
       "title": "Películas de Apple TV+",
       "titleEn": "Apple TV+ Movies",
       "limit": 40,
-      "poolSize": 39,
+      "poolSize": 38,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-hulu-us",
@@ -64,7 +64,7 @@
       "poolSize": 70,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-peacock-us",
@@ -72,10 +72,10 @@
       "title": "Películas de Peacock",
       "titleEn": "Peacock Movies",
       "limit": 40,
-      "poolSize": 79,
+      "poolSize": 78,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     }
   ]
 }

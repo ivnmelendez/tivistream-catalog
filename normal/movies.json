@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-disney-plus",
@@ -20,7 +20,7 @@
       "poolSize": 51,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-hbo-max",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-prime-video",
@@ -39,10 +39,10 @@
       "title": "Películas de Prime Video",
       "titleEn": "Prime Video Movies",
       "limit": 40,
-      "poolSize": 86,
+      "poolSize": 87,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-apple-tv",
@@ -50,10 +50,10 @@
       "title": "Películas de Apple TV+",
       "titleEn": "Apple TV+ Movies",
       "limit": 40,
-      "poolSize": 39,
+      "poolSize": 38,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-paramount-plus",
@@ -61,10 +61,10 @@
       "title": "Películas de Paramount+",
       "titleEn": "Paramount+ Movies",
       "limit": 40,
-      "poolSize": 72,
+      "poolSize": 73,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-peacock",
@@ -72,10 +72,10 @@
       "title": "Películas de Peacock",
       "titleEn": "Peacock Movies",
       "limit": 40,
-      "poolSize": 98,
+      "poolSize": 97,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-universal-plus",
@@ -86,7 +86,7 @@
       "poolSize": 35,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     },
     {
       "id": "movies-vix",
@@ -97,7 +97,7 @@
       "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-13T03:19:26Z"
+      "updatedAt": "2026-12-14T00:04:52Z"
     }
   ]
 }
