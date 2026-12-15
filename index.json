@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-15T06:16:23Z",
+  "updatedAt": "2026-12-15T06:17:23Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -78,23 +78,23 @@
         ]
       },
       {
-        "id": "tt2056785",
-        "type": "movie",
-        "title": "Wildwood",
-        "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/sl5NJ1vtyhP9Vr88bB4blULsJYp.jpg",
-        "title_es": "Wildwood: El bosque salvaje",
-        "logo": "https://image.tmdb.org/t/p/w500/nxGCGtK0hrBs8DNFTeg9hbPngDk.png",
-        "logo_en": "https://image.tmdb.org/t/p/w500/A7tnqAoxnYx9Oj5b0XUFAOohbH.png",
+        "id": "tt14164922",
+        "type": "series",
+        "title": "Asterix & Obelix: The Big Fight",
+        "year": 2025,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/rLUC7hOsXtYCg1DfUIVpnes4VJX.jpg",
+        "title_es": "Astérix y Obélix: El combate de los jefes",
+        "logo": "https://image.tmdb.org/t/p/w500/ibzy2dErY2KRMsAVL1kgIb86e7i.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/n9QM6x9a7S1ovFFSDYOVV0Kpe4V.png",
         "genres": [
           "Animación",
-          "Aventura",
-          "Fantasía"
+          "Action & Adventure",
+          "Comedia"
         ],
         "genres_en": [
           "Animation",
-          "Adventure",
-          "Fantasy"
+          "Action & Adventure",
+          "Comedy"
         ]
       }
     ]
