@@ -3,10 +3,28 @@ const GITHUB_RAW_REPO =
 const GITHUB_RAW_MAIN = `${GITHUB_RAW_REPO}/main`;
 const IMMUTABLE_TTL_SECONDS = 31536000; // 1 year
 const SPORTS_TTL_SECONDS = 7200; // 2 hours edge cache (schedule rarely changes; apps compute LIVE/Finished locally)
+const RATINGS_POSITIVE_TTL_SECONDS = 14 * 24 * 60 * 60; // 14 days
+const RATINGS_NEGATIVE_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 days
+const RATINGS_INDEX_TTL_SECONDS = 6 * 60 * 60; // 6 hours edge cache for static ratings_index.json
+const RATINGS_INDEX_MEM_TTL_MS = 15 * 60 * 1000; // 15 min in-isolate RAM cache
+const RATINGS_MAX_BATCH = 50;
 const VERSIONED_PATH_RE = /^\/g\/([0-9a-f]{7,40})\/(.+\.json)$/i;
+
+interface RatingsKvNamespace {
+  get(key: string, type: "json"): Promise<unknown>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+}
 
 interface Env {
   SPORTSDB_API_KEY?: string;
+  MDBLIST_API_KEY?: string;
+  RATINGS_KV?: RatingsKvNamespace;
+}
+
+interface RatingEntry {
+  rt?: number;
+  aud?: number;
+  imdb?: number;
 }
 
 interface SportsDbRawEvent {
@@ -398,24 +416,394 @@ async function handleSportsToday(
   return response;
 }
 
+function normalizeRatingMediaType(raw: unknown): "movie" | "show" | null {
+  if (typeof raw !== "string") return null;
+  const lower = raw.trim().toLowerCase();
+  if (lower === "movie" || lower === "film") return "movie";
+  if (lower === "show" || lower === "series" || lower === "tv" || lower === "tvshow") return "show";
+  return null;
+}
+
+function parseRatingEntry(raw: unknown): RatingEntry | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Record<string, unknown>;
+  const entry: RatingEntry = {};
+  if (typeof obj.rt === "number" && Number.isFinite(obj.rt) && obj.rt >= 1 && obj.rt <= 100) {
+    entry.rt = Math.round(obj.rt);
+  }
+  if (typeof obj.aud === "number" && Number.isFinite(obj.aud) && obj.aud >= 1 && obj.aud <= 100) {
+    entry.aud = Math.round(obj.aud);
+  }
+  if (typeof obj.imdb === "number" && Number.isFinite(obj.imdb) && obj.imdb > 0 && obj.imdb <= 10) {
+    entry.imdb = Math.round(obj.imdb * 10) / 10;
+  }
+  return entry;
+}
+
+function hasAnyRating(entry: RatingEntry | null | undefined): boolean {
+  return Boolean(entry && (entry.rt !== undefined || entry.aud !== undefined || entry.imdb !== undefined));
+}
+
+function parseMdbListItemRatings(item: Record<string, unknown>): RatingEntry {
+  const entry: RatingEntry = {};
+  const ratings = Array.isArray(item.ratings) ? item.ratings : [];
+  for (const r of ratings) {
+    if (!r || typeof r !== "object") continue;
+    const rec = r as Record<string, unknown>;
+    const src = typeof rec.source === "string" ? rec.source.toLowerCase() : "";
+    const val = typeof rec.value === "number" ? rec.value : Number(rec.value);
+    if (!Number.isFinite(val)) continue;
+    if (src === "tomatoes") {
+      const v = Math.round(val);
+      if (v >= 1 && v <= 100) entry.rt = v;
+    } else if (src === "popcorn" || src === "tomatoesaudience") {
+      const v = Math.round(val);
+      if (v >= 1 && v <= 100) entry.aud = v;
+    } else if (src === "imdb") {
+      const v = Math.round(val * 10) / 10;
+      if (v > 0 && v <= 10) entry.imdb = v;
+    }
+  }
+  return entry;
+}
+
+async function readCachedRating(
+  env: Env,
+  cache: Cache,
+  type: "movie" | "show",
+  tmdb: number
+): Promise<RatingEntry | null> {
+  const kvKey = `r:${type}:${tmdb}`;
+  if (env.RATINGS_KV) {
+    try {
+      const val = await env.RATINGS_KV.get(kvKey, "json");
+      if (val !== null && typeof val === "object") {
+        return parseRatingEntry(val) ?? {};
+      }
+    } catch {
+      // Fall through to edge cache
+    }
+  }
+  try {
+    const cacheReq = new Request(`https://ratings.cache.local/r/${type}/${tmdb}`, { method: "GET" });
+    const cached = await cache.match(cacheReq);
+    if (cached) {
+      const parsed = await cached.json();
+      return parseRatingEntry(parsed) ?? {};
+    }
+  } catch {
+    // Cache miss
+  }
+  return null;
+}
+
+type CompactRatingsIndex = Record<string, [number | null, number | null, number | null]>;
+
+let ratingsIndexMemCache: { data: CompactRatingsIndex; expiresAt: number } | null = null;
+
+async function loadRatingsIndex(
+  cache: Cache,
+  ctx: ExecutionContext
+): Promise<CompactRatingsIndex | null> {
+  const now = Date.now();
+  if (ratingsIndexMemCache && ratingsIndexMemCache.expiresAt > now) {
+    return ratingsIndexMemCache.data;
+  }
+
+  const cacheReq = new Request("https://ratings.cache.local/ratings_index.json", { method: "GET" });
+  try {
+    const cached = await cache.match(cacheReq);
+    if (cached) {
+      const parsed = (await cached.json()) as CompactRatingsIndex;
+      if (parsed && typeof parsed === "object") {
+        ratingsIndexMemCache = { data: parsed, expiresAt: now + RATINGS_INDEX_MEM_TTL_MS };
+        return parsed;
+      }
+    }
+  } catch {
+    // Cache miss
+  }
+
+  try {
+    const res = await fetch(`${GITHUB_RAW_MAIN}/ratings_index.json`, {
+      headers: { Accept: "application/json" },
+      cf: { cacheEverything: true, cacheTtl: RATINGS_INDEX_TTL_SECONDS },
+    });
+    if (!res.ok) return null;
+    const text = await res.text();
+    const parsed = JSON.parse(text) as CompactRatingsIndex;
+    if (!parsed || typeof parsed !== "object") return null;
+    ratingsIndexMemCache = { data: parsed, expiresAt: now + RATINGS_INDEX_MEM_TTL_MS };
+    const cacheable = new Response(text, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": `public, max-age=${RATINGS_INDEX_TTL_SECONDS}, s-maxage=${RATINGS_INDEX_TTL_SECONDS}`,
+      },
+    });
+    ctx.waitUntil(cache.put(cacheReq, cacheable).catch(() => {}));
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function lookupRatingsIndex(
+  index: CompactRatingsIndex | null,
+  type: "movie" | "show",
+  tmdb: number
+): RatingEntry | null {
+  if (!index) return null;
+  const tuple = index[`${type === "show" ? "s" : "m"}:${tmdb}`];
+  if (!Array.isArray(tuple)) return null;
+  const entry: RatingEntry = {};
+  const [rt, aud, imdb] = tuple;
+  if (typeof rt === "number" && Number.isFinite(rt) && rt >= 1 && rt <= 100) {
+    entry.rt = Math.round(rt);
+  }
+  if (typeof aud === "number" && Number.isFinite(aud) && aud >= 1 && aud <= 100) {
+    entry.aud = Math.round(aud);
+  }
+  if (typeof imdb === "number" && Number.isFinite(imdb) && imdb > 0 && imdb <= 10) {
+    entry.imdb = Math.round(imdb * 10) / 10;
+  }
+  return hasAnyRating(entry) ? entry : null;
+}
+
+async function writeCachedRating(
+  env: Env,
+  cache: Cache,
+  type: "movie" | "show",
+  tmdb: number,
+  entry: RatingEntry
+): Promise<void> {
+  const isPositive = hasAnyRating(entry);
+  const ttl = isPositive ? RATINGS_POSITIVE_TTL_SECONDS : RATINGS_NEGATIVE_TTL_SECONDS;
+  const serialized = JSON.stringify(entry);
+  const tasks: Promise<unknown>[] = [];
+
+  // Only persist positive ratings to KV to preserve the 1,000 writes/day free-tier quota;
+  // negative/empty entries live strictly in Cloudflare Edge Cache (free, unlimited writes).
+  if (isPositive && env.RATINGS_KV) {
+    tasks.push(
+      env.RATINGS_KV.put(`r:${type}:${tmdb}`, serialized, { expirationTtl: ttl }).catch(() => {})
+    );
+  }
+  const cacheReq = new Request(`https://ratings.cache.local/r/${type}/${tmdb}`, { method: "GET" });
+  const cacheResp = new Response(serialized, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": `public, max-age=${ttl}, s-maxage=${ttl}`,
+    },
+  });
+  tasks.push(cache.put(cacheReq, cacheResp).catch(() => {}));
+  await Promise.all(tasks);
+}
+
+async function fetchMdbListBatch(
+  apiKey: string,
+  mediaType: "movie" | "show",
+  tmdbIds: number[]
+): Promise<{ ok: boolean; results: Map<number, RatingEntry> }> {
+  const results = new Map<number, RatingEntry>();
+  if (tmdbIds.length === 0) return { ok: true, results };
+
+  const url = `https://api.mdblist.com/tmdb/${mediaType}?apikey=${encodeURIComponent(apiKey)}`;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "User-Agent": "TiviStream-Ratings-Worker/1.0",
+      },
+      body: JSON.stringify({ ids: tmdbIds.map(String) }),
+    });
+    if (!res.ok) {
+      return { ok: false, results };
+    }
+    const raw = await res.json();
+    if (Array.isArray(raw)) {
+      for (const item of raw) {
+        if (!item || typeof item !== "object") continue;
+        const obj = item as Record<string, unknown>;
+        const idsObj = (obj.ids && typeof obj.ids === "object" ? obj.ids : {}) as Record<string, unknown>;
+        const rawTmdb = idsObj.tmdb ?? obj.tmdbid;
+        const tid = typeof rawTmdb === "number" ? rawTmdb : Number(rawTmdb);
+        if (!Number.isInteger(tid) || tid <= 0) continue;
+        results.set(tid, parseMdbListItemRatings(obj));
+      }
+    }
+    return { ok: true, results };
+  } catch {
+    return { ok: false, results };
+  }
+}
+
+async function handleRatingsBatch(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
+      status: 400,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
+  const rawItems =
+    body && typeof body === "object" && Array.isArray((body as Record<string, unknown>).items)
+      ? ((body as Record<string, unknown>).items as unknown[])
+      : [];
+
+  const deduped: Array<{ type: "movie" | "show"; tmdb: number; key: string }> = [];
+  const seen = new Set<string>();
+  for (const raw of rawItems) {
+    if (deduped.length >= RATINGS_MAX_BATCH) break;
+    if (!raw || typeof raw !== "object") continue;
+    const rec = raw as Record<string, unknown>;
+    const type = normalizeRatingMediaType(rec.type);
+    const tmdb = typeof rec.tmdb === "number" ? rec.tmdb : Number(rec.tmdb);
+    if (!type || !Number.isInteger(tmdb) || tmdb <= 0) continue;
+    const key = `${type}:${tmdb}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push({ type, tmdb, key });
+  }
+
+  if (deduped.length === 0) {
+    return new Response(JSON.stringify({ ratings: {} }), {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": "*",
+      },
+    });
+  }
+
+  const cache = caches.default;
+  const output: Record<string, RatingEntry> = {};
+  let indexHits = 0;
+
+  // Layer A: Static catalog ratings_index.json (in-RAM + edge cache, 0 KV reads & 0 KV writes).
+  const ratingsIndex = await loadRatingsIndex(cache, ctx);
+  const afterIndex: Array<{ type: "movie" | "show"; tmdb: number; key: string }> = [];
+  for (const item of deduped) {
+    const fromIndex = lookupRatingsIndex(ratingsIndex, item.type, item.tmdb);
+    if (fromIndex) {
+      output[item.key] = fromIndex;
+      indexHits++;
+    } else {
+      afterIndex.push(item);
+    }
+  }
+
+  // Layer B: KV + edge cache for titles outside the static catalog index.
+  const cachedEntries =
+    afterIndex.length > 0
+      ? await Promise.all(afterIndex.map((item) => readCachedRating(env, cache, item.type, item.tmdb)))
+      : [];
+
+  const missingMovies: number[] = [];
+  const missingShows: number[] = [];
+  let cacheHits = 0;
+
+  afterIndex.forEach((item, idx) => {
+    const cached = cachedEntries[idx];
+    if (cached !== null) {
+      cacheHits++;
+      if (hasAnyRating(cached)) {
+        output[item.key] = cached;
+      }
+    } else if (item.type === "movie") {
+      missingMovies.push(item.tmdb);
+    } else {
+      missingShows.push(item.tmdb);
+    }
+  });
+
+  // Layer C: MDBList batch API for remaining misses.
+  const apiKey = cleanStr(env?.MDBLIST_API_KEY);
+  let fetchedCount = 0;
+
+  if (apiKey && (missingMovies.length > 0 || missingShows.length > 0)) {
+    const [movieRes, showRes] = await Promise.all([
+      fetchMdbListBatch(apiKey, "movie", missingMovies),
+      fetchMdbListBatch(apiKey, "show", missingShows),
+    ]);
+
+    const writeTasks: Promise<void>[] = [];
+    if (movieRes.ok && missingMovies.length > 0) {
+      for (const tid of missingMovies) {
+        const entry = movieRes.results.get(tid) ?? {};
+        if (hasAnyRating(entry)) {
+          output[`movie:${tid}`] = entry;
+          fetchedCount++;
+        }
+        writeTasks.push(writeCachedRating(env, cache, "movie", tid, entry));
+      }
+    }
+    if (showRes.ok && missingShows.length > 0) {
+      for (const tid of missingShows) {
+        const entry = showRes.results.get(tid) ?? {};
+        if (hasAnyRating(entry)) {
+          output[`show:${tid}`] = entry;
+          fetchedCount++;
+        }
+        writeTasks.push(writeCachedRating(env, cache, "show", tid, entry));
+      }
+    }
+    if (writeTasks.length > 0) {
+      ctx.waitUntil(Promise.all(writeTasks));
+    }
+  }
+
+  return new Response(JSON.stringify({ ratings: output }), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": "*",
+      "X-Catalog-Source": "tivistream-ratings-cdn",
+      "X-Ratings-Index-Hits": String(indexHits),
+      "X-Ratings-Cache-Hits": String(cacheHits),
+      "X-Ratings-Fetched": String(fetchedCount),
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: {
           "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+          "Access-Control-Allow-Methods": "GET, POST, HEAD, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "86400",
         },
       });
     }
 
+    const url = new URL(request.url);
+    const pathname = url.pathname === "/" ? "/index.json" : url.pathname;
+
+    if (pathname === "/ratings" && request.method === "POST") {
+      return handleRatingsBatch(request, env, ctx);
+    }
+
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", { status: 405 });
     }
-
-    const url = new URL(request.url);
-    const pathname = url.pathname === "/" ? "/index.json" : url.pathname;
 
     if (pathname === "/sports/today.json") {
       return handleSportsToday(request, env, ctx);

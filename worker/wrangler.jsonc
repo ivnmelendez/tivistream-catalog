@@ -1,9 +1,23 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "tivistream-catalog-cdn",
-  "main": "src/index.ts",
-  "compatibility_date": "2025-01-01",
-  "observability": {
-    "enabled": true
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "tivistream-catalog-cdn",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-01-01",
+	"observability": {
+		"enabled": true
+	},
+	"kv_namespaces": [
+		{
+			"binding": "RATINGS_KV",
+			"id": "90c237414cbb4c3e9569113b99a471bd"
+		}
+	]
+	// Uncomment after running `npx wrangler kv namespace create RATINGS_KV`
+	// and paste the returned namespace id:
+	// "kv_namespaces": [
+	//   {
+	//     "binding": "RATINGS_KV",
+	//     "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+	//   }
+	// ]
 }
