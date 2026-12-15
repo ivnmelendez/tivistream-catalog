@@ -2206,6 +2206,7 @@ class CatalogManagerWindow(QMainWindow):
     def _git_push(self):
         try:
             pt.sync_exclusions_to_index()
+            br.export_ratings_index(self.conn, log_fn=lambda msg: self.log_box.append(msg))
             bhh.build_all()
             subprocess.run(["git", "-C", str(REPO_ROOT), "add", "."], check=True)
             status = subprocess.run(

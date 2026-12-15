@@ -10,7 +10,7 @@
       "itemRotation": "daily",
       "refresh": "manual",
       "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/girls-take-the-lead/popular.json",
-      "updatedAt": "2026-12-14T22:42:29Z"
+      "updatedAt": "2026-12-15T06:15:50Z"
     }
   ],
   "pool": {
@@ -27,7 +27,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/movies/girls-take-the-lead/animated.json",
-        "updatedAt": "2026-12-14T22:42:29Z"
+        "updatedAt": "2026-12-15T06:15:50Z"
       },
       {
         "id": "kids-girls-take-the-lead-shows-animated",
@@ -39,7 +39,7 @@
         "itemRotation": "daily",
         "refresh": "manual",
         "sourceUrl": "https://raw.githubusercontent.com/lawdev-cmd/dump/refs/heads/main/dump/newDump/kids/shows/girls-take-the-lead/animated.json",
-        "updatedAt": "2026-12-14T22:42:29Z"
+        "updatedAt": "2026-12-15T06:15:50Z"
       }
     ]
   }

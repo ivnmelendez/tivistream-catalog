@@ -260,6 +260,36 @@ def patch_row_files(ratings_map: dict[tuple[str, int], tuple[int | None, int | N
     return patched_files, patched_items
 
 
+def export_ratings_index(
+    conn: sqlite3.Connection,
+    out_path: Path = REPO_ROOT / "ratings_index.json",
+    log_fn=print,
+) -> int:
+    """Exports mdblist_ratings from SQLite to compact ratings_index.json for the Cloudflare Worker."""
+    init_ratings_table(conn)
+    rows = conn.execute(
+        "SELECT media_type, tmdb_id, rt_score, rt_audience, imdb_rating FROM mdblist_ratings"
+    ).fetchall()
+    index: dict[str, list[Any]] = {}
+    for media_type, tmdb_id, rt_score, rt_audience, imdb_rating in rows:
+        if not tmdb_id:
+            continue
+        prefix = "s" if str(media_type).lower() in ("series", "tv", "show") else "m"
+        rt = int(rt_score) if rt_score is not None and 1 <= int(rt_score) <= 100 else None
+        aud = int(rt_audience) if rt_audience is not None and 1 <= int(rt_audience) <= 100 else None
+        imdb = round(float(imdb_rating), 1) if imdb_rating is not None and 0 < float(imdb_rating) <= 10.0 else None
+        if rt is None and aud is None and imdb is None:
+            continue
+        index[f"{prefix}:{int(tmdb_id)}"] = [rt, aud, imdb]
+
+    raw = json.dumps(index, separators=(",", ":"))
+    out_path.write_text(raw, encoding="utf-8")
+    size_kb = len(raw.encode("utf-8")) / 1024.0
+    if log_fn:
+        log_fn(f"Exportado ratings_index.json ({len(index):,} títulos, {size_kb:.1f} KiB) para el Worker /ratings.")
+    return len(index)
+
+
 def sync_missing_ratings(
     conn: sqlite3.Connection,
     api_key: str,
@@ -365,6 +395,7 @@ def sync_missing_ratings(
 
     patched_files, patched_items = patch_row_files(existing)
     log_fn(f"Actualizados {patched_items} ítems en {patched_files} archivos de rows/.")
+    export_ratings_index(conn, log_fn=log_fn)
     return fetched_count, patched_items
 
 
