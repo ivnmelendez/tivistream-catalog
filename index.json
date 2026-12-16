@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T04:56:20Z",
+  "updatedAt": "2026-12-16T04:56:21Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -15,7 +15,7 @@
     "categories": "kids/categories/index.json",
     "homeHead": "kids/home-head.json"
   },
-  "gen": "873f06a2ab5c",
+  "gen": "4af060bb2a82",
   "imageBaseUrl": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev",
   "profileShowcase": {
     "normal": [
