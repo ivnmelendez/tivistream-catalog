@@ -9,7 +9,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-disney-plus",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-hbo-max",
@@ -31,7 +31,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-prime-video",
@@ -42,7 +42,7 @@
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-apple-tv",
@@ -53,7 +53,7 @@
       "poolSize": 75,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-paramount-plus",
@@ -61,10 +61,10 @@
       "title": "Series de Paramount+",
       "titleEn": "Paramount+ Shows",
       "limit": 40,
-      "poolSize": 73,
+      "poolSize": 74,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-peacock",
@@ -75,7 +75,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-universal-plus",
@@ -86,7 +86,7 @@
       "poolSize": 72,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     },
     {
       "id": "series-vix",
@@ -97,7 +97,7 @@
       "poolSize": 68,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-15T06:17:15Z"
+      "updatedAt": "2026-12-16T04:54:22Z"
     }
   ]
 }
