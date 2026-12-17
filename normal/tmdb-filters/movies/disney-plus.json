@@ -1,251 +1,383 @@
 {
   "rows": [
     {
-      "id": "dp-movies-trending",
-      "file": "rows/dp-movies-trending.json",
-      "title": "Top 10 en Disney+",
-      "titleEn": "Top 10 on Disney+",
-      "limit": 40,
-      "poolSize": 80,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "movies-disney-plus",
       "file": "rows/movies-disney-plus.json",
-      "title": "Estrenos recientes en Disney+",
-      "titleEn": "New Releases on Disney+",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:21Z"
     }
   ],
   "pool": {
-    "slots": 8,
+    "slots": 10,
     "periodHours": 24,
     "rows": [
       {
         "id": "dp-movies-top-rated",
         "file": "rows/dp-movies-top-rated.json",
-        "title": "Mejor calificadas en Disney+",
-        "titleEn": "Top Rated on Disney+",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-action",
         "file": "rows/dp-movies-action.json",
-        "title": "Acción y aventura en Disney+",
-        "titleEn": "Action & Adventure on Disney+",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-thriller",
         "file": "rows/dp-movies-thriller.json",
-        "title": "Suspenso en Disney+",
-        "titleEn": "Thrillers on Disney+",
+        "title": "Suspenso",
+        "titleEn": "Thrillers",
         "limit": 40,
         "poolSize": 33,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-comedy",
         "file": "rows/dp-movies-comedy.json",
-        "title": "Comedias en Disney+",
-        "titleEn": "Comedies on Disney+",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 67,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-drama",
         "file": "rows/dp-movies-drama.json",
-        "title": "Dramas en Disney+",
-        "titleEn": "Dramas on Disney+",
+        "title": "Dramas",
+        "titleEn": "Dramas",
         "limit": 40,
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-horror",
         "file": "rows/dp-movies-horror.json",
-        "title": "Terror en Disney+",
-        "titleEn": "Horror on Disney+",
+        "title": "Terror",
+        "titleEn": "Horror",
         "limit": 40,
         "poolSize": 40,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-scifi",
         "file": "rows/dp-movies-scifi.json",
-        "title": "Ciencia ficción en Disney+",
-        "titleEn": "Sci-Fi on Disney+",
+        "title": "Ciencia ficción",
+        "titleEn": "Sci-Fi",
         "limit": 40,
         "poolSize": 39,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-crime",
         "file": "rows/dp-movies-crime.json",
-        "title": "Crimen en Disney+",
-        "titleEn": "Crime Movies on Disney+",
+        "title": "Crimen",
+        "titleEn": "Crime Movies",
         "limit": 40,
         "poolSize": 16,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-romance",
         "file": "rows/dp-movies-romance.json",
-        "title": "Romance en Disney+",
-        "titleEn": "Romance on Disney+",
+        "title": "Romance",
+        "titleEn": "Romance",
         "limit": 40,
         "poolSize": 25,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-family",
         "file": "rows/dp-movies-family.json",
-        "title": "En familia en Disney+",
-        "titleEn": "Family Movies on Disney+",
+        "title": "En familia",
+        "titleEn": "Family Movies",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-documentary",
         "file": "rows/dp-movies-documentary.json",
-        "title": "Documentales en Disney+",
-        "titleEn": "Documentaries on Disney+",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-animation",
         "file": "rows/dp-movies-animation.json",
-        "title": "Animación en Disney+",
-        "titleEn": "Animation on Disney+",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-mystery",
         "file": "rows/dp-movies-mystery.json",
-        "title": "Misterio en Disney+",
-        "titleEn": "Mystery on Disney+",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-fantasy",
         "file": "rows/dp-movies-fantasy.json",
-        "title": "Fantasía en Disney+",
-        "titleEn": "Fantasy on Disney+",
+        "title": "Fantasía",
+        "titleEn": "Fantasy",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-boxoffice",
         "file": "rows/dp-movies-boxoffice.json",
-        "title": "Éxitos de taquilla en Disney+",
-        "titleEn": "Blockbusters on Disney+",
+        "title": "Éxitos de taquilla",
+        "titleEn": "Blockbusters",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-spanish",
         "file": "rows/dp-movies-spanish.json",
-        "title": "Cine en español en Disney+",
-        "titleEn": "Spanish-Language on Disney+",
+        "title": "Cine en español",
+        "titleEn": "Spanish-Language",
         "limit": 40,
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-war-history",
         "file": "rows/dp-movies-war-history.json",
-        "title": "Historia y guerra en Disney+",
-        "titleEn": "History & War on Disney+",
+        "title": "Historia y guerra",
+        "titleEn": "History & War",
         "limit": 40,
         "poolSize": 77,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-recent-gems",
         "file": "rows/dp-movies-recent-gems.json",
-        "title": "Joyas recientes en Disney+",
-        "titleEn": "Recent Gems on Disney+",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-under-100",
         "file": "rows/dp-movies-under-100.json",
-        "title": "Cortas para hoy en Disney+ (< 100 min)",
-        "titleEn": "Under 100 Min on Disney+",
+        "title": "Cortas para hoy (< 100 min)",
+        "titleEn": "Under 100 Min",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "dp-movies-hidden-gems",
         "file": "rows/dp-movies-hidden-gems.json",
-        "title": "Joyas ocultas en Disney+",
-        "titleEn": "Hidden Gems on Disney+",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 92,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-acclaimed",
+        "file": "rows/dp-movies-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-fan-favorites",
+        "file": "rows/dp-movies-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-90s-2000s",
+        "file": "rows/dp-movies-90s-2000s.json",
+        "title": "Clásicos de los 90 y 2000",
+        "titleEn": "90s & 2000s Classics",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-last-decade",
+        "file": "rows/dp-movies-last-decade.json",
+        "title": "Lo mejor de la última década",
+        "titleEn": "Best of the Last Decade",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-epics",
+        "file": "rows/dp-movies-epics.json",
+        "title": "Épicas para maratonear (+2 h)",
+        "titleEn": "Epic Watch (+2 Hours)",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-romcom",
+        "file": "rows/dp-movies-romcom.json",
+        "title": "Comedias románticas",
+        "titleEn": "Romantic Comedies",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-scifi-action",
+        "file": "rows/dp-movies-scifi-action.json",
+        "title": "Acción y ciencia ficción",
+        "titleEn": "Sci-Fi Action",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-dark-thrillers",
+        "file": "rows/dp-movies-dark-thrillers.json",
+        "title": "Suspenso y crimen",
+        "titleEn": "Dark Thrillers & Crime",
+        "limit": 40,
+        "poolSize": 36,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-horror-thriller",
+        "file": "rows/dp-movies-horror-thriller.json",
+        "title": "Terror y suspenso",
+        "titleEn": "Horror Thrillers",
+        "limit": 40,
+        "poolSize": 33,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-family-comedy",
+        "file": "rows/dp-movies-family-comedy.json",
+        "title": "Para reír en familia",
+        "titleEn": "Family Comedies",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-music-biopics",
+        "file": "rows/dp-movies-music-biopics.json",
+        "title": "Música y biografías",
+        "titleEn": "Music & Biopics",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-european",
+        "file": "rows/dp-movies-european.json",
+        "title": "Cine europeo",
+        "titleEn": "European Cinema",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "dp-movies-asian",
+        "file": "rows/dp-movies-asian.json",
+        "title": "Cine coreano y japonés",
+        "titleEn": "Korean & Japanese Cinema",
+        "limit": 40,
+        "poolSize": 8,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
       }
     ]
   }

@@ -1,251 +1,383 @@
 {
   "rows": [
     {
-      "id": "max-movies-trending",
-      "file": "rows/max-movies-trending.json",
-      "title": "Top 10 en HBO Max",
-      "titleEn": "Top 10 on Max",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "movies-hbo-max",
       "file": "rows/movies-hbo-max.json",
-      "title": "Estrenos recientes en HBO Max",
-      "titleEn": "New Releases on Max",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:21Z"
     }
   ],
   "pool": {
-    "slots": 8,
+    "slots": 10,
     "periodHours": 24,
     "rows": [
       {
         "id": "max-movies-top-rated",
         "file": "rows/max-movies-top-rated.json",
-        "title": "Mejor calificadas en HBO Max",
-        "titleEn": "Top Rated on Max",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-action",
         "file": "rows/max-movies-action.json",
-        "title": "Acción y aventura en HBO Max",
-        "titleEn": "Action & Adventure on Max",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 53,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-thriller",
         "file": "rows/max-movies-thriller.json",
-        "title": "Suspenso en HBO Max",
-        "titleEn": "Thrillers on Max",
+        "title": "Suspenso",
+        "titleEn": "Thrillers",
         "limit": 40,
         "poolSize": 64,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-comedy",
         "file": "rows/max-movies-comedy.json",
-        "title": "Comedias en HBO Max",
-        "titleEn": "Comedies on Max",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-drama",
         "file": "rows/max-movies-drama.json",
-        "title": "Dramas en HBO Max",
-        "titleEn": "Dramas on Max",
+        "title": "Dramas",
+        "titleEn": "Dramas",
         "limit": 40,
         "poolSize": 60,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-horror",
         "file": "rows/max-movies-horror.json",
-        "title": "Terror en HBO Max",
-        "titleEn": "Horror on Max",
+        "title": "Terror",
+        "titleEn": "Horror",
         "limit": 40,
         "poolSize": 61,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-scifi",
         "file": "rows/max-movies-scifi.json",
-        "title": "Ciencia ficción en HBO Max",
-        "titleEn": "Sci-Fi on Max",
+        "title": "Ciencia ficción",
+        "titleEn": "Sci-Fi",
         "limit": 40,
         "poolSize": 41,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-crime",
         "file": "rows/max-movies-crime.json",
-        "title": "Crimen en HBO Max",
-        "titleEn": "Crime Movies on Max",
+        "title": "Crimen",
+        "titleEn": "Crime Movies",
         "limit": 40,
         "poolSize": 38,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-romance",
         "file": "rows/max-movies-romance.json",
-        "title": "Romance en HBO Max",
-        "titleEn": "Romance on Max",
+        "title": "Romance",
+        "titleEn": "Romance",
         "limit": 40,
         "poolSize": 37,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-family",
         "file": "rows/max-movies-family.json",
-        "title": "En familia en HBO Max",
-        "titleEn": "Family Movies on Max",
+        "title": "En familia",
+        "titleEn": "Family Movies",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-documentary",
         "file": "rows/max-movies-documentary.json",
-        "title": "Documentales en HBO Max",
-        "titleEn": "Documentaries on Max",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-animation",
         "file": "rows/max-movies-animation.json",
-        "title": "Animación en HBO Max",
-        "titleEn": "Animation on Max",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-mystery",
         "file": "rows/max-movies-mystery.json",
-        "title": "Misterio en HBO Max",
-        "titleEn": "Mystery on Max",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 39,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-fantasy",
         "file": "rows/max-movies-fantasy.json",
-        "title": "Fantasía en HBO Max",
-        "titleEn": "Fantasy on Max",
+        "title": "Fantasía",
+        "titleEn": "Fantasy",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-boxoffice",
         "file": "rows/max-movies-boxoffice.json",
-        "title": "Éxitos de taquilla en HBO Max",
-        "titleEn": "Blockbusters on Max",
+        "title": "Éxitos de taquilla",
+        "titleEn": "Blockbusters",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-spanish",
         "file": "rows/max-movies-spanish.json",
-        "title": "Cine en español en HBO Max",
-        "titleEn": "Spanish-Language on Max",
+        "title": "Cine en español",
+        "titleEn": "Spanish-Language",
         "limit": 40,
         "poolSize": 85,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-war-history",
         "file": "rows/max-movies-war-history.json",
-        "title": "Historia y guerra en HBO Max",
-        "titleEn": "History & War on Max",
+        "title": "Historia y guerra",
+        "titleEn": "History & War",
         "limit": 40,
         "poolSize": 86,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-recent-gems",
         "file": "rows/max-movies-recent-gems.json",
-        "title": "Joyas recientes en HBO Max",
-        "titleEn": "Recent Gems on Max",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-under-100",
         "file": "rows/max-movies-under-100.json",
-        "title": "Cortas para hoy en HBO Max (< 100 min)",
-        "titleEn": "Under 100 Min on Max",
+        "title": "Cortas para hoy (< 100 min)",
+        "titleEn": "Under 100 Min",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "max-movies-hidden-gems",
         "file": "rows/max-movies-hidden-gems.json",
-        "title": "Joyas ocultas en HBO Max",
-        "titleEn": "Hidden Gems on Max",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 68,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-acclaimed",
+        "file": "rows/max-movies-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-fan-favorites",
+        "file": "rows/max-movies-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-90s-2000s",
+        "file": "rows/max-movies-90s-2000s.json",
+        "title": "Clásicos de los 90 y 2000",
+        "titleEn": "90s & 2000s Classics",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-last-decade",
+        "file": "rows/max-movies-last-decade.json",
+        "title": "Lo mejor de la última década",
+        "titleEn": "Best of the Last Decade",
+        "limit": 40,
+        "poolSize": 65,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-epics",
+        "file": "rows/max-movies-epics.json",
+        "title": "Épicas para maratonear (+2 h)",
+        "titleEn": "Epic Watch (+2 Hours)",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-romcom",
+        "file": "rows/max-movies-romcom.json",
+        "title": "Comedias románticas",
+        "titleEn": "Romantic Comedies",
+        "limit": 40,
+        "poolSize": 93,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-scifi-action",
+        "file": "rows/max-movies-scifi-action.json",
+        "title": "Acción y ciencia ficción",
+        "titleEn": "Sci-Fi Action",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-dark-thrillers",
+        "file": "rows/max-movies-dark-thrillers.json",
+        "title": "Suspenso y crimen",
+        "titleEn": "Dark Thrillers & Crime",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-horror-thriller",
+        "file": "rows/max-movies-horror-thriller.json",
+        "title": "Terror y suspenso",
+        "titleEn": "Horror Thrillers",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-family-comedy",
+        "file": "rows/max-movies-family-comedy.json",
+        "title": "Para reír en familia",
+        "titleEn": "Family Comedies",
+        "limit": 40,
+        "poolSize": 91,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-music-biopics",
+        "file": "rows/max-movies-music-biopics.json",
+        "title": "Música y biografías",
+        "titleEn": "Music & Biopics",
+        "limit": 40,
+        "poolSize": 91,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-european",
+        "file": "rows/max-movies-european.json",
+        "title": "Cine europeo",
+        "titleEn": "European Cinema",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "max-movies-asian",
+        "file": "rows/max-movies-asian.json",
+        "title": "Cine coreano y japonés",
+        "titleEn": "Korean & Japanese Cinema",
+        "limit": 40,
+        "poolSize": 12,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
       }
     ]
   }

@@ -1,218 +1,350 @@
 {
   "rows": [
     {
-      "id": "pplus-movies-trending",
-      "file": "rows/pplus-movies-trending.json",
-      "title": "Top 10 en Paramount+",
-      "titleEn": "Top 10 on Paramount+",
-      "limit": 40,
-      "poolSize": 62,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "movies-paramount-plus",
       "file": "rows/movies-paramount-plus.json",
-      "title": "Estrenos recientes en Paramount+",
-      "titleEn": "New Releases on Paramount+",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 75,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:21Z"
     }
   ],
   "pool": {
-    "slots": 6,
+    "slots": 8,
     "periodHours": 24,
     "rows": [
       {
         "id": "pplus-movies-top-rated",
         "file": "rows/pplus-movies-top-rated.json",
-        "title": "Mejor calificadas en Paramount+",
-        "titleEn": "Top Rated on Paramount+",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-action",
         "file": "rows/pplus-movies-action.json",
-        "title": "Acción y aventura en Paramount+",
-        "titleEn": "Action & Adventure on Paramount+",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 51,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-thriller",
         "file": "rows/pplus-movies-thriller.json",
-        "title": "Suspenso en Paramount+",
-        "titleEn": "Thrillers on Paramount+",
+        "title": "Suspenso",
+        "titleEn": "Thrillers",
         "limit": 40,
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-comedy",
         "file": "rows/pplus-movies-comedy.json",
-        "title": "Comedias en Paramount+",
-        "titleEn": "Comedies on Paramount+",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 43,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-drama",
         "file": "rows/pplus-movies-drama.json",
-        "title": "Dramas en Paramount+",
-        "titleEn": "Dramas on Paramount+",
+        "title": "Dramas",
+        "titleEn": "Dramas",
         "limit": 40,
         "poolSize": 15,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-horror",
         "file": "rows/pplus-movies-horror.json",
-        "title": "Terror en Paramount+",
-        "titleEn": "Horror on Paramount+",
+        "title": "Terror",
+        "titleEn": "Horror",
         "limit": 40,
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-scifi",
         "file": "rows/pplus-movies-scifi.json",
-        "title": "Ciencia ficción en Paramount+",
-        "titleEn": "Sci-Fi on Paramount+",
+        "title": "Ciencia ficción",
+        "titleEn": "Sci-Fi",
         "limit": 40,
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-crime",
         "file": "rows/pplus-movies-crime.json",
-        "title": "Crimen en Paramount+",
-        "titleEn": "Crime Movies on Paramount+",
+        "title": "Crimen",
+        "titleEn": "Crime Movies",
         "limit": 40,
         "poolSize": 15,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-romance",
         "file": "rows/pplus-movies-romance.json",
-        "title": "Romance en Paramount+",
-        "titleEn": "Romance on Paramount+",
+        "title": "Romance",
+        "titleEn": "Romance",
         "limit": 40,
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-family",
         "file": "rows/pplus-movies-family.json",
-        "title": "En familia en Paramount+",
-        "titleEn": "Family Movies on Paramount+",
+        "title": "En familia",
+        "titleEn": "Family Movies",
         "limit": 40,
         "poolSize": 58,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-documentary",
         "file": "rows/pplus-movies-documentary.json",
-        "title": "Documentales en Paramount+",
-        "titleEn": "Documentaries on Paramount+",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-animation",
         "file": "rows/pplus-movies-animation.json",
-        "title": "Animación en Paramount+",
-        "titleEn": "Animation on Paramount+",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-mystery",
         "file": "rows/pplus-movies-mystery.json",
-        "title": "Misterio en Paramount+",
-        "titleEn": "Mystery on Paramount+",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-fantasy",
         "file": "rows/pplus-movies-fantasy.json",
-        "title": "Fantasía en Paramount+",
-        "titleEn": "Fantasy on Paramount+",
+        "title": "Fantasía",
+        "titleEn": "Fantasy",
         "limit": 40,
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-recent-gems",
         "file": "rows/pplus-movies-recent-gems.json",
-        "title": "Joyas recientes en Paramount+",
-        "titleEn": "Recent Gems on Paramount+",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-under-100",
         "file": "rows/pplus-movies-under-100.json",
-        "title": "Cortas para hoy en Paramount+ (< 100 min)",
-        "titleEn": "Under 100 Min on Paramount+",
+        "title": "Cortas para hoy (< 100 min)",
+        "titleEn": "Under 100 Min",
         "limit": 40,
         "poolSize": 64,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "pplus-movies-hidden-gems",
         "file": "rows/pplus-movies-hidden-gems.json",
-        "title": "Joyas ocultas en Paramount+",
-        "titleEn": "Hidden Gems on Paramount+",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 30,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-acclaimed",
+        "file": "rows/pplus-movies-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-fan-favorites",
+        "file": "rows/pplus-movies-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 70,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-90s-2000s",
+        "file": "rows/pplus-movies-90s-2000s.json",
+        "title": "Clásicos de los 90 y 2000",
+        "titleEn": "90s & 2000s Classics",
+        "limit": 40,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-last-decade",
+        "file": "rows/pplus-movies-last-decade.json",
+        "title": "Lo mejor de la última década",
+        "titleEn": "Best of the Last Decade",
+        "limit": 40,
+        "poolSize": 31,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-epics",
+        "file": "rows/pplus-movies-epics.json",
+        "title": "Épicas para maratonear (+2 h)",
+        "titleEn": "Epic Watch (+2 Hours)",
+        "limit": 40,
+        "poolSize": 32,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-romcom",
+        "file": "rows/pplus-movies-romcom.json",
+        "title": "Comedias románticas",
+        "titleEn": "Romantic Comedies",
+        "limit": 40,
+        "poolSize": 12,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-scifi-action",
+        "file": "rows/pplus-movies-scifi-action.json",
+        "title": "Acción y ciencia ficción",
+        "titleEn": "Sci-Fi Action",
+        "limit": 40,
+        "poolSize": 29,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-dark-thrillers",
+        "file": "rows/pplus-movies-dark-thrillers.json",
+        "title": "Suspenso y crimen",
+        "titleEn": "Dark Thrillers & Crime",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-horror-thriller",
+        "file": "rows/pplus-movies-horror-thriller.json",
+        "title": "Terror y suspenso",
+        "titleEn": "Horror Thrillers",
+        "limit": 40,
+        "poolSize": 18,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-family-comedy",
+        "file": "rows/pplus-movies-family-comedy.json",
+        "title": "Para reír en familia",
+        "titleEn": "Family Comedies",
+        "limit": 40,
+        "poolSize": 45,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-music-biopics",
+        "file": "rows/pplus-movies-music-biopics.json",
+        "title": "Música y biografías",
+        "titleEn": "Music & Biopics",
+        "limit": 40,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-european",
+        "file": "rows/pplus-movies-european.json",
+        "title": "Cine europeo",
+        "titleEn": "European Cinema",
+        "limit": 40,
+        "poolSize": 19,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "pplus-movies-asian",
+        "file": "rows/pplus-movies-asian.json",
+        "title": "Cine coreano y japonés",
+        "titleEn": "Korean & Japanese Cinema",
+        "limit": 40,
+        "poolSize": 3,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
       }
     ]
   }

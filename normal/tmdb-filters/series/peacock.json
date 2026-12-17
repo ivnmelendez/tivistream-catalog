@@ -1,207 +1,306 @@
 {
   "rows": [
     {
-      "id": "peacock-series-trending",
-      "file": "rows/peacock-series-trending.json",
-      "title": "Top 10 en Peacock",
-      "titleEn": "Top 10 on Peacock",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "series-peacock",
       "file": "rows/series-peacock.json",
-      "title": "Estrenos recientes en Peacock",
-      "titleEn": "New Releases on Peacock",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:22Z"
     },
     {
       "id": "peacock-series-originals",
       "file": "rows/peacock-series-originals.json",
-      "title": "Originales de Peacock",
-      "titleEn": "Peacock Originals",
+      "title": "Originales",
+      "titleEn": "Originals",
       "limit": 40,
       "poolSize": 56,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:22Z"
     }
   ],
   "pool": {
-    "slots": 6,
+    "slots": 8,
     "periodHours": 24,
     "rows": [
       {
         "id": "peacock-series-top-rated",
         "file": "rows/peacock-series-top-rated.json",
-        "title": "Mejor calificadas en Peacock",
-        "titleEn": "Top Rated on Peacock",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-drama",
         "file": "rows/peacock-series-drama.json",
-        "title": "Drama y suspenso en Peacock",
-        "titleEn": "Drama & Mystery on Peacock",
+        "title": "Drama y suspenso",
+        "titleEn": "Drama & Mystery",
         "limit": 40,
         "poolSize": 66,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-crime",
         "file": "rows/peacock-series-crime.json",
-        "title": "Crimen en Peacock",
-        "titleEn": "Crime Shows on Peacock",
+        "title": "Crimen",
+        "titleEn": "Crime Shows",
         "limit": 40,
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-comedy",
         "file": "rows/peacock-series-comedy.json",
-        "title": "Comedias en Peacock",
-        "titleEn": "Comedies on Peacock",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 55,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-action",
         "file": "rows/peacock-series-action.json",
-        "title": "Acción y aventura en Peacock",
-        "titleEn": "Action & Adventure on Peacock",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 24,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-scifi-fantasy",
         "file": "rows/peacock-series-scifi-fantasy.json",
-        "title": "Ciencia ficción y fantasía en Peacock",
-        "titleEn": "Sci-Fi & Fantasy on Peacock",
+        "title": "Ciencia ficción y fantasía",
+        "titleEn": "Sci-Fi & Fantasy",
         "limit": 40,
         "poolSize": 25,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-mystery",
         "file": "rows/peacock-series-mystery.json",
-        "title": "Misterio en Peacock",
-        "titleEn": "Mystery on Peacock",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-documentary",
         "file": "rows/peacock-series-documentary.json",
-        "title": "Documentales en Peacock",
-        "titleEn": "Documentaries on Peacock",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-family",
         "file": "rows/peacock-series-family.json",
-        "title": "En familia en Peacock",
-        "titleEn": "Family Shows on Peacock",
+        "title": "En familia",
+        "titleEn": "Family Shows",
         "limit": 40,
         "poolSize": 51,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-reality",
         "file": "rows/peacock-series-reality.json",
-        "title": "Reality y entretenimiento en Peacock",
-        "titleEn": "Reality & Variety on Peacock",
+        "title": "Reality y entretenimiento",
+        "titleEn": "Reality & Variety",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-animation",
         "file": "rows/peacock-series-animation.json",
-        "title": "Animación en Peacock",
-        "titleEn": "Animation on Peacock",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 53,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-war-politics",
         "file": "rows/peacock-series-war-politics.json",
-        "title": "Política y guerra en Peacock",
-        "titleEn": "War & Politics on Peacock",
+        "title": "Política y guerra",
+        "titleEn": "War & Politics",
         "limit": 40,
         "poolSize": 8,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-recent-gems",
         "file": "rows/peacock-series-recent-gems.json",
-        "title": "Joyas recientes en Peacock",
-        "titleEn": "Recent Gems on Peacock",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-miniseries",
         "file": "rows/peacock-series-miniseries.json",
-        "title": "Miniseries en Peacock",
-        "titleEn": "Miniseries on Peacock",
+        "title": "Miniseries",
+        "titleEn": "Miniseries",
         "limit": 40,
         "poolSize": 78,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "peacock-series-hidden-gems",
         "file": "rows/peacock-series-hidden-gems.json",
-        "title": "Joyas ocultas en Peacock",
-        "titleEn": "Hidden Gems on Peacock",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-completed-binge",
+        "file": "rows/peacock-series-completed-binge.json",
+        "title": "Series completas para maratonear",
+        "titleEn": "Completed Binge-Worthy Series",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-ongoing",
+        "file": "rows/peacock-series-ongoing.json",
+        "title": "En emisión y nuevas temporadas",
+        "titleEn": "Ongoing & Returning Series",
+        "limit": 40,
+        "poolSize": 96,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-acclaimed",
+        "file": "rows/peacock-series-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 90,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-fan-favorites",
+        "file": "rows/peacock-series-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-tv-classics",
+        "file": "rows/peacock-series-tv-classics.json",
+        "title": "Clásicos de la TV",
+        "titleEn": "TV Classics",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-crime-mystery",
+        "file": "rows/peacock-series-crime-mystery.json",
+        "title": "Crimen y misterio",
+        "titleEn": "Crime & Mystery",
+        "limit": 40,
+        "poolSize": 32,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-dramedies",
+        "file": "rows/peacock-series-dramedies.json",
+        "title": "Comedias dramáticas",
+        "titleEn": "Dramedies",
+        "limit": 40,
+        "poolSize": 55,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-docuseries",
+        "file": "rows/peacock-series-docuseries.json",
+        "title": "Docuseries imperdibles",
+        "titleEn": "Must-Watch Docuseries",
+        "limit": 40,
+        "poolSize": 43,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-european",
+        "file": "rows/peacock-series-european.json",
+        "title": "Series británicas y europeas",
+        "titleEn": "British & European Series",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "peacock-series-adult-animation",
+        "file": "rows/peacock-series-adult-animation.json",
+        "title": "Animación para jóvenes y adultos",
+        "titleEn": "Adult & Teen Animation",
+        "limit": 40,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
       }
     ]
   }

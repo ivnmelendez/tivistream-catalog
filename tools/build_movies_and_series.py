@@ -150,9 +150,13 @@ def fetch_tmdb_row(tmdb_key: str, row_cfg: dict, max_items: int = 100) -> list[d
     min_votes = int(row_cfg.get("minVotes") if row_cfg.get("minVotes") is not None else 10)
     max_votes = row_cfg.get("maxVotes")
     min_rating = row_cfg.get("minRating")
+    min_runtime = row_cfg.get("minRuntime")
     max_runtime = row_cfg.get("maxRuntime")
+    min_year = row_cfg.get("minYear")
+    max_year = row_cfg.get("maxYear")
     networks = str(row_cfg.get("networks") or "").strip()
     tv_type = str(row_cfg.get("tvType") or "").strip()
+    tv_status = str(row_cfg.get("tvStatus") or "").strip()
     recent_days = row_cfg.get("recentDays")
     provider_ids = str(row_cfg.get("providerIds") or "").strip()
     watch_region = str(row_cfg.get("watchRegion") or "MX").strip()
@@ -173,12 +177,16 @@ def fetch_tmdb_row(tmdb_key: str, row_cfg: dict, max_items: int = 100) -> list[d
                 params["vote_count.lte"] = int(max_votes)
             if min_rating is not None:
                 params["vote_average.gte"] = float(min_rating)
+            if min_runtime is not None and media_type == "movie":
+                params["with_runtime.gte"] = int(min_runtime)
             if max_runtime is not None and media_type == "movie":
                 params["with_runtime.lte"] = int(max_runtime)
             if networks and media_type == "tv":
                 params["with_networks"] = networks
             if tv_type and media_type == "tv":
                 params["with_type"] = tv_type
+            if tv_status and media_type == "tv":
+                params["with_status"] = tv_status
             if provider_ids:
                 params["with_watch_providers"] = provider_ids
                 params["watch_region"] = watch_region
@@ -186,6 +194,12 @@ def fetch_tmdb_row(tmdb_key: str, row_cfg: dict, max_items: int = 100) -> list[d
                 since = today - timedelta(days=days)
                 params[f"{date_field}.gte"] = since.isoformat()
                 params[f"{date_field}.lte"] = today.isoformat()
+            else:
+                year_field = "primary_release_date" if media_type == "movie" else "first_air_date"
+                if min_year is not None:
+                    params[f"{year_field}.gte"] = f"{int(min_year)}-01-01"
+                if max_year is not None:
+                    params[f"{year_field}.lte"] = f"{int(max_year)}-12-31"
             if genres:
                 params["with_genres"] = genres
             if without_genres:

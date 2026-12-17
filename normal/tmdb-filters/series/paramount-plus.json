@@ -1,207 +1,306 @@
 {
   "rows": [
     {
-      "id": "pplus-series-trending",
-      "file": "rows/pplus-series-trending.json",
-      "title": "Top 10 en Paramount+",
-      "titleEn": "Top 10 on Paramount+",
-      "limit": 40,
-      "poolSize": 76,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "series-paramount-plus",
       "file": "rows/series-paramount-plus.json",
-      "title": "Estrenos recientes en Paramount+",
-      "titleEn": "New Releases on Paramount+",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 74,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:22Z"
     },
     {
       "id": "pplus-series-originals",
       "file": "rows/pplus-series-originals.json",
-      "title": "Originales de Paramount+",
-      "titleEn": "Paramount+ Originals",
+      "title": "Originales",
+      "titleEn": "Originals",
       "limit": 40,
       "poolSize": 55,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:22Z"
     }
   ],
   "pool": {
-    "slots": 6,
+    "slots": 8,
     "periodHours": 24,
     "rows": [
       {
         "id": "pplus-series-top-rated",
         "file": "rows/pplus-series-top-rated.json",
-        "title": "Mejor calificadas en Paramount+",
-        "titleEn": "Top Rated on Paramount+",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-drama",
         "file": "rows/pplus-series-drama.json",
-        "title": "Drama y suspenso en Paramount+",
-        "titleEn": "Drama & Mystery on Paramount+",
+        "title": "Drama y suspenso",
+        "titleEn": "Drama & Mystery",
         "limit": 40,
         "poolSize": 54,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-crime",
         "file": "rows/pplus-series-crime.json",
-        "title": "Crimen en Paramount+",
-        "titleEn": "Crime Shows on Paramount+",
+        "title": "Crimen",
+        "titleEn": "Crime Shows",
         "limit": 40,
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-comedy",
         "file": "rows/pplus-series-comedy.json",
-        "title": "Comedias en Paramount+",
-        "titleEn": "Comedies on Paramount+",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-action",
         "file": "rows/pplus-series-action.json",
-        "title": "Acción y aventura en Paramount+",
-        "titleEn": "Action & Adventure on Paramount+",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-scifi-fantasy",
         "file": "rows/pplus-series-scifi-fantasy.json",
-        "title": "Ciencia ficción y fantasía en Paramount+",
-        "titleEn": "Sci-Fi & Fantasy on Paramount+",
+        "title": "Ciencia ficción y fantasía",
+        "titleEn": "Sci-Fi & Fantasy",
         "limit": 40,
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-mystery",
         "file": "rows/pplus-series-mystery.json",
-        "title": "Misterio en Paramount+",
-        "titleEn": "Mystery on Paramount+",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-documentary",
         "file": "rows/pplus-series-documentary.json",
-        "title": "Documentales en Paramount+",
-        "titleEn": "Documentaries on Paramount+",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-family",
         "file": "rows/pplus-series-family.json",
-        "title": "En familia en Paramount+",
-        "titleEn": "Family Shows on Paramount+",
+        "title": "En familia",
+        "titleEn": "Family Shows",
         "limit": 40,
         "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-reality",
         "file": "rows/pplus-series-reality.json",
-        "title": "Reality y entretenimiento en Paramount+",
-        "titleEn": "Reality & Variety on Paramount+",
+        "title": "Reality y entretenimiento",
+        "titleEn": "Reality & Variety",
         "limit": 40,
         "poolSize": 50,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-animation",
         "file": "rows/pplus-series-animation.json",
-        "title": "Animación en Paramount+",
-        "titleEn": "Animation on Paramount+",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 60,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-war-politics",
         "file": "rows/pplus-series-war-politics.json",
-        "title": "Política y guerra en Paramount+",
-        "titleEn": "War & Politics on Paramount+",
+        "title": "Política y guerra",
+        "titleEn": "War & Politics",
         "limit": 40,
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-recent-gems",
         "file": "rows/pplus-series-recent-gems.json",
-        "title": "Joyas recientes en Paramount+",
-        "titleEn": "Recent Gems on Paramount+",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-miniseries",
         "file": "rows/pplus-series-miniseries.json",
-        "title": "Miniseries en Paramount+",
-        "titleEn": "Miniseries on Paramount+",
+        "title": "Miniseries",
+        "titleEn": "Miniseries",
         "limit": 40,
         "poolSize": 26,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
       },
       {
         "id": "pplus-series-hidden-gems",
         "file": "rows/pplus-series-hidden-gems.json",
-        "title": "Joyas ocultas en Paramount+",
-        "titleEn": "Hidden Gems on Paramount+",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 56,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-completed-binge",
+        "file": "rows/pplus-series-completed-binge.json",
+        "title": "Series completas para maratonear",
+        "titleEn": "Completed Binge-Worthy Series",
+        "limit": 40,
+        "poolSize": 68,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-ongoing",
+        "file": "rows/pplus-series-ongoing.json",
+        "title": "En emisión y nuevas temporadas",
+        "titleEn": "Ongoing & Returning Series",
+        "limit": 40,
+        "poolSize": 60,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-acclaimed",
+        "file": "rows/pplus-series-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 71,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-fan-favorites",
+        "file": "rows/pplus-series-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-tv-classics",
+        "file": "rows/pplus-series-tv-classics.json",
+        "title": "Clásicos de la TV",
+        "titleEn": "TV Classics",
+        "limit": 40,
+        "poolSize": 60,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-crime-mystery",
+        "file": "rows/pplus-series-crime-mystery.json",
+        "title": "Crimen y misterio",
+        "titleEn": "Crime & Mystery",
+        "limit": 40,
+        "poolSize": 15,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-dramedies",
+        "file": "rows/pplus-series-dramedies.json",
+        "title": "Comedias dramáticas",
+        "titleEn": "Dramedies",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-docuseries",
+        "file": "rows/pplus-series-docuseries.json",
+        "title": "Docuseries imperdibles",
+        "titleEn": "Must-Watch Docuseries",
+        "limit": 40,
+        "poolSize": 4,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-european",
+        "file": "rows/pplus-series-european.json",
+        "title": "Series británicas y europeas",
+        "titleEn": "British & European Series",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
+      },
+      {
+        "id": "pplus-series-adult-animation",
+        "file": "rows/pplus-series-adult-animation.json",
+        "title": "Animación para jóvenes y adultos",
+        "titleEn": "Adult & Teen Animation",
+        "limit": 40,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:22Z"
       }
     ]
   }

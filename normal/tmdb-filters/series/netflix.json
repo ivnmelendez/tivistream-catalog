@@ -1,251 +1,350 @@
 {
   "rows": [
     {
-      "id": "nf-series-trending",
-      "file": "rows/nf-series-trending.json",
-      "title": "Top 10 en Netflix",
-      "titleEn": "Top 10 on Netflix",
-      "limit": 40,
-      "poolSize": 99,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
-    },
-    {
       "id": "series-netflix",
       "file": "rows/series-netflix.json",
-      "title": "Estrenos recientes en Netflix",
-      "titleEn": "New Releases on Netflix",
+      "title": "Estrenos recientes",
+      "titleEn": "New Releases",
       "limit": 40,
       "poolSize": 99,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:21Z"
     },
     {
       "id": "nf-series-originals",
       "file": "rows/nf-series-originals.json",
-      "title": "Originales de Netflix",
-      "titleEn": "Netflix Originals",
+      "title": "Originales",
+      "titleEn": "Originals",
       "limit": 40,
       "poolSize": 97,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T18:04:15Z"
+      "updatedAt": "2026-12-17T20:00:21Z"
     }
   ],
   "pool": {
-    "slots": 8,
+    "slots": 10,
     "periodHours": 24,
     "rows": [
       {
         "id": "nf-series-top-rated",
         "file": "rows/nf-series-top-rated.json",
-        "title": "Mejor calificadas en Netflix",
-        "titleEn": "Top Rated on Netflix",
+        "title": "Mejor calificadas",
+        "titleEn": "Top Rated",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-drama",
         "file": "rows/nf-series-drama.json",
-        "title": "Drama y suspenso en Netflix",
-        "titleEn": "Drama & Mystery on Netflix",
+        "title": "Drama y suspenso",
+        "titleEn": "Drama & Mystery",
         "limit": 40,
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-crime",
         "file": "rows/nf-series-crime.json",
-        "title": "Crimen en Netflix",
-        "titleEn": "Crime Shows on Netflix",
+        "title": "Crimen",
+        "titleEn": "Crime Shows",
         "limit": 40,
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-comedy",
         "file": "rows/nf-series-comedy.json",
-        "title": "Comedias en Netflix",
-        "titleEn": "Comedies on Netflix",
+        "title": "Comedias",
+        "titleEn": "Comedies",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-action",
         "file": "rows/nf-series-action.json",
-        "title": "Acción y aventura en Netflix",
-        "titleEn": "Action & Adventure on Netflix",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-scifi-fantasy",
         "file": "rows/nf-series-scifi-fantasy.json",
-        "title": "Ciencia ficción y fantasía en Netflix",
-        "titleEn": "Sci-Fi & Fantasy on Netflix",
+        "title": "Ciencia ficción y fantasía",
+        "titleEn": "Sci-Fi & Fantasy",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-mystery",
         "file": "rows/nf-series-mystery.json",
-        "title": "Misterio en Netflix",
-        "titleEn": "Mystery on Netflix",
+        "title": "Misterio",
+        "titleEn": "Mystery",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-documentary",
         "file": "rows/nf-series-documentary.json",
-        "title": "Documentales en Netflix",
-        "titleEn": "Documentaries on Netflix",
+        "title": "Documentales",
+        "titleEn": "Documentaries",
         "limit": 40,
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-family",
         "file": "rows/nf-series-family.json",
-        "title": "En familia en Netflix",
-        "titleEn": "Family Shows on Netflix",
+        "title": "En familia",
+        "titleEn": "Family Shows",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-reality",
         "file": "rows/nf-series-reality.json",
-        "title": "Reality y entretenimiento en Netflix",
-        "titleEn": "Reality & Variety on Netflix",
+        "title": "Reality y entretenimiento",
+        "titleEn": "Reality & Variety",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-animation",
         "file": "rows/nf-series-animation.json",
-        "title": "Animación en Netflix",
-        "titleEn": "Animation on Netflix",
+        "title": "Animación",
+        "titleEn": "Animation",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-war-politics",
         "file": "rows/nf-series-war-politics.json",
-        "title": "Política y guerra en Netflix",
-        "titleEn": "War & Politics on Netflix",
+        "title": "Política y guerra",
+        "titleEn": "War & Politics",
         "limit": 40,
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-spanish",
         "file": "rows/nf-series-spanish.json",
-        "title": "Series en español en Netflix",
-        "titleEn": "Spanish-Language on Netflix",
+        "title": "Series en español",
+        "titleEn": "Spanish-Language",
         "limit": 40,
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-anime",
         "file": "rows/nf-series-anime.json",
-        "title": "Anime en Netflix",
-        "titleEn": "Anime on Netflix",
+        "title": "Anime",
+        "titleEn": "Anime",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-kdrama",
         "file": "rows/nf-series-kdrama.json",
-        "title": "Series coreanas en Netflix",
-        "titleEn": "K-Dramas on Netflix",
+        "title": "Series coreanas",
+        "titleEn": "K-Dramas",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-kids",
         "file": "rows/nf-series-kids.json",
-        "title": "Infantiles en Netflix",
-        "titleEn": "Kids Shows on Netflix",
+        "title": "Infantiles",
+        "titleEn": "Kids Shows",
         "limit": 40,
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-recent-gems",
         "file": "rows/nf-series-recent-gems.json",
-        "title": "Joyas recientes en Netflix",
-        "titleEn": "Recent Gems on Netflix",
+        "title": "Joyas recientes",
+        "titleEn": "Recent Gems",
         "limit": 40,
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-miniseries",
         "file": "rows/nf-series-miniseries.json",
-        "title": "Miniseries en Netflix",
-        "titleEn": "Miniseries on Netflix",
+        "title": "Miniseries",
+        "titleEn": "Miniseries",
         "limit": 40,
         "poolSize": 96,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
       },
       {
         "id": "nf-series-hidden-gems",
         "file": "rows/nf-series-hidden-gems.json",
-        "title": "Joyas ocultas en Netflix",
-        "titleEn": "Hidden Gems on Netflix",
+        "title": "Joyas ocultas",
+        "titleEn": "Hidden Gems",
         "limit": 40,
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T18:04:15Z"
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-completed-binge",
+        "file": "rows/nf-series-completed-binge.json",
+        "title": "Series completas para maratonear",
+        "titleEn": "Completed Binge-Worthy Series",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-ongoing",
+        "file": "rows/nf-series-ongoing.json",
+        "title": "En emisión y nuevas temporadas",
+        "titleEn": "Ongoing & Returning Series",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-acclaimed",
+        "file": "rows/nf-series-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-fan-favorites",
+        "file": "rows/nf-series-fan-favorites.json",
+        "title": "Favoritas de todos los tiempos",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-tv-classics",
+        "file": "rows/nf-series-tv-classics.json",
+        "title": "Clásicos de la TV",
+        "titleEn": "TV Classics",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-crime-mystery",
+        "file": "rows/nf-series-crime-mystery.json",
+        "title": "Crimen y misterio",
+        "titleEn": "Crime & Mystery",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-dramedies",
+        "file": "rows/nf-series-dramedies.json",
+        "title": "Comedias dramáticas",
+        "titleEn": "Dramedies",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-docuseries",
+        "file": "rows/nf-series-docuseries.json",
+        "title": "Docuseries imperdibles",
+        "titleEn": "Must-Watch Docuseries",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-european",
+        "file": "rows/nf-series-european.json",
+        "title": "Series británicas y europeas",
+        "titleEn": "British & European Series",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
+      },
+      {
+        "id": "nf-series-adult-animation",
+        "file": "rows/nf-series-adult-animation.json",
+        "title": "Animación para jóvenes y adultos",
+        "titleEn": "Adult & Teen Animation",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T20:00:21Z"
       }
     ]
   }
