@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "max-series-trending",
+      "file": "rows/max-series-trending.json",
+      "title": "Top 10 en HBO Max",
+      "titleEn": "Top 10 on Max",
+      "limit": 40,
+      "poolSize": 73,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-hbo-max",
+      "file": "rows/series-hbo-max.json",
+      "title": "Estrenos recientes en HBO Max",
+      "titleEn": "New Releases on Max",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "max-series-originals",
+      "file": "rows/max-series-originals.json",
+      "title": "Originales de HBO Max",
+      "titleEn": "Max Originals",
+      "limit": 40,
+      "poolSize": 54,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "max-series-top-rated",
+        "file": "rows/max-series-top-rated.json",
+        "title": "Mejor calificadas en HBO Max",
+        "titleEn": "Top Rated on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-drama",
+        "file": "rows/max-series-drama.json",
+        "title": "Drama y suspenso en HBO Max",
+        "titleEn": "Drama & Mystery on Max",
+        "limit": 40,
+        "poolSize": 80,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-crime",
+        "file": "rows/max-series-crime.json",
+        "title": "Crimen en HBO Max",
+        "titleEn": "Crime Shows on Max",
+        "limit": 40,
+        "poolSize": 58,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-comedy",
+        "file": "rows/max-series-comedy.json",
+        "title": "Comedias en HBO Max",
+        "titleEn": "Comedies on Max",
+        "limit": 40,
+        "poolSize": 80,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-action",
+        "file": "rows/max-series-action.json",
+        "title": "Acción y aventura en HBO Max",
+        "titleEn": "Action & Adventure on Max",
+        "limit": 40,
+        "poolSize": 53,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-scifi-fantasy",
+        "file": "rows/max-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en HBO Max",
+        "titleEn": "Sci-Fi & Fantasy on Max",
+        "limit": 40,
+        "poolSize": 55,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-mystery",
+        "file": "rows/max-series-mystery.json",
+        "title": "Misterio en HBO Max",
+        "titleEn": "Mystery on Max",
+        "limit": 40,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-documentary",
+        "file": "rows/max-series-documentary.json",
+        "title": "Documentales en HBO Max",
+        "titleEn": "Documentaries on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-family",
+        "file": "rows/max-series-family.json",
+        "title": "En familia en HBO Max",
+        "titleEn": "Family Shows on Max",
+        "limit": 40,
+        "poolSize": 71,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-reality",
+        "file": "rows/max-series-reality.json",
+        "title": "Reality y entretenimiento en HBO Max",
+        "titleEn": "Reality & Variety on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-animation",
+        "file": "rows/max-series-animation.json",
+        "title": "Animación en HBO Max",
+        "titleEn": "Animation on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-war-politics",
+        "file": "rows/max-series-war-politics.json",
+        "title": "Política y guerra en HBO Max",
+        "titleEn": "War & Politics on Max",
+        "limit": 40,
+        "poolSize": 12,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-spanish",
+        "file": "rows/max-series-spanish.json",
+        "title": "Series en español en HBO Max",
+        "titleEn": "Spanish-Language on Max",
+        "limit": 40,
+        "poolSize": 79,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-anime",
+        "file": "rows/max-series-anime.json",
+        "title": "Anime en HBO Max",
+        "titleEn": "Anime on Max",
+        "limit": 40,
+        "poolSize": 17,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-kdrama",
+        "file": "rows/max-series-kdrama.json",
+        "title": "Series coreanas en HBO Max",
+        "titleEn": "K-Dramas on Max",
+        "limit": 40,
+        "poolSize": 3,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-kids",
+        "file": "rows/max-series-kids.json",
+        "title": "Infantiles en HBO Max",
+        "titleEn": "Kids Shows on Max",
+        "limit": 40,
+        "poolSize": 60,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-recent-gems",
+        "file": "rows/max-series-recent-gems.json",
+        "title": "Joyas recientes en HBO Max",
+        "titleEn": "Recent Gems on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-miniseries",
+        "file": "rows/max-series-miniseries.json",
+        "title": "Miniseries en HBO Max",
+        "titleEn": "Miniseries on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-series-hidden-gems",
+        "file": "rows/max-series-hidden-gems.json",
+        "title": "Joyas ocultas en HBO Max",
+        "titleEn": "Hidden Gems on Max",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "pv-movies-trending",
+      "file": "rows/pv-movies-trending.json",
+      "title": "Top 10 en Prime Video",
+      "titleEn": "Top 10 on Prime Video",
+      "limit": 40,
+      "poolSize": 61,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-prime-video",
+      "file": "rows/movies-prime-video.json",
+      "title": "Estrenos recientes en Prime Video",
+      "titleEn": "New Releases on Prime Video",
+      "limit": 40,
+      "poolSize": 88,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "pv-movies-top-rated",
+        "file": "rows/pv-movies-top-rated.json",
+        "title": "Mejor calificadas en Prime Video",
+        "titleEn": "Top Rated on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-action",
+        "file": "rows/pv-movies-action.json",
+        "title": "Acción y aventura en Prime Video",
+        "titleEn": "Action & Adventure on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-thriller",
+        "file": "rows/pv-movies-thriller.json",
+        "title": "Suspenso en Prime Video",
+        "titleEn": "Thrillers on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-comedy",
+        "file": "rows/pv-movies-comedy.json",
+        "title": "Comedias en Prime Video",
+        "titleEn": "Comedies on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-drama",
+        "file": "rows/pv-movies-drama.json",
+        "title": "Dramas en Prime Video",
+        "titleEn": "Dramas on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-horror",
+        "file": "rows/pv-movies-horror.json",
+        "title": "Terror en Prime Video",
+        "titleEn": "Horror on Prime Video",
+        "limit": 40,
+        "poolSize": 75,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-scifi",
+        "file": "rows/pv-movies-scifi.json",
+        "title": "Ciencia ficción en Prime Video",
+        "titleEn": "Sci-Fi on Prime Video",
+        "limit": 40,
+        "poolSize": 58,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-crime",
+        "file": "rows/pv-movies-crime.json",
+        "title": "Crimen en Prime Video",
+        "titleEn": "Crime Movies on Prime Video",
+        "limit": 40,
+        "poolSize": 55,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-romance",
+        "file": "rows/pv-movies-romance.json",
+        "title": "Romance en Prime Video",
+        "titleEn": "Romance on Prime Video",
+        "limit": 40,
+        "poolSize": 69,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-family",
+        "file": "rows/pv-movies-family.json",
+        "title": "En familia en Prime Video",
+        "titleEn": "Family Movies on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-documentary",
+        "file": "rows/pv-movies-documentary.json",
+        "title": "Documentales en Prime Video",
+        "titleEn": "Documentaries on Prime Video",
+        "limit": 40,
+        "poolSize": 87,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-animation",
+        "file": "rows/pv-movies-animation.json",
+        "title": "Animación en Prime Video",
+        "titleEn": "Animation on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-mystery",
+        "file": "rows/pv-movies-mystery.json",
+        "title": "Misterio en Prime Video",
+        "titleEn": "Mystery on Prime Video",
+        "limit": 40,
+        "poolSize": 77,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-fantasy",
+        "file": "rows/pv-movies-fantasy.json",
+        "title": "Fantasía en Prime Video",
+        "titleEn": "Fantasy on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-boxoffice",
+        "file": "rows/pv-movies-boxoffice.json",
+        "title": "Éxitos de taquilla en Prime Video",
+        "titleEn": "Blockbusters on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-spanish",
+        "file": "rows/pv-movies-spanish.json",
+        "title": "Cine en español en Prime Video",
+        "titleEn": "Spanish-Language on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-war-history",
+        "file": "rows/pv-movies-war-history.json",
+        "title": "Historia y guerra en Prime Video",
+        "titleEn": "History & War on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-recent-gems",
+        "file": "rows/pv-movies-recent-gems.json",
+        "title": "Joyas recientes en Prime Video",
+        "titleEn": "Recent Gems on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-under-100",
+        "file": "rows/pv-movies-under-100.json",
+        "title": "Cortas para hoy en Prime Video (< 100 min)",
+        "titleEn": "Under 100 Min on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-movies-hidden-gems",
+        "file": "rows/pv-movies-hidden-gems.json",
+        "title": "Joyas ocultas en Prime Video",
+        "titleEn": "Hidden Gems on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

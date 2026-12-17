@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "id": "peacock-movies-trending",
+      "file": "rows/peacock-movies-trending.json",
+      "title": "Top 10 en Peacock",
+      "titleEn": "Top 10 on Peacock",
+      "limit": 40,
+      "poolSize": 66,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-peacock",
+      "file": "rows/movies-peacock.json",
+      "title": "Estrenos recientes en Peacock",
+      "titleEn": "New Releases on Peacock",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 6,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "peacock-movies-top-rated",
+        "file": "rows/peacock-movies-top-rated.json",
+        "title": "Mejor calificadas en Peacock",
+        "titleEn": "Top Rated on Peacock",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-action",
+        "file": "rows/peacock-movies-action.json",
+        "title": "Acción y aventura en Peacock",
+        "titleEn": "Action & Adventure on Peacock",
+        "limit": 40,
+        "poolSize": 45,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-thriller",
+        "file": "rows/peacock-movies-thriller.json",
+        "title": "Suspenso en Peacock",
+        "titleEn": "Thrillers on Peacock",
+        "limit": 40,
+        "poolSize": 45,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-comedy",
+        "file": "rows/peacock-movies-comedy.json",
+        "title": "Comedias en Peacock",
+        "titleEn": "Comedies on Peacock",
+        "limit": 40,
+        "poolSize": 53,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-drama",
+        "file": "rows/peacock-movies-drama.json",
+        "title": "Dramas en Peacock",
+        "titleEn": "Dramas on Peacock",
+        "limit": 40,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-horror",
+        "file": "rows/peacock-movies-horror.json",
+        "title": "Terror en Peacock",
+        "titleEn": "Horror on Peacock",
+        "limit": 40,
+        "poolSize": 34,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-scifi",
+        "file": "rows/peacock-movies-scifi.json",
+        "title": "Ciencia ficción en Peacock",
+        "titleEn": "Sci-Fi on Peacock",
+        "limit": 40,
+        "poolSize": 12,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-crime",
+        "file": "rows/peacock-movies-crime.json",
+        "title": "Crimen en Peacock",
+        "titleEn": "Crime Movies on Peacock",
+        "limit": 40,
+        "poolSize": 27,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-romance",
+        "file": "rows/peacock-movies-romance.json",
+        "title": "Romance en Peacock",
+        "titleEn": "Romance on Peacock",
+        "limit": 40,
+        "poolSize": 48,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-family",
+        "file": "rows/peacock-movies-family.json",
+        "title": "En familia en Peacock",
+        "titleEn": "Family Movies on Peacock",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-documentary",
+        "file": "rows/peacock-movies-documentary.json",
+        "title": "Documentales en Peacock",
+        "titleEn": "Documentaries on Peacock",
+        "limit": 40,
+        "poolSize": 37,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-animation",
+        "file": "rows/peacock-movies-animation.json",
+        "title": "Animación en Peacock",
+        "titleEn": "Animation on Peacock",
+        "limit": 40,
+        "poolSize": 76,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-mystery",
+        "file": "rows/peacock-movies-mystery.json",
+        "title": "Misterio en Peacock",
+        "titleEn": "Mystery on Peacock",
+        "limit": 40,
+        "poolSize": 15,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-fantasy",
+        "file": "rows/peacock-movies-fantasy.json",
+        "title": "Fantasía en Peacock",
+        "titleEn": "Fantasy on Peacock",
+        "limit": 40,
+        "poolSize": 75,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-recent-gems",
+        "file": "rows/peacock-movies-recent-gems.json",
+        "title": "Joyas recientes en Peacock",
+        "titleEn": "Recent Gems on Peacock",
+        "limit": 40,
+        "poolSize": 56,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-under-100",
+        "file": "rows/peacock-movies-under-100.json",
+        "title": "Cortas para hoy en Peacock (< 100 min)",
+        "titleEn": "Under 100 Min on Peacock",
+        "limit": 40,
+        "poolSize": 78,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "peacock-movies-hidden-gems",
+        "file": "rows/peacock-movies-hidden-gems.json",
+        "title": "Joyas ocultas en Peacock",
+        "titleEn": "Hidden Gems on Peacock",
+        "limit": 40,
+        "poolSize": 25,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "rows": [
+    {
+      "id": "uplus-series-trending",
+      "file": "rows/uplus-series-trending.json",
+      "title": "Top 10 en Universal+",
+      "titleEn": "Top 10 on Universal+",
+      "limit": 40,
+      "poolSize": 71,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-universal-plus",
+      "file": "rows/series-universal-plus.json",
+      "title": "Estrenos recientes en Universal+",
+      "titleEn": "New Releases on Universal+",
+      "limit": 40,
+      "poolSize": 72,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "uplus-series-top-rated",
+        "file": "rows/uplus-series-top-rated.json",
+        "title": "Mejor calificadas en Universal+",
+        "titleEn": "Top Rated on Universal+",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-drama",
+        "file": "rows/uplus-series-drama.json",
+        "title": "Drama y suspenso en Universal+",
+        "titleEn": "Drama & Mystery on Universal+",
+        "limit": 40,
+        "poolSize": 78,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-crime",
+        "file": "rows/uplus-series-crime.json",
+        "title": "Crimen en Universal+",
+        "titleEn": "Crime Shows on Universal+",
+        "limit": 40,
+        "poolSize": 63,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-comedy",
+        "file": "rows/uplus-series-comedy.json",
+        "title": "Comedias en Universal+",
+        "titleEn": "Comedies on Universal+",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-action",
+        "file": "rows/uplus-series-action.json",
+        "title": "Acción y aventura en Universal+",
+        "titleEn": "Action & Adventure on Universal+",
+        "limit": 40,
+        "poolSize": 13,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-scifi-fantasy",
+        "file": "rows/uplus-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en Universal+",
+        "titleEn": "Sci-Fi & Fantasy on Universal+",
+        "limit": 40,
+        "poolSize": 11,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-mystery",
+        "file": "rows/uplus-series-mystery.json",
+        "title": "Misterio en Universal+",
+        "titleEn": "Mystery on Universal+",
+        "limit": 40,
+        "poolSize": 19,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-documentary",
+        "file": "rows/uplus-series-documentary.json",
+        "title": "Documentales en Universal+",
+        "titleEn": "Documentaries on Universal+",
+        "limit": 40,
+        "poolSize": 36,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-reality",
+        "file": "rows/uplus-series-reality.json",
+        "title": "Reality y entretenimiento en Universal+",
+        "titleEn": "Reality & Variety on Universal+",
+        "limit": 40,
+        "poolSize": 35,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-recent-gems",
+        "file": "rows/uplus-series-recent-gems.json",
+        "title": "Joyas recientes en Universal+",
+        "titleEn": "Recent Gems on Universal+",
+        "limit": 40,
+        "poolSize": 68,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-series-miniseries",
+        "file": "rows/uplus-series-miniseries.json",
+        "title": "Miniseries en Universal+",
+        "titleEn": "Miniseries on Universal+",
+        "limit": 40,
+        "poolSize": 18,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

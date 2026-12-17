@@ -1,0 +1,197 @@
+{
+  "rows": [
+    {
+      "id": "atv-movies-trending",
+      "file": "rows/atv-movies-trending.json",
+      "title": "Top 10 en Apple TV+",
+      "titleEn": "Top 10 on Apple TV+",
+      "limit": 40,
+      "poolSize": 51,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-apple-tv",
+      "file": "rows/movies-apple-tv.json",
+      "title": "Estrenos recientes en Apple TV+",
+      "titleEn": "New Releases on Apple TV+",
+      "limit": 40,
+      "poolSize": 38,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 6,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "atv-movies-top-rated",
+        "file": "rows/atv-movies-top-rated.json",
+        "title": "Mejor calificadas en Apple TV+",
+        "titleEn": "Top Rated on Apple TV+",
+        "limit": 40,
+        "poolSize": 70,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-action",
+        "file": "rows/atv-movies-action.json",
+        "title": "Acción y aventura en Apple TV+",
+        "titleEn": "Action & Adventure on Apple TV+",
+        "limit": 40,
+        "poolSize": 12,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-thriller",
+        "file": "rows/atv-movies-thriller.json",
+        "title": "Suspenso en Apple TV+",
+        "titleEn": "Thrillers on Apple TV+",
+        "limit": 40,
+        "poolSize": 5,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-comedy",
+        "file": "rows/atv-movies-comedy.json",
+        "title": "Comedias en Apple TV+",
+        "titleEn": "Comedies on Apple TV+",
+        "limit": 40,
+        "poolSize": 23,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-drama",
+        "file": "rows/atv-movies-drama.json",
+        "title": "Dramas en Apple TV+",
+        "titleEn": "Dramas on Apple TV+",
+        "limit": 40,
+        "poolSize": 26,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-scifi",
+        "file": "rows/atv-movies-scifi.json",
+        "title": "Ciencia ficción en Apple TV+",
+        "titleEn": "Sci-Fi on Apple TV+",
+        "limit": 40,
+        "poolSize": 2,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-crime",
+        "file": "rows/atv-movies-crime.json",
+        "title": "Crimen en Apple TV+",
+        "titleEn": "Crime Movies on Apple TV+",
+        "limit": 40,
+        "poolSize": 5,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-romance",
+        "file": "rows/atv-movies-romance.json",
+        "title": "Romance en Apple TV+",
+        "titleEn": "Romance on Apple TV+",
+        "limit": 40,
+        "poolSize": 8,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-family",
+        "file": "rows/atv-movies-family.json",
+        "title": "En familia en Apple TV+",
+        "titleEn": "Family Movies on Apple TV+",
+        "limit": 40,
+        "poolSize": 32,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-documentary",
+        "file": "rows/atv-movies-documentary.json",
+        "title": "Documentales en Apple TV+",
+        "titleEn": "Documentaries on Apple TV+",
+        "limit": 40,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-animation",
+        "file": "rows/atv-movies-animation.json",
+        "title": "Animación en Apple TV+",
+        "titleEn": "Animation on Apple TV+",
+        "limit": 40,
+        "poolSize": 28,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-fantasy",
+        "file": "rows/atv-movies-fantasy.json",
+        "title": "Fantasía en Apple TV+",
+        "titleEn": "Fantasy on Apple TV+",
+        "limit": 40,
+        "poolSize": 5,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-recent-gems",
+        "file": "rows/atv-movies-recent-gems.json",
+        "title": "Joyas recientes en Apple TV+",
+        "titleEn": "Recent Gems on Apple TV+",
+        "limit": 40,
+        "poolSize": 43,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-under-100",
+        "file": "rows/atv-movies-under-100.json",
+        "title": "Cortas para hoy en Apple TV+ (< 100 min)",
+        "titleEn": "Under 100 Min on Apple TV+",
+        "limit": 40,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-movies-hidden-gems",
+        "file": "rows/atv-movies-hidden-gems.json",
+        "title": "Joyas ocultas en Apple TV+",
+        "titleEn": "Hidden Gems on Apple TV+",
+        "limit": 40,
+        "poolSize": 21,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

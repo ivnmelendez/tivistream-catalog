@@ -1,81 +1,296 @@
 {
   "rows": [
     {
-      "id": "movies-netflix-us",
-      "file": "rows/movies-netflix-us.json",
-      "title": "Películas de Netflix",
-      "titleEn": "Netflix Movies",
+      "id": "movies-now-playing",
+      "file": "rows/movies-now-playing.json",
+      "title": "En cartelera",
+      "titleEn": "Now Playing in Theaters",
+      "limit": 40,
+      "poolSize": 98,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-trending-week",
+      "file": "rows/movies-trending-week.json",
+      "title": "Tendencias de la semana",
+      "titleEn": "Trending This Week",
+      "limit": 40,
+      "poolSize": 94,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-new-releases",
+      "file": "rows/movies-new-releases.json",
+      "title": "Estrenos recientes",
+      "titleEn": "Latest Releases",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-top-rated-recent",
+      "file": "rows/movies-top-rated-recent.json",
+      "title": "Mejor calificadas recientes",
+      "titleEn": "Top Rated Recent Movies",
       "limit": 40,
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-disney-plus-us",
-      "file": "rows/movies-disney-plus-us.json",
-      "title": "Películas de Disney+",
-      "titleEn": "Disney+ Movies",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-hbo-max-us",
-      "file": "rows/movies-hbo-max-us.json",
-      "title": "Películas de Max",
-      "titleEn": "Max Movies",
-      "limit": 40,
-      "poolSize": 84,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-prime-video-us",
-      "file": "rows/movies-prime-video-us.json",
-      "title": "Películas de Prime Video",
-      "titleEn": "Prime Video Movies",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-apple-tv-us",
-      "file": "rows/movies-apple-tv-us.json",
-      "title": "Películas de Apple TV+",
-      "titleEn": "Apple TV+ Movies",
-      "limit": 40,
-      "poolSize": 38,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-hulu-us",
-      "file": "rows/movies-hulu-us.json",
-      "title": "Películas de Hulu",
-      "titleEn": "Hulu Movies",
-      "limit": 40,
-      "poolSize": 70,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "movies-peacock-us",
-      "file": "rows/movies-peacock-us.json",
-      "title": "Películas de Peacock",
-      "titleEn": "Peacock Movies",
-      "limit": 40,
-      "poolSize": 78,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
+      "updatedAt": "2026-12-17T18:04:15Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 10,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "movies-boxoffice-recent",
+        "file": "rows/movies-boxoffice-recent.json",
+        "title": "Éxitos de taquilla recientes",
+        "titleEn": "Recent Box Office Hits",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-action-recent",
+        "file": "rows/movies-action-recent.json",
+        "title": "Acción explosiva",
+        "titleEn": "Explosive Action",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-thriller-recent",
+        "file": "rows/movies-thriller-recent.json",
+        "title": "Suspenso que atrapa",
+        "titleEn": "Gripping Thrillers",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-horror-recent",
+        "file": "rows/movies-horror-recent.json",
+        "title": "Terror reciente",
+        "titleEn": "Latest Horror",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-comedy-recent",
+        "file": "rows/movies-comedy-recent.json",
+        "title": "Comedias para reír",
+        "titleEn": "Feel-Good Comedies",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-scifi-recent",
+        "file": "rows/movies-scifi-recent.json",
+        "title": "Ciencia ficción moderna",
+        "titleEn": "Modern Sci-Fi",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-drama-recent",
+        "file": "rows/movies-drama-recent.json",
+        "title": "Dramas imperdibles",
+        "titleEn": "Must-Watch Dramas",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-animation-recent",
+        "file": "rows/movies-animation-recent.json",
+        "title": "Animación para todos",
+        "titleEn": "Animated Favorites",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-crime-recent",
+        "file": "rows/movies-crime-recent.json",
+        "title": "Crimen y mafia",
+        "titleEn": "Crime & Heists",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-romance-recent",
+        "file": "rows/movies-romance-recent.json",
+        "title": "Romance reciente",
+        "titleEn": "Modern Romance",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-adventure-recent",
+        "file": "rows/movies-adventure-recent.json",
+        "title": "Grandes aventuras",
+        "titleEn": "Epic Adventures",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-fantasy-recent",
+        "file": "rows/movies-fantasy-recent.json",
+        "title": "Mundos de fantasía",
+        "titleEn": "Fantasy Worlds",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-mystery-recent",
+        "file": "rows/movies-mystery-recent.json",
+        "title": "Misterio e intriga",
+        "titleEn": "Mystery & Intrigue",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-family-recent",
+        "file": "rows/movies-family-recent.json",
+        "title": "Noche en familia",
+        "titleEn": "Family Movie Night",
+        "limit": 40,
+        "poolSize": 91,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-documentary-recent",
+        "file": "rows/movies-documentary-recent.json",
+        "title": "Documentales destacados",
+        "titleEn": "Featured Documentaries",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-spanish-recent",
+        "file": "rows/movies-spanish-recent.json",
+        "title": "Cine en español reciente",
+        "titleEn": "Spanish-Language Cinema",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-war-history-recent",
+        "file": "rows/movies-war-history-recent.json",
+        "title": "Historia y guerra",
+        "titleEn": "History & War",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-korean-recent",
+        "file": "rows/movies-korean-recent.json",
+        "title": "Cine coreano reciente",
+        "titleEn": "Korean Cinema",
+        "limit": 40,
+        "poolSize": 72,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-critics-acclaimed",
+        "file": "rows/movies-critics-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-alltime-blockbusters",
+        "file": "rows/movies-alltime-blockbusters.json",
+        "title": "Taquilleras imprescindibles",
+        "titleEn": "All-Time Blockbusters",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-short-under-100",
+        "file": "rows/movies-short-under-100.json",
+        "title": "Para ver hoy (menos de 100 min)",
+        "titleEn": "Under 100 Minutes",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "movies-hidden-gems",
+        "file": "rows/movies-hidden-gems.json",
+        "title": "Joyas ocultas recientes",
+        "titleEn": "Recent Hidden Gems",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
 }

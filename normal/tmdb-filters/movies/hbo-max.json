@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "max-movies-trending",
+      "file": "rows/max-movies-trending.json",
+      "title": "Top 10 en HBO Max",
+      "titleEn": "Top 10 on Max",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-hbo-max",
+      "file": "rows/movies-hbo-max.json",
+      "title": "Estrenos recientes en HBO Max",
+      "titleEn": "New Releases on Max",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "max-movies-top-rated",
+        "file": "rows/max-movies-top-rated.json",
+        "title": "Mejor calificadas en HBO Max",
+        "titleEn": "Top Rated on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-action",
+        "file": "rows/max-movies-action.json",
+        "title": "Acción y aventura en HBO Max",
+        "titleEn": "Action & Adventure on Max",
+        "limit": 40,
+        "poolSize": 53,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-thriller",
+        "file": "rows/max-movies-thriller.json",
+        "title": "Suspenso en HBO Max",
+        "titleEn": "Thrillers on Max",
+        "limit": 40,
+        "poolSize": 64,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-comedy",
+        "file": "rows/max-movies-comedy.json",
+        "title": "Comedias en HBO Max",
+        "titleEn": "Comedies on Max",
+        "limit": 40,
+        "poolSize": 52,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-drama",
+        "file": "rows/max-movies-drama.json",
+        "title": "Dramas en HBO Max",
+        "titleEn": "Dramas on Max",
+        "limit": 40,
+        "poolSize": 60,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-horror",
+        "file": "rows/max-movies-horror.json",
+        "title": "Terror en HBO Max",
+        "titleEn": "Horror on Max",
+        "limit": 40,
+        "poolSize": 61,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-scifi",
+        "file": "rows/max-movies-scifi.json",
+        "title": "Ciencia ficción en HBO Max",
+        "titleEn": "Sci-Fi on Max",
+        "limit": 40,
+        "poolSize": 41,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-crime",
+        "file": "rows/max-movies-crime.json",
+        "title": "Crimen en HBO Max",
+        "titleEn": "Crime Movies on Max",
+        "limit": 40,
+        "poolSize": 38,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-romance",
+        "file": "rows/max-movies-romance.json",
+        "title": "Romance en HBO Max",
+        "titleEn": "Romance on Max",
+        "limit": 40,
+        "poolSize": 37,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-family",
+        "file": "rows/max-movies-family.json",
+        "title": "En familia en HBO Max",
+        "titleEn": "Family Movies on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-documentary",
+        "file": "rows/max-movies-documentary.json",
+        "title": "Documentales en HBO Max",
+        "titleEn": "Documentaries on Max",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-animation",
+        "file": "rows/max-movies-animation.json",
+        "title": "Animación en HBO Max",
+        "titleEn": "Animation on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-mystery",
+        "file": "rows/max-movies-mystery.json",
+        "title": "Misterio en HBO Max",
+        "titleEn": "Mystery on Max",
+        "limit": 40,
+        "poolSize": 39,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-fantasy",
+        "file": "rows/max-movies-fantasy.json",
+        "title": "Fantasía en HBO Max",
+        "titleEn": "Fantasy on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-boxoffice",
+        "file": "rows/max-movies-boxoffice.json",
+        "title": "Éxitos de taquilla en HBO Max",
+        "titleEn": "Blockbusters on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-spanish",
+        "file": "rows/max-movies-spanish.json",
+        "title": "Cine en español en HBO Max",
+        "titleEn": "Spanish-Language on Max",
+        "limit": 40,
+        "poolSize": 85,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-war-history",
+        "file": "rows/max-movies-war-history.json",
+        "title": "Historia y guerra en HBO Max",
+        "titleEn": "History & War on Max",
+        "limit": 40,
+        "poolSize": 86,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-recent-gems",
+        "file": "rows/max-movies-recent-gems.json",
+        "title": "Joyas recientes en HBO Max",
+        "titleEn": "Recent Gems on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-under-100",
+        "file": "rows/max-movies-under-100.json",
+        "title": "Cortas para hoy en HBO Max (< 100 min)",
+        "titleEn": "Under 100 Min on Max",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "max-movies-hidden-gems",
+        "file": "rows/max-movies-hidden-gems.json",
+        "title": "Joyas ocultas en HBO Max",
+        "titleEn": "Hidden Gems on Max",
+        "limit": 40,
+        "poolSize": 68,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

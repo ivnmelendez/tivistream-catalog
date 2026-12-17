@@ -52,6 +52,7 @@ from PySide6.QtWidgets import (
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
+TABS_CONFIG_PATH = REPO_ROOT / "normal" / "tabs_config.json"
 POSTER_THUMB_CACHE = REPO_ROOT / ".cache" / "poster_thumbs"
 SPORTS_THUMB_CACHE = REPO_ROOT / ".cache" / "sports_thumbs"
 sys.path.insert(0, str(TOOLS_DIR))
@@ -62,7 +63,6 @@ import build_r2_images as br2
 import backfill_ratings as br
 import paused_titles as pt
 import sports_events as se
-import channels_artwork as ca
 
 
 def detect_default_tmdb_key() -> str:
@@ -114,9 +114,17 @@ class ScrapeWorker(QThread):
                         log_fn=lambda msg: self.log.emit(msg),
                     )
                 if "movies_series" in self.targets:
-                    self.log.emit("==> Actualizando Películas (pool) y Series de Plataformas (MX, últimos 365 días)...")
-                    os.environ["TMDB_API_KEY"] = self.tmdb_key
-                    bms.main()
+                    self.log.emit("==> Actualizando Películas, Series y Filtros TMDB desde normal/tabs_config.json...")
+                    if self.tmdb_key:
+                        os.environ["TMDB_API_KEY"] = self.tmdb_key
+                    if self.mdblist_key:
+                        os.environ["MDBLIST_API_KEY"] = self.mdblist_key
+                    prev_argv = sys.argv[:]
+                    try:
+                        sys.argv = ["build_movies_and_series.py"]
+                        bms.main()
+                    finally:
+                        sys.argv = prev_argv
                 pt.sync_exclusions_to_index(log_fn=lambda msg: self.log.emit(msg))
                 if self.mdblist_key:
                     self.log.emit("==> Sincronizando ratings Rotten Tomatoes / IMDb (MDBList) para títulos nuevos...")
@@ -157,6 +165,295 @@ class R2SyncWorker(QThread):
                 self.finished_ok.emit(True, f"Sincronización R2 terminada: {uploaded:,} subidas, {failed:,} fallidas.")
         except Exception as e:
             self.finished_ok.emit(False, f"Error en R2: {e}")
+
+
+class TabsBuildWorker(QThread):
+    log = Signal(str)
+    finished_ok = Signal(bool, str)
+
+    def __init__(self, tmdb_key: str, mdblist_key: str):
+        super().__init__()
+        self.tmdb_key = tmdb_key
+        self.mdblist_key = mdblist_key
+
+    def run(self):
+        try:
+            stream = StreamToSignal(self.log)
+            with redirect_stdout(stream):
+                if self.tmdb_key:
+                    os.environ["TMDB_API_KEY"] = self.tmdb_key
+                if self.mdblist_key:
+                    os.environ["MDBLIST_API_KEY"] = self.mdblist_key
+                prev_argv = sys.argv[:]
+                try:
+                    sys.argv = ["build_movies_and_series.py"]
+                    bms.main()
+                finally:
+                    sys.argv = prev_argv
+                if self.mdblist_key:
+                    self.log.emit("==> Sincronizando ratings Rotten Tomatoes / IMDb (MDBList) para títulos nuevos...")
+                    br.save_mdblist_key(self.mdblist_key)
+                    conn = sc.init_db()
+                    br.sync_missing_ratings(
+                        conn=conn,
+                        api_key=self.mdblist_key,
+                        batch_size=100,
+                        delay=0.35,
+                        log_fn=lambda msg: self.log.emit(msg),
+                    )
+                    conn.close()
+            self.finished_ok.emit(True, "Filas de Películas, Series y Filtros TMDB generadas correctamente.")
+        except Exception as e:
+            self.finished_ok.emit(False, f"Error generando filas: {e}")
+
+
+class TabsConfigRowDialog(QDialog):
+    """Modal para agregar o editar una fila en normal/tabs_config.json."""
+
+    SOURCE_OPTIONS = [
+        ("tmdb", "TMDB (Discover / Endpoint)"),
+        ("mdblist", "MDBList (URL JSON)"),
+        ("trakt", "Trakt (URL JSON / API)"),
+        ("githubRaw", "GitHub Raw (URL JSON)"),
+        ("existingRow", "Reutilizar fila existente (rows/<id>.json)"),
+    ]
+
+    SORT_OPTIONS = [
+        "popularity.desc",
+        "primary_release_date.desc",
+        "first_air_date.desc",
+        "vote_average.desc",
+        "revenue.desc",
+    ]
+
+    def __init__(self, parent=None, *, row: dict | None = None, default_media_type: str = "movie", default_provider_ids: str = "", default_region: str = "MX", default_placement: str = "fixed"):
+        super().__init__(parent)
+        self.row = dict(row or {})
+        self.setWindowTitle("Editar fila" if row else "Nueva fila")
+        self.resize(560, 520)
+
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+
+        self.title_es_input = QLineEdit(str(self.row.get("title") or ""))
+        self.title_es_input.setPlaceholderText("Ej. Tendencias en Netflix")
+        form.addRow("Título (ES):", self.title_es_input)
+
+        self.title_en_input = QLineEdit(str(self.row.get("titleEn") or ""))
+        self.title_en_input.setPlaceholderText("Ej. Trending on Netflix")
+        form.addRow("Título (EN):", self.title_en_input)
+
+        self.id_input = QLineEdit(str(self.row.get("id") or ""))
+        self.id_input.setPlaceholderText("Se genera automático si lo dejas vacío (ej. nf-movies-trending)")
+        form.addRow("Row ID:", self.id_input)
+
+        self.source_combo = QComboBox()
+        cur_src = str(self.row.get("source") or "tmdb")
+        sel_src = 0
+        for idx, (code, label) in enumerate(self.SOURCE_OPTIONS):
+            self.source_combo.addItem(label, code)
+            if code.lower() == cur_src.lower():
+                sel_src = idx
+        self.source_combo.setCurrentIndex(sel_src)
+        self.source_combo.currentIndexChanged.connect(self._sync_source_fields)
+        form.addRow("Fuente:", self.source_combo)
+
+        self.media_combo = QComboBox()
+        self.media_combo.addItem("Películas (movie)", "movie")
+        self.media_combo.addItem("Series (tv)", "tv")
+        cur_media = str(self.row.get("mediaType") or default_media_type).lower()
+        self.media_combo.setCurrentIndex(1 if cur_media in ("tv", "series", "show") else 0)
+        form.addRow("Tipo de contenido:", self.media_combo)
+
+        self.url_input = QLineEdit(str(self.row.get("url") or ""))
+        self.url_input.setPlaceholderText("Pega aquí la URL JSON de MDBList, Trakt o GitHub Raw")
+        form.addRow("URL de lista:", self.url_input)
+
+        self.provider_input = QLineEdit(str(self.row.get("providerIds") if "providerIds" in self.row else default_provider_ids))
+        self.provider_input.setPlaceholderText("Ej. 8 (Netflix), 337 (Disney+), 1899 (Max), 119 (Prime), 531|582 (Paramount+)")
+        form.addRow("TMDB Provider IDs:", self.provider_input)
+
+        self.region_input = QLineEdit(str(self.row.get("watchRegion") or default_region))
+        self.region_input.setPlaceholderText("MX o US")
+        form.addRow("Región (watchRegion):", self.region_input)
+
+        self.sort_combo = QComboBox()
+        self.sort_combo.setEditable(True)
+        for s in self.SORT_OPTIONS:
+            self.sort_combo.addItem(s)
+        cur_sort = str(self.row.get("sortBy") or ("popularity.desc" if not row else ""))
+        if cur_sort:
+            self.sort_combo.setCurrentText(cur_sort)
+        form.addRow("Orden (sortBy):", self.sort_combo)
+
+        self.genres_input = QLineEdit(str(self.row.get("genres") or ""))
+        self.genres_input.setPlaceholderText("Opcional, IDs TMDB: 28 (Acción), 35 (Comedia), 53 (Suspenso), 16 (Animación)")
+        form.addRow("Géneros (genres):", self.genres_input)
+
+        self.endpoint_input = QLineEdit(str(self.row.get("endpoint") or ""))
+        self.endpoint_input.setPlaceholderText("Opcional, reemplaza Discover (ej. trending/movie/week)")
+        form.addRow("TMDB Endpoint:", self.endpoint_input)
+
+        nums_row = QHBoxLayout()
+        self.min_votes_spin = QSpinBox()
+        self.min_votes_spin.setRange(0, 50000)
+        self.min_votes_spin.setValue(int(self.row.get("minVotes") if self.row.get("minVotes") is not None else 10))
+        nums_row.addWidget(QLabel("Min votos:"))
+        nums_row.addWidget(self.min_votes_spin)
+
+        self.recent_days_spin = QSpinBox()
+        self.recent_days_spin.setRange(0, 3650)
+        self.recent_days_spin.setSpecialValueText("Sin límite")
+        self.recent_days_spin.setSuffix(" días")
+        self.recent_days_spin.setValue(int(self.row.get("recentDays") or 0))
+        nums_row.addWidget(QLabel("Recientes:"))
+        nums_row.addWidget(self.recent_days_spin)
+
+        self.limit_spin = QSpinBox()
+        self.limit_spin.setRange(5, 100)
+        self.limit_spin.setValue(int(self.row.get("limit") or 40))
+        nums_row.addWidget(QLabel("Límite:"))
+        nums_row.addWidget(self.limit_spin)
+        form.addRow("Filtros numéricos:", nums_row)
+
+        self.placement_combo = QComboBox()
+        self.placement_combo.addItem("📌 Fija (siempre aparece arriba)", "fixed")
+        self.placement_combo.addItem("🎲 Pool (entra al banco rotativo)", "pool")
+        cur_place = str(self.row.get("placement") or default_placement).lower()
+        self.placement_combo.setCurrentIndex(1 if cur_place == "pool" else 0)
+        form.addRow("Ubicación:", self.placement_combo)
+
+        opts_row = QHBoxLayout()
+        self.style_combo = QComboBox()
+        self.style_combo.addItem("Normal", "")
+        self.style_combo.addItem("Top 10 (numerado)", "top10")
+        self.style_combo.setCurrentIndex(1 if str(self.row.get("style") or "").lower() == "top10" else 0)
+        opts_row.addWidget(QLabel("Estilo:"))
+        opts_row.addWidget(self.style_combo)
+
+        self.rotation_combo = QComboBox()
+        self.rotation_combo.addItem("Sin rotación", "none")
+        self.rotation_combo.addItem("Rotación diaria", "daily")
+        self.rotation_combo.setCurrentIndex(1 if str(self.row.get("itemRotation") or "none").lower() == "daily" else 0)
+        opts_row.addWidget(QLabel("Rotación:"))
+        opts_row.addWidget(self.rotation_combo)
+        form.addRow("Presentación:", opts_row)
+
+        layout.addLayout(form)
+
+        buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        buttons.button(QDialogButtonBox.Save).setText("Guardar")
+        buttons.button(QDialogButtonBox.Cancel).setText("Cancelar")
+        buttons.accepted.connect(self._validate_and_accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+        self._sync_source_fields()
+
+    def _sync_source_fields(self):
+        src = str(self.source_combo.currentData() or "tmdb")
+        is_tmdb = src == "tmdb"
+        is_url = src in ("mdblist", "trakt", "githubRaw")
+        is_existing = src == "existingRow"
+        self.url_input.setEnabled(is_url)
+        self.provider_input.setEnabled(is_tmdb)
+        self.region_input.setEnabled(is_tmdb)
+        self.sort_combo.setEnabled(is_tmdb)
+        self.genres_input.setEnabled(is_tmdb)
+        self.endpoint_input.setEnabled(is_tmdb)
+        self.min_votes_spin.setEnabled(is_tmdb)
+        self.recent_days_spin.setEnabled(is_tmdb)
+        self.media_combo.setEnabled(not is_existing)
+
+    def _validate_and_accept(self):
+        title_es = self.title_es_input.text().strip()
+        if not title_es:
+            QMessageBox.warning(self, "Falta título", "Escribe el título en español de la fila.")
+            return
+        src = str(self.source_combo.currentData() or "tmdb")
+        if src in ("mdblist", "trakt", "githubRaw") and not self.url_input.text().strip():
+            QMessageBox.warning(self, "Falta URL", "Pega la URL de la lista para esta fuente.")
+            return
+        if src == "existingRow" and not self.id_input.text().strip():
+            QMessageBox.warning(self, "Falta Row ID", "Escribe el ID de la fila existente en rows/<id>.json (ej. movies-netflix).")
+            return
+        self.accept()
+
+    def build_row_dict(self) -> dict:
+        title_es = self.title_es_input.text().strip()
+        title_en = self.title_en_input.text().strip() or title_es
+        rid = self.id_input.text().strip() or bms._slugify(title_en or title_es)
+        src = str(self.source_combo.currentData() or "tmdb")
+        out: dict = {
+            "id": rid,
+            "title": title_es,
+            "titleEn": title_en,
+            "source": src,
+        }
+        if src != "existingRow":
+            out["mediaType"] = str(self.media_combo.currentData() or "movie")
+        if src in ("mdblist", "trakt", "githubRaw"):
+            out["url"] = self.url_input.text().strip()
+        elif src == "tmdb":
+            if self.endpoint_input.text().strip():
+                out["endpoint"] = self.endpoint_input.text().strip()
+            else:
+                if self.provider_input.text().strip():
+                    out["providerIds"] = self.provider_input.text().strip()
+                if self.region_input.text().strip():
+                    out["watchRegion"] = self.region_input.text().strip().upper()
+                if self.genres_input.text().strip():
+                    out["genres"] = self.genres_input.text().strip()
+                if self.sort_combo.currentText().strip():
+                    out["sortBy"] = self.sort_combo.currentText().strip()
+                out["minVotes"] = int(self.min_votes_spin.value())
+                if self.recent_days_spin.value() > 0:
+                    out["recentDays"] = int(self.recent_days_spin.value())
+        out["limit"] = int(self.limit_spin.value())
+        style = str(self.style_combo.currentData() or "")
+        if style:
+            out["style"] = style
+        placement = str(self.placement_combo.currentData() or "fixed")
+        out["placement"] = placement
+        rot = str(self.rotation_combo.currentData() or "none")
+        if placement == "pool" and rot == "none":
+            rot = "daily"
+        if rot != "none":
+            out["itemRotation"] = rot
+        return out
+
+
+class RawJsonEditorDialog(QDialog):
+    """Editor directo de normal/tabs_config.json con validación JSON."""
+
+    def __init__(self, parent=None, *, initial_text: str):
+        super().__init__(parent)
+        self.setWindowTitle("Editar normal/tabs_config.json (JSON)")
+        self.resize(760, 600)
+        self.parsed_data: dict | None = None
+
+        layout = QVBoxLayout(self)
+        self.editor = QTextEdit()
+        self.editor.setPlainText(initial_text)
+        self.editor.setStyleSheet("font-family: Menlo, monospace; font-size: 12px;")
+        layout.addWidget(self.editor, 1)
+
+        buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
+        buttons.button(QDialogButtonBox.Save).setText("Guardar JSON")
+        buttons.button(QDialogButtonBox.Cancel).setText("Cancelar")
+        buttons.accepted.connect(self._validate_and_accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def _validate_and_accept(self):
+        try:
+            parsed = json.loads(self.editor.toPlainText())
+            if not isinstance(parsed, dict):
+                raise ValueError("El JSON raíz debe ser un objeto { ... }.")
+            self.parsed_data = parsed
+            self.accept()
+        except Exception as e:
+            QMessageBox.critical(self, "JSON inválido", f"Revisa la sintaxis JSON:\n{e}")
 
 
 class PosterThumbLoader(QObject):
@@ -456,278 +753,6 @@ class SportsEventEditorDialog(QDialog):
         self.accept()
 
 
-class ChannelArtworkDialog(QDialog):
-    """Dialog to create or edit a Live TV channel banner (500x281 WebP on R2)."""
-
-    def __init__(
-        self,
-        parent=None,
-        *,
-        channel: dict | None = None,
-        default_category: str | None = None,
-        default_name: str | None = None,
-    ):
-        super().__init__(parent)
-        self.channel = channel or {}
-        self.setWindowTitle("Editar canal" if channel else "Agregar canal")
-        self.resize(520, 320)
-
-        layout = QVBoxLayout(self)
-
-        # Live 16:9 banner preview
-        self.preview_label = QLabel("Sin banner aún (500x281)")
-        self.preview_label.setFixedSize(200, 112)
-        self.preview_label.setAlignment(Qt.AlignCenter)
-        self.preview_label.setStyleSheet("background: #1A1A1E; border: 1px solid #333; border-radius: 6px; color: #777;")
-        prev_row = QHBoxLayout()
-        prev_row.addStretch(1)
-        prev_row.addWidget(self.preview_label)
-        prev_row.addStretch(1)
-        layout.addLayout(prev_row)
-
-        form = QFormLayout()
-        self.name_input = QLineEdit(str(self.channel.get("name") or default_name or ""))
-        self.name_input.setPlaceholderText("Ej. MLB Network, WWE Network, ESPN 2, Fox Sports 1")
-        form.addRow("Nombre del canal:", self.name_input)
-
-        self.category_combo = QComboBox()
-        self.category_combo.setEditable(True)
-        cur_cat = str(self.channel.get("category") or default_category or "Fútbol")
-        existing_cats = [str(r.get("title") or "") for r in ca.get_rows() if str(r.get("title") or "").strip()]
-        for idx, cat in enumerate(existing_cats):
-            self.category_combo.addItem(cat)
-            if cat.lower() == cur_cat.lower():
-                self.category_combo.setCurrentIndex(idx)
-        if not any(cat.lower() == cur_cat.lower() for cat in existing_cats):
-            self.category_combo.setCurrentText(cur_cat)
-        form.addRow("Fila:", self.category_combo)
-
-        self.aliases_input = QLineEdit(", ".join(self.channel.get("aliases") or []))
-        self.aliases_input.setPlaceholderText("Opcional, separados por coma: espn2, espn dos")
-        form.addRow("Aliases:", self.aliases_input)
-
-        banner_row = QHBoxLayout()
-        self.banner_input = QLineEdit(str(self.channel.get("banner") or ""))
-        self.banner_input.setPlaceholderText("https://... o sube tu imagen 500x281 a R2")
-        banner_row.addWidget(self.banner_input, 1)
-        self.btn_upload = QPushButton("Subir a R2...")
-        self.btn_upload.setStyleSheet(
-            "QPushButton { background: #1D63D6; color: white; font-weight: bold; padding: 5px 10px; border-radius: 4px; }"
-            "QPushButton:hover { background: #2673F0; }"
-        )
-        self.btn_upload.clicked.connect(self._upload_banner)
-        banner_row.addWidget(self.btn_upload)
-        form.addRow("Banner 500x281:", banner_row)
-
-        layout.addLayout(form)
-
-        buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
-        buttons.button(QDialogButtonBox.Save).setText("Guardar")
-        buttons.button(QDialogButtonBox.Cancel).setText("Cancelar")
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
-
-        # Show cached preview if editing an existing channel with a URL
-        existing_url = self.banner_input.text().strip()
-        if existing_url and parent is not None and hasattr(parent, "banner_loader"):
-            pm = parent.banner_loader.get_cached(existing_url)
-            if pm is not None:
-                self.preview_label.setText("")
-                self.preview_label.setPixmap(pm.scaled(200, 112, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation))
-
-    def _upload_banner(self):
-        path, _ = QFileDialog.getOpenFileName(
-            self,
-            "Seleccionar banner del canal (500x281)",
-            str(Path.home() / "Desktop"),
-            "Imágenes (*.png *.jpg *.jpeg *.webp)",
-        )
-        if not path:
-            return
-        # Show immediate local preview
-        pm = QPixmap(path)
-        if not pm.isNull():
-            self.preview_label.setText("")
-            self.preview_label.setPixmap(pm.scaled(200, 112, Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation))
-
-        self.btn_upload.setEnabled(False)
-        self.btn_upload.setText("Subiendo...")
-        QApplication.processEvents()
-        try:
-            slug_hint = self.name_input.text().strip() or Path(path).stem
-            public_url = ca.upload_channel_banner_to_r2(path, slug_hint=slug_hint)
-            self.banner_input.setText(public_url)
-            QMessageBox.information(self, "R2", f"Banner convertido a WebP (500x281) y subido a R2:\n{public_url}")
-        except Exception as e:
-            QMessageBox.critical(self, "Error subiendo a R2", str(e))
-        finally:
-            self.btn_upload.setEnabled(True)
-            self.btn_upload.setText("Subir a R2...")
-
-    def _validate_and_accept(self):
-        if not self.name_input.text().strip():
-            QMessageBox.warning(self, "Falta nombre", "Escribe el nombre del canal (ej. ESPN 2).")
-            return
-        if not self.banner_input.text().strip():
-            QMessageBox.warning(self, "Falta banner", "Sube una imagen a R2 o pega la URL del banner.")
-            return
-        self.accept()
-
-
-class XtreamSyncWorker(QThread):
-    synced = Signal(list)
-    failed = Signal(str)
-
-    def __init__(self, host: str, username: str, password: str):
-        super().__init__()
-        self.host = host
-        self.username = username
-        self.password = password
-
-    def run(self):
-        try:
-            channels = ca.sync_xtream_live_channels(self.host, self.username, self.password)
-            self.synced.emit(channels)
-        except Exception as e:
-            self.failed.emit(str(e))
-
-
-class XtreamCredsDialog(QDialog):
-    """Local-only Xtream Codes credentials dialog (stored in .cache/xtream_local.json, ignored by git)."""
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle("Conectar Xtream Codes (solo local)")
-        self.resize(460, 210)
-        creds = ca.load_xtream_creds()
-
-        layout = QVBoxLayout(self)
-        note = QLabel(
-            "Tus credenciales se guardan únicamente en <b>.cache/xtream_local.json</b> (en .gitignore). "
-            "Nunca se suben a GitHub."
-        )
-        note.setWordWrap(True)
-        note.setStyleSheet("color: #888; font-size: 12px;")
-        layout.addWidget(note)
-
-        form = QFormLayout()
-        self.host_input = QLineEdit(creds.get("host") or "")
-        self.host_input.setPlaceholderText("http://servidor.com:8080")
-        self.user_input = QLineEdit(creds.get("username") or "")
-        self.user_input.setPlaceholderText("Usuario")
-        self.pass_input = QLineEdit(creds.get("password") or "")
-        self.pass_input.setEchoMode(QLineEdit.PasswordEchoOnEdit)
-        self.pass_input.setPlaceholderText("Contraseña")
-        form.addRow("Host / URL:", self.host_input)
-        form.addRow("Usuario:", self.user_input)
-        form.addRow("Contraseña:", self.pass_input)
-        layout.addLayout(form)
-
-        buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
-        buttons.button(QDialogButtonBox.Save).setText("Guardar y sincronizar")
-        buttons.button(QDialogButtonBox.Cancel).setText("Cancelar")
-        buttons.accepted.connect(self._validate_and_accept)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
-
-    def _validate_and_accept(self):
-        if not self.host_input.text().strip() or not self.user_input.text().strip() or not self.pass_input.text().strip():
-            QMessageBox.warning(self, "Datos incompletos", "Completa Host, Usuario y Contraseña.")
-            return
-        self.accept()
-
-
-class XtreamBrowserDialog(QDialog):
-    """Browse real channels from the user's synced Xtream list and create banners with 1 click."""
-
-    def __init__(self, parent=None, *, xtream_channels: list[dict], on_create_banner):
-        super().__init__(parent)
-        self.xtream_channels = xtream_channels
-        self.on_create_banner = on_create_banner
-        self.setWindowTitle(f"Mi lista Xtream ({len(xtream_channels):,} canales en vivo)")
-        self.resize(860, 560)
-
-        layout = QVBoxLayout(self)
-        bar = QHBoxLayout()
-        self.search_input = QLineEdit()
-        self.search_input.setPlaceholderText("Buscar en tu lista real (ej. ESPN, MLB, WWE, TUDN, HBO)...")
-        self.search_input.textChanged.connect(self._render)
-        bar.addWidget(self.search_input, 1)
-
-        self.filter_combo = QComboBox()
-        self.filter_combo.addItems(["Todos", "Sin banner", "Con banner"])
-        self.filter_combo.currentIndexChanged.connect(self._render)
-        bar.addWidget(self.filter_combo)
-        layout.addLayout(bar)
-
-        self.status_lbl = QLabel("")
-        self.status_lbl.setStyleSheet("font-size: 12px; color: #777;")
-        layout.addWidget(self.status_lbl)
-
-        self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Canal en tu proveedor", "Categoría Xtream", "Estado / Match", "Acción"])
-        self.table.verticalHeader().setVisible(False)
-        self.table.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.table.setSelectionMode(QTableWidget.NoSelection)
-        hdr = self.table.horizontalHeader()
-        hdr.setSectionResizeMode(0, QHeaderView.Stretch)
-        hdr.setSectionResizeMode(1, QHeaderView.ResizeToContents)
-        hdr.setSectionResizeMode(2, QHeaderView.ResizeToContents)
-        hdr.setSectionResizeMode(3, QHeaderView.Fixed)
-        self.table.setColumnWidth(3, 125)
-        layout.addWidget(self.table, 1)
-
-        btn_close = QPushButton("Cerrar")
-        btn_close.clicked.connect(self.accept)
-        layout.addWidget(btn_close, alignment=Qt.AlignRight)
-
-        self._render()
-
-    def _render(self):
-        q = self.search_input.text().strip().lower()
-        mode = self.filter_combo.currentIndex()
-        artwork_channels = ca.load_channels_artwork().get("channels") or []
-
-        rows = []
-        for xch in self.xtream_channels:
-            name = str(xch.get("name") or "")
-            cat = str(xch.get("category_name") or "")
-            if q and q not in name.lower() and q not in cat.lower():
-                continue
-            hit = ca.match_channel_name(name, artwork_channels)
-            if mode == 1 and hit is not None:
-                continue
-            if mode == 2 and hit is None:
-                continue
-            rows.append((name, cat, hit))
-            if len(rows) >= 120:
-                break
-
-        self.status_lbl.setText(f"Mostrando {len(rows)} canales (máx. 120 por búsqueda)")
-        self.table.setRowCount(len(rows))
-        for r, (name, cat, hit) in enumerate(rows):
-            self.table.setRowHeight(r, 40)
-            self.table.setItem(r, 0, QTableWidgetItem(name))
-            self.table.setItem(r, 1, QTableWidgetItem(cat or "—"))
-            if hit:
-                self.table.setItem(r, 2, QTableWidgetItem(f"✅ {hit['name']} ({hit.get('category', '')})"))
-                self.table.setCellWidget(r, 3, QLabel("  Listo"))
-            else:
-                self.table.setItem(r, 2, QTableWidgetItem("⚪ Sin banner"))
-                btn = QPushButton("+ Crear banner")
-                btn.clicked.connect(lambda _c=False, raw=name: self._create_and_refresh(raw))
-                wrap = QWidget()
-                lay = QHBoxLayout(wrap)
-                lay.setContentsMargins(6, 4, 6, 4)
-                lay.addWidget(btn)
-                self.table.setCellWidget(r, 3, wrap)
-
-    def _create_and_refresh(self, raw_name: str):
-        self.on_create_banner(raw_name)
-        self._render()
-
-
 class CatalogManagerWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -738,9 +763,8 @@ class CatalogManagerWindow(QMainWindow):
         br.init_ratings_table(self.conn)
         self.worker: ScrapeWorker | None = None
         self.r2_worker: R2SyncWorker | None = None
+        self.tabs_build_worker: TabsBuildWorker | None = None
         self.sports_worker: SportsFetchWorker | None = None
-        self.xtream_worker: XtreamSyncWorker | None = None
-        self._xtream_channels, self._xtream_synced_at = ca.load_cached_xtream_channels()
         self.poster_loader = PosterThumbLoader(self)
         self.poster_loader.loaded.connect(self._on_poster_loaded)
         self._poster_labels_by_url: dict[str, list[QLabel]] = {}
@@ -762,10 +786,10 @@ class CatalogManagerWindow(QMainWindow):
 
         self.tabs = QTabWidget()
         self.tabs.addTab(self._build_scrape_tab(), "Scrapear y Publicar")
+        self._tabs_cfg_tab_idx = self.tabs.addTab(self._build_tabs_config_tab(), "Películas / Series / Filtros TMDB")
         self.tabs.addTab(self._build_titles_tab(), "Títulos en Español")
         self.tabs.addTab(self._build_paused_tab(), "Pausados (Solo Xtream)")
         self._sports_tab_idx = self.tabs.addTab(self._build_sports_tab(), "Eventos de hoy (Deportes)")
-        self._channels_tab_idx = self.tabs.addTab(self._build_channels_tab(), "Canales (Banners)")
         self.tabs.currentChanged.connect(self._on_tab_changed)
         self.setCentralWidget(self.tabs)
 
@@ -773,505 +797,12 @@ class CatalogManagerWindow(QMainWindow):
         self._load_titles_table()
         self._reload_paused_tab()
         self._render_sports_table()
-        self._render_channels_table()
+        self._refresh_tabs_cfg_sidebar()
 
     def _on_tab_changed(self, idx: int):
         if idx == self._sports_tab_idx and not self._sports_loaded_once:
             self._sports_loaded_once = True
             self._fetch_sports_events()
-
-    # --- Tab 5: Canales (Banners 500x281) ---
-    def _build_channels_tab(self) -> QWidget:
-        w = QWidget()
-        root = QVBoxLayout(w)
-
-        info = QLabel(
-            "Organiza tus filas (MLB, NBA, NFL, WWE, Fútbol, Deportes 24/7, etc.) y sube el banner 500x281 de cada canal a R2. "
-            "Si el proveedor IPTV del usuario no tiene un canal, no se muestra. Todo se guarda en channels_artwork.json."
-        )
-        info.setWordWrap(True)
-        info.setStyleSheet("color: #888; padding: 2px 0 6px 0;")
-        root.addWidget(info)
-
-        # Horizontal splitter: Left = Rows list (+ Nueva fila), Right = Channels table + tester
-        splitter = QSplitter(Qt.Horizontal)
-
-        left_pane = QWidget()
-        left_lay = QVBoxLayout(left_pane)
-        left_lay.setContentsMargins(0, 0, 6, 0)
-
-        lbl_rows = QLabel("Filas")
-        lbl_rows.setStyleSheet("font-weight: bold; font-size: 13px;")
-        left_lay.addWidget(lbl_rows)
-
-        self.chan_rows_list = QListWidget()
-        self.chan_rows_list.setMinimumWidth(210)
-        self.chan_rows_list.setMaximumWidth(260)
-        self.chan_rows_list.currentItemChanged.connect(self._on_channel_row_selected)
-        left_lay.addWidget(self.chan_rows_list, 1)
-
-        row_btns_top = QHBoxLayout()
-        btn_new_row = QPushButton("+ Nueva fila")
-        btn_new_row.clicked.connect(self._create_new_channel_row)
-        row_btns_top.addWidget(btn_new_row)
-        self.btn_edit_row = QPushButton("Editar")
-        self.btn_edit_row.clicked.connect(self._edit_selected_channel_row)
-        row_btns_top.addWidget(self.btn_edit_row)
-        left_lay.addLayout(row_btns_top)
-
-        row_btns_bot = QHBoxLayout()
-        self.btn_row_up = QPushButton("▲")
-        self.btn_row_up.setToolTip("Subir fila en el orden")
-        self.btn_row_up.setFixedWidth(36)
-        self.btn_row_up.clicked.connect(lambda: self._move_selected_channel_row(-1))
-        row_btns_bot.addWidget(self.btn_row_up)
-
-        self.btn_row_down = QPushButton("▼")
-        self.btn_row_down.setToolTip("Bajar fila en el orden")
-        self.btn_row_down.setFixedWidth(36)
-        self.btn_row_down.clicked.connect(lambda: self._move_selected_channel_row(1))
-        row_btns_bot.addWidget(self.btn_row_down)
-
-        self.btn_delete_row = QPushButton("Borrar fila")
-        self.btn_delete_row.clicked.connect(self._delete_selected_channel_row)
-        row_btns_bot.addWidget(self.btn_delete_row, 1)
-        left_lay.addLayout(row_btns_bot)
-
-        right_pane = QWidget()
-        right_lay = QVBoxLayout(right_pane)
-        right_lay.setContentsMargins(6, 0, 0, 0)
-
-        bar = QHBoxLayout()
-        self.chan_search_input = QLineEdit()
-        self.chan_search_input.setPlaceholderText("Buscar canal o alias...")
-        self.chan_search_input.textChanged.connect(lambda _: self._render_channels_table(refresh_sidebar=False))
-        bar.addWidget(self.chan_search_input, 1)
-
-        self.btn_xtream_connect = QPushButton("Conectar Xtream")
-        self.btn_xtream_connect.setToolTip("Guarda tus credenciales Xtream SOLO en .cache/ (nunca se suben a GitHub)")
-        self.btn_xtream_connect.clicked.connect(self._open_xtream_creds_dialog)
-        bar.addWidget(self.btn_xtream_connect)
-
-        self.btn_xtream_browse = QPushButton("Mi lista Xtream")
-        self.btn_xtream_browse.setToolTip("Explora tus canales reales de Xtream y crea banners con un clic")
-        self.btn_xtream_browse.clicked.connect(self._open_xtream_browser_dialog)
-        bar.addWidget(self.btn_xtream_browse)
-
-        btn_add = QPushButton("+ Agregar canal")
-        btn_add.setStyleSheet(
-            "QPushButton { background: #1D63D6; color: white; font-weight: bold; padding: 6px 14px; border-radius: 5px; }"
-            "QPushButton:hover { background: #2673F0; }"
-        )
-        btn_add.clicked.connect(self._open_new_channel_dialog)
-        bar.addWidget(btn_add)
-
-        btn_pub = QPushButton("Publicar a GitHub")
-        btn_pub.setStyleSheet("font-weight: bold; padding: 6px 12px;")
-        btn_pub.clicked.connect(self._git_push)
-        bar.addWidget(btn_pub)
-        right_lay.addLayout(bar)
-
-        # Live matcher tester strip
-        test_bar = QHBoxLayout()
-        test_bar.addWidget(QLabel("Probar match:"))
-        self.chan_test_input = QLineEdit()
-        self.chan_test_input.setPlaceholderText("Pega cualquier nombre IPTV, ej. ⚾ US: MLB Network FHD o MX | ESPN 2 [VIP]")
-        self.chan_test_input.textChanged.connect(self._update_channel_match_preview)
-        test_bar.addWidget(self.chan_test_input, 1)
-        self.chan_test_result = QLabel("Escribe un nombre para probar...")
-        self.chan_test_result.setStyleSheet("font-size: 12px; color: #888; padding-left: 6px;")
-        test_bar.addWidget(self.chan_test_result)
-        right_lay.addLayout(test_bar)
-
-        self.chan_status_label = QLabel("")
-        self.chan_status_label.setStyleSheet("font-size: 12px; color: #777;")
-        right_lay.addWidget(self.chan_status_label)
-
-        self.channels_table = QTableWidget(0, 6)
-        self.channels_table.setHorizontalHeaderLabels(
-            ["Banner (500x281)", "Nombre del canal", "Fila", "Aliases", "Xtream", "Acciones"]
-        )
-        self.channels_table.verticalHeader().setVisible(False)
-        self.channels_table.setEditTriggers(QTableWidget.NoEditTriggers)
-        self.channels_table.setSelectionMode(QTableWidget.NoSelection)
-        hdr = self.channels_table.horizontalHeader()
-        hdr.setSectionResizeMode(0, QHeaderView.Fixed)
-        self.channels_table.setColumnWidth(0, 108)
-        hdr.setSectionResizeMode(1, QHeaderView.Stretch)
-        hdr.setSectionResizeMode(2, QHeaderView.ResizeToContents)
-        hdr.setSectionResizeMode(3, QHeaderView.Stretch)
-        hdr.setSectionResizeMode(4, QHeaderView.ResizeToContents)
-        hdr.setSectionResizeMode(5, QHeaderView.Fixed)
-        self.channels_table.setColumnWidth(5, 150)
-        right_lay.addWidget(self.channels_table, 1)
-
-        splitter.addWidget(left_pane)
-        splitter.addWidget(right_pane)
-        splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 4)
-        root.addWidget(splitter, 1)
-        return w
-
-    def _selected_channel_row_title(self) -> str | None:
-        item = self.chan_rows_list.currentItem()
-        if item is None:
-            return None
-        val = item.data(Qt.UserRole)
-        return str(val) if val and val != "__ALL__" else None
-
-    def _selected_channel_row_id(self) -> str | None:
-        item = self.chan_rows_list.currentItem()
-        if item is None:
-            return None
-        rid = item.data(Qt.UserRole + 1)
-        return str(rid) if rid else None
-
-    def _update_channel_row_buttons(self):
-        has_row = self._selected_channel_row_id() is not None
-        for btn in (self.btn_edit_row, self.btn_row_up, self.btn_row_down, self.btn_delete_row):
-            btn.setEnabled(has_row)
-
-    def _on_channel_row_selected(self, _cur, _prev):
-        self._update_channel_row_buttons()
-        self._render_channels_table(refresh_sidebar=False)
-
-    def _refresh_channel_rows_sidebar(self, keep_selection: str | None = None):
-        data = ca.load_channels_artwork()
-        rows = data.get("rows") or []
-        all_channels = data.get("channels") or []
-
-        counts: dict[str, int] = {}
-        for ch in all_channels:
-            cat = str(ch.get("category") or "")
-            counts[cat] = counts.get(cat, 0) + 1
-
-        target_sel = keep_selection if keep_selection is not None else self._selected_channel_row_title()
-        self.chan_rows_list.blockSignals(True)
-        self.chan_rows_list.clear()
-
-        it_all = QListWidgetItem(f"Todas las filas  ({len(all_channels)})")
-        it_all.setData(Qt.UserRole, "__ALL__")
-        it_all.setData(Qt.UserRole + 1, None)
-        self.chan_rows_list.addItem(it_all)
-
-        # Order: Deportes rows first, then TV en vivo rows (preserving exact JSON order within each section)
-        ordered_rows = sorted(
-            rows,
-            key=lambda r: 0 if str(r.get("section") or "live_tv") == "sports" else 1,
-        )
-        sel_row_idx = 0
-        for idx, r in enumerate(ordered_rows, start=1):
-            rid = str(r.get("id") or "")
-            title = str(r.get("title") or "")
-            sec = str(r.get("section") or "live_tv")
-            icon = "🏆" if sec == "sports" else "📺"
-            cnt = counts.get(title, 0)
-            it = QListWidgetItem(f"{icon} {title}  ({cnt})")
-            it.setData(Qt.UserRole, title)
-            it.setData(Qt.UserRole + 1, rid)
-            self.chan_rows_list.addItem(it)
-            if target_sel and title.lower() == target_sel.lower():
-                sel_row_idx = idx
-
-        self.chan_rows_list.setCurrentRow(sel_row_idx)
-        self.chan_rows_list.blockSignals(False)
-        self._update_channel_row_buttons()
-
-    def _create_new_channel_row(self):
-        title, ok = QInputDialog.getText(self, "Nueva fila", "Nombre de la nueva fila (ej. Boxeo, Liga MX, Anime TV):")
-        if not ok or not title.strip():
-            return
-        sec_label, ok2 = QInputDialog.getItem(
-            self,
-            "Sección de la app",
-            f"¿En qué pantalla de Android TV va '{title.strip()}'?",
-            ["🏆 Deportes", "📺 TV en vivo"],
-            0,
-            False,
-        )
-        if not ok2:
-            return
-        section = "sports" if "Deportes" in sec_label else "live_tv"
-        row = ca.add_row(title.strip(), section=section)
-        self._refresh_channel_rows_sidebar(keep_selection=row["title"])
-        self._render_channels_table(refresh_sidebar=False)
-        self.log_box.append(f"[Canales] Creada fila '{row['title']}' en {sec_label}.")
-
-    def _edit_selected_channel_row(self):
-        rid = self._selected_channel_row_id()
-        if not rid:
-            return
-        rows = ca.get_rows()
-        current = next((r for r in rows if str(r.get("id") or "") == rid), None)
-        if not current:
-            return
-        old_title = str(current.get("title") or "")
-        old_sec = str(current.get("section") or "live_tv")
-
-        new_title, ok = QInputDialog.getText(
-            self,
-            "Editar fila",
-            "Nuevo nombre de la fila:",
-            text=old_title,
-        )
-        if not ok or not new_title.strip():
-            return
-        sec_choices = ["🏆 Deportes", "📺 TV en vivo"]
-        sec_idx = 0 if old_sec == "sports" else 1
-        sec_label, ok2 = QInputDialog.getItem(
-            self,
-            "Sección de la app",
-            f"¿En qué pantalla de Android TV va '{new_title.strip()}'?",
-            sec_choices,
-            sec_idx,
-            False,
-        )
-        if not ok2:
-            return
-        new_sec = "sports" if "Deportes" in sec_label else "live_tv"
-        try:
-            updated = ca.update_row(rid, new_title.strip(), section=new_sec)
-        except ValueError as e:
-            QMessageBox.warning(self, "No se pudo editar", str(e))
-            return
-        self._refresh_channel_rows_sidebar(keep_selection=updated["title"])
-        self._render_channels_table(refresh_sidebar=False)
-        self.log_box.append(f"[Canales] Fila editada: '{old_title}' → '{updated['title']}' ({sec_label}).")
-
-    def _move_selected_channel_row(self, delta: int):
-        rid = self._selected_channel_row_id()
-        title = self._selected_channel_row_title()
-        if not rid or not title:
-            return
-        if ca.move_row(rid, delta):
-            self._refresh_channel_rows_sidebar(keep_selection=title)
-            self._render_channels_table(refresh_sidebar=False)
-            dir_lbl = "arriba" if delta < 0 else "abajo"
-            self.log_box.append(f"[Canales] Movida fila '{title}' hacia {dir_lbl}.")
-
-    def _delete_selected_channel_row(self):
-        rid = self._selected_channel_row_id()
-        title = self._selected_channel_row_title()
-        if not rid or not title:
-            return
-        data = ca.load_channels_artwork()
-        in_row = [
-            ch for ch in (data.get("channels") or [])
-            if str(ch.get("rowId") or "").strip() == rid
-            or str(ch.get("category") or "").strip().lower() == title.lower()
-        ]
-        msg = f"¿Eliminar la fila '{title}'?"
-        if in_row:
-            msg += f"\n\nEsta fila tiene {len(in_row)} canal(es) asignado(s), que también se eliminarán de channels_artwork.json."
-        res = QMessageBox.question(self, "Borrar fila", msg, QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
-        if res != QMessageBox.Yes:
-            return
-        ca.delete_row(rid, delete_channels=True)
-        self._refresh_channel_rows_sidebar(keep_selection="__ALL__")
-        self._render_channels_table(refresh_sidebar=False)
-        self.log_box.append(f"[Canales] Eliminada fila '{title}' ({len(in_row)} canales).")
-
-    def _open_xtream_creds_dialog(self):
-        dlg = XtreamCredsDialog(self)
-        if dlg.exec() != QDialog.Accepted:
-            return
-        creds = ca.save_xtream_creds(dlg.host_input.text(), dlg.user_input.text(), dlg.pass_input.text())
-        if self.xtream_worker is not None and self.xtream_worker.isRunning():
-            return
-        self.btn_xtream_connect.setEnabled(False)
-        self.btn_xtream_connect.setText("Sincronizando...")
-        self.chan_status_label.setText("Descargando lista de canales en vivo de tu servidor Xtream (solo local en .cache/)...")
-        self.xtream_worker = XtreamSyncWorker(creds["host"], creds["username"], creds["password"])
-        self.xtream_worker.synced.connect(self._on_xtream_synced)
-        self.xtream_worker.failed.connect(self._on_xtream_sync_failed)
-        self.xtream_worker.start()
-
-    def _on_xtream_synced(self, channels: list):
-        self.btn_xtream_connect.setEnabled(True)
-        self.btn_xtream_connect.setText("Conectar Xtream")
-        self._xtream_channels, self._xtream_synced_at = ca.load_cached_xtream_channels()
-        self._render_channels_table(refresh_sidebar=False)
-        self.log_box.append(f"[Xtream local] Sincronizados {len(channels):,} canales en vivo en .cache/xtream_live_channels.json.")
-        QMessageBox.information(
-            self,
-            "Xtream sincronizado",
-            f"Se descargaron {len(channels):,} canales en vivo de tu proveedor (guardados solo en .cache/).\n"
-            "Ya puedes ver las señales reales en la columna 'Xtream' o explorar tu lista con 'Mi lista Xtream'.",
-        )
-
-    def _on_xtream_sync_failed(self, err: str):
-        self.btn_xtream_connect.setEnabled(True)
-        self.btn_xtream_connect.setText("Conectar Xtream")
-        self._render_channels_table(refresh_sidebar=False)
-        QMessageBox.critical(self, "Error Xtream", f"No se pudo conectar con Xtream Codes:\n{err}")
-
-    def _open_xtream_browser_dialog(self):
-        if not self._xtream_channels:
-            ans = QMessageBox.question(
-                self,
-                "Xtream no conectado",
-                "Aún no has sincronizado tu lista Xtream local.\n¿Quieres ingresar tus credenciales ahora?",
-            )
-            if ans == QMessageBox.Yes:
-                self._open_xtream_creds_dialog()
-            return
-        dlg = XtreamBrowserDialog(
-            self,
-            xtream_channels=self._xtream_channels,
-            on_create_banner=self._create_banner_from_xtream_name,
-        )
-        dlg.exec()
-        self._render_channels_table(refresh_sidebar=True)
-
-    def _create_banner_from_xtream_name(self, raw_name: str):
-        suggested = ca.suggest_clean_channel_name(raw_name)
-        default_row = self._selected_channel_row_title()
-        dlg = ChannelArtworkDialog(self, default_category=default_row, default_name=suggested)
-        if dlg.exec() == QDialog.Accepted:
-            aliases = [a.strip() for a in dlg.aliases_input.text().split(",") if a.strip()]
-            entry = ca.add_or_update_channel(
-                channel_id=None,
-                name=dlg.name_input.text(),
-                category=dlg.category_combo.currentText(),
-                aliases=aliases,
-                banner=dlg.banner_input.text(),
-            )
-            self._render_channels_table(refresh_sidebar=True)
-            self._refresh_stats()
-            self.log_box.append(f"[Canales] Agregado '{entry['name']}' desde Xtream ('{raw_name}').")
-
-    def _update_channel_match_preview(self):
-        raw = self.chan_test_input.text().strip()
-        if not raw:
-            self.chan_test_result.setText("Escribe un nombre para probar...")
-            self.chan_test_result.setStyleSheet("font-size: 12px; color: #888; padding-left: 6px;")
-            return
-        norm = ca.normalize_channel_name(raw)
-        matched = ca.match_channel_name(raw)
-        if matched:
-            self.chan_test_result.setText(f"✅ Match: {matched['name']} ({matched.get('category', '')})  [norm: '{norm}']")
-            self.chan_test_result.setStyleSheet("font-size: 12px; color: #2DA44E; font-weight: bold; padding-left: 6px;")
-        else:
-            self.chan_test_result.setText(f"⚪ Sin match  [norm: '{norm}']")
-            self.chan_test_result.setStyleSheet("font-size: 12px; color: #B85D00; padding-left: 6px;")
-
-    def _render_channels_table(self, refresh_sidebar: bool = True):
-        if refresh_sidebar:
-            self._refresh_channel_rows_sidebar()
-        data = ca.load_channels_artwork()
-        all_channels = data.get("channels") or []
-        q = self.chan_search_input.text().strip().lower()
-        row_filt = self._selected_channel_row_title()
-
-        provider_matches = (
-            ca.compute_provider_matches(all_channels, self._xtream_channels)
-            if self._xtream_channels and all_channels
-            else {}
-        )
-
-        shown = []
-        for ch in all_channels:
-            if row_filt and str(ch.get("category") or "").lower() != row_filt.lower():
-                continue
-            if q:
-                hay = " ".join([
-                    str(ch.get("name") or ""),
-                    str(ch.get("category") or ""),
-                    str(ch.get("id") or ""),
-                    " ".join(ch.get("aliases") or []),
-                ]).lower()
-                if q not in hay:
-                    continue
-            shown.append(ch)
-
-        scope_label = f"en '{row_filt}'" if row_filt else "en todas las filas"
-        xtream_info = (
-            f"  •  Xtream local: {len(self._xtream_channels):,} canales"
-            if self._xtream_channels
-            else "  •  Xtream local: sin conectar"
-        )
-        self.chan_status_label.setText(
-            f"Mostrando {len(shown)} canal" + ("es" if len(shown) != 1 else "") + f" {scope_label}  •  Total: {len(all_channels)}{xtream_info}"
-        )
-        self.channels_table.setRowCount(len(shown))
-        for r, ch in enumerate(shown):
-            self.channels_table.setRowHeight(r, 62)
-            self.channels_table.setCellWidget(r, 0, self._make_banner_cell(str(ch.get("banner") or "")))
-            self.channels_table.setItem(r, 1, QTableWidgetItem(f"{ch.get('name', '')}\n{ch.get('id', '')}"))
-            self.channels_table.setItem(r, 2, QTableWidgetItem(str(ch.get("category") or "Deportes 24/7")))
-            aliases_str = ", ".join(ch.get("aliases") or []) or "—"
-            self.channels_table.setItem(r, 3, QTableWidgetItem(aliases_str))
-
-            cid = str(ch.get("id") or "")
-            if self._xtream_channels:
-                hits = provider_matches.get(cid) or []
-                xt_item = QTableWidgetItem(f"✅ {len(hits)} señal" + ("es" if len(hits) != 1 else "") if hits else "0 señales")
-                if hits:
-                    preview_lines = hits[:15]
-                    if len(hits) > 15:
-                        preview_lines.append(f"... y {len(hits) - 15} más")
-                    xt_item.setToolTip("\n".join(preview_lines))
-            else:
-                xt_item = QTableWidgetItem("—")
-            self.channels_table.setItem(r, 4, xt_item)
-
-            act_wrap = QWidget()
-            al = QHBoxLayout(act_wrap)
-            al.setContentsMargins(6, 12, 6, 12)
-            al.setSpacing(6)
-
-            btn_edit = QPushButton("Editar")
-            btn_edit.clicked.connect(lambda _c=False, entry=ch: self._open_edit_channel_dialog(entry))
-            al.addWidget(btn_edit)
-
-            btn_del = QPushButton("Borrar")
-            btn_del.setStyleSheet("QPushButton { background: #9E2A2B; color: white; border-radius: 4px; padding: 4px 8px; }")
-            btn_del.clicked.connect(
-                lambda _c=False, cid=cid, n=str(ch.get("name") or ""): self._delete_channel_entry(cid, n)
-            )
-            al.addWidget(btn_del)
-            self.channels_table.setCellWidget(r, 5, act_wrap)
-        self._update_channel_match_preview()
-
-    def _open_new_channel_dialog(self):
-        default_row = self._selected_channel_row_title()
-        dlg = ChannelArtworkDialog(self, default_category=default_row)
-        if dlg.exec() == QDialog.Accepted:
-            aliases = [a.strip() for a in dlg.aliases_input.text().split(",") if a.strip()]
-            entry = ca.add_or_update_channel(
-                channel_id=None,
-                name=dlg.name_input.text(),
-                category=dlg.category_combo.currentText(),
-                aliases=aliases,
-                banner=dlg.banner_input.text(),
-            )
-            self._render_channels_table(refresh_sidebar=True)
-            self._refresh_stats()
-            self.log_box.append(f"[Canales] Agregado '{entry['name']}' en fila '{entry['category']}'.")
-
-    def _open_edit_channel_dialog(self, entry: dict):
-        dlg = ChannelArtworkDialog(self, channel=entry)
-        if dlg.exec() == QDialog.Accepted:
-            aliases = [a.strip() for a in dlg.aliases_input.text().split(",") if a.strip()]
-            updated = ca.add_or_update_channel(
-                channel_id=str(entry.get("id") or ""),
-                name=dlg.name_input.text(),
-                category=dlg.category_combo.currentText(),
-                aliases=aliases,
-                banner=dlg.banner_input.text(),
-            )
-            self._render_channels_table(refresh_sidebar=True)
-            self._refresh_stats()
-            self.log_box.append(f"[Canales] Actualizado '{updated['name']}' en fila '{updated['category']}'.")
-
-    def _delete_channel_entry(self, channel_id: str, name: str):
-        ans = QMessageBox.question(self, "Eliminar canal", f"¿Eliminar el banner de '{name}'?")
-        if ans != QMessageBox.Yes:
-            return
-        ca.delete_channel(channel_id)
-        self._render_channels_table(refresh_sidebar=True)
-        self._refresh_stats()
-        self.log_box.append(f"[Canales] Eliminado '{name}'.")
 
     # --- Tab 4: Eventos de hoy (Deportes) ---
     def _build_sports_tab(self) -> QWidget:
@@ -1730,7 +1261,7 @@ class CatalogManagerWindow(QMainWindow):
         self.cb_kids_home.setChecked(True)
         self.cb_kids_cats = QCheckBox("Kids: Categorías (17 géneros)")
         self.cb_kids_cats.setChecked(True)
-        self.cb_movies_series = QCheckBox("Películas + Series Plataformas (MX)")
+        self.cb_movies_series = QCheckBox("Películas + Series + Filtros TMDB")
         self.cb_movies_series.setChecked(True)
         for cb in (self.cb_home, self.cb_norm_cats, self.cb_kids_home, self.cb_kids_cats, self.cb_movies_series):
             checks.addWidget(cb)
@@ -2057,11 +1588,10 @@ class CatalogManagerWindow(QMainWindow):
         r2_count = br2.count_uploaded_images(self.conn)
         paused_count = len(pt.load_paused_entries())
         sports_ov_count = se.count_active_overrides()
-        channels_count = ca.count_channels()
         self.stats_label.setText(
             f"Caché SQLite: {cached_titles:,} títulos  |  {ratings_count:,} ratings RT/IMDb  |  "
             f"{row_count} filas  |  {r2_count:,} imágenes en R2  |  {paused_count} Stand-by  |  "
-            f"{sports_ov_count} Deportes  |  {channels_count} Canales  |  Repo: {REPO_ROOT}"
+            f"{sports_ov_count} Deportes  |  Repo: {REPO_ROOT}"
         )
 
     def _start_scrape(self):
@@ -2234,6 +1764,561 @@ class CatalogManagerWindow(QMainWindow):
         except Exception as e:
             QMessageBox.critical(self, "Error en Git", str(e))
 
+    # --- Tab 2: Películas / Series / Filtros TMDB (normal/tabs_config.json) ---
+    def _load_tabs_cfg(self) -> dict:
+        if not TABS_CONFIG_PATH.exists():
+            return {"movies": [], "series": [], "movies_us": [], "series_us": [], "tmdbFilters": {"movies": [], "series": []}}
+        try:
+            return json.loads(TABS_CONFIG_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {"movies": [], "series": [], "movies_us": [], "series_us": [], "tmdbFilters": {"movies": [], "series": []}}
+
+    def _save_tabs_cfg(self, data: dict) -> None:
+        TABS_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TABS_CONFIG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def _build_tabs_config_tab(self) -> QWidget:
+        w = QWidget()
+        root = QVBoxLayout(w)
+
+        info = QLabel(
+            "Edita las filas de Películas, Series y cada plataforma de 'Filtros TMDB' con el mismo sistema de Fijas + Pool rotativo que Inicio. "
+            "Marca las filas principales como 📌 Fija (siempre arriba) y agrega un banco de listas como 🎲 Pool (TMDB, MDBList, Trakt o GitHub Raw) "
+            "para que la app elija y rote automáticamente cada N horas. Todo se guarda en normal/tabs_config.json."
+        )
+        info.setWordWrap(True)
+        info.setStyleSheet("color: #888; padding: 2px 0 6px 0;")
+        root.addWidget(info)
+
+        splitter = QSplitter(Qt.Horizontal)
+
+        # Left pane: Tabs + TMDB Filter platforms
+        left_pane = QWidget()
+        left_lay = QVBoxLayout(left_pane)
+        left_lay.setContentsMargins(0, 0, 6, 0)
+
+        lbl_sec = QLabel("Pestañas y Plataformas")
+        lbl_sec.setStyleSheet("font-weight: bold; font-size: 13px;")
+        left_lay.addWidget(lbl_sec)
+
+        self.tabs_cfg_list = QListWidget()
+        self.tabs_cfg_list.setMinimumWidth(240)
+        self.tabs_cfg_list.setMaximumWidth(295)
+        self.tabs_cfg_list.currentItemChanged.connect(self._on_tabs_cfg_section_selected)
+        left_lay.addWidget(self.tabs_cfg_list, 1)
+
+        plat_btns = QHBoxLayout()
+        btn_add_plat = QPushButton("+ Plataforma")
+        btn_add_plat.clicked.connect(self._add_tmdb_filter_platform)
+        plat_btns.addWidget(btn_add_plat)
+
+        self.btn_rename_plat = QPushButton("Renombrar")
+        self.btn_rename_plat.clicked.connect(self._rename_tmdb_filter_platform)
+        plat_btns.addWidget(self.btn_rename_plat)
+
+        self.btn_delete_plat = QPushButton("Borrar")
+        self.btn_delete_plat.clicked.connect(self._delete_tmdb_filter_platform)
+        plat_btns.addWidget(self.btn_delete_plat)
+        left_lay.addLayout(plat_btns)
+
+        # Right pane: Actions + Pool settings + Rows table
+        right_pane = QWidget()
+        right_lay = QVBoxLayout(right_pane)
+        right_lay.setContentsMargins(6, 0, 0, 0)
+
+        bar = QHBoxLayout()
+        btn_add_row = QPushButton("+ Agregar fila")
+        btn_add_row.setStyleSheet(
+            "QPushButton { background: #1D63D6; color: white; font-weight: bold; padding: 6px 14px; border-radius: 5px; }"
+            "QPushButton:hover { background: #2673F0; }"
+        )
+        btn_add_row.clicked.connect(self._add_tabs_cfg_row)
+        bar.addWidget(btn_add_row)
+
+        btn_raw_json = QPushButton("Editar JSON")
+        btn_raw_json.clicked.connect(self._edit_tabs_cfg_raw_json)
+        bar.addWidget(btn_raw_json)
+
+        bar.addStretch(1)
+
+        self.btn_build_tabs = QPushButton("Generar filas ahora (sin R2)")
+        self.btn_build_tabs.setToolTip("Genera los JSON de Películas, Series y Filtros TMDB sin subir imágenes a R2")
+        self.btn_build_tabs.setStyleSheet(
+            "QPushButton { background: #1E7E34; color: white; font-weight: bold; padding: 6px 14px; border-radius: 5px; }"
+            "QPushButton:hover { background: #239B3E; }"
+        )
+        self.btn_build_tabs.clicked.connect(self._run_tabs_build)
+        bar.addWidget(self.btn_build_tabs)
+
+        btn_pub = QPushButton("Publicar a GitHub")
+        btn_pub.setStyleSheet("font-weight: bold; padding: 6px 12px;")
+        btn_pub.clicked.connect(self._git_push)
+        bar.addWidget(btn_pub)
+        right_lay.addLayout(bar)
+
+        # Pool settings bar
+        pool_bar = QHBoxLayout()
+        pool_bar.addWidget(QLabel("🎲 Pool rotativo de esta sección:  Mostrar"))
+        self.tabs_pool_slots_spin = QSpinBox()
+        self.tabs_pool_slots_spin.setRange(1, 50)
+        self.tabs_pool_slots_spin.setValue(6)
+        self.tabs_pool_slots_spin.valueChanged.connect(self._on_tabs_pool_settings_changed)
+        pool_bar.addWidget(self.tabs_pool_slots_spin)
+        pool_bar.addWidget(QLabel("filas del banco cada"))
+        self.tabs_pool_hours_spin = QSpinBox()
+        self.tabs_pool_hours_spin.setRange(1, 168)
+        self.tabs_pool_hours_spin.setSuffix(" h")
+        self.tabs_pool_hours_spin.setValue(24)
+        self.tabs_pool_hours_spin.valueChanged.connect(self._on_tabs_pool_settings_changed)
+        pool_bar.addWidget(self.tabs_pool_hours_spin)
+        pool_bar.addStretch(1)
+        right_lay.addLayout(pool_bar)
+
+        self.tabs_cfg_status = QLabel("")
+        self.tabs_cfg_status.setStyleSheet("font-size: 12px; color: #777;")
+        right_lay.addWidget(self.tabs_cfg_status)
+
+        self.tabs_cfg_table = QTableWidget(0, 6)
+        self.tabs_cfg_table.setHorizontalHeaderLabels(
+            ["Título (ES / EN)", "Modo", "Fuente", "Parámetros / URL", "Límite", "Acciones"]
+        )
+        self.tabs_cfg_table.verticalHeader().setVisible(False)
+        self.tabs_cfg_table.setEditTriggers(QTableWidget.NoEditTriggers)
+        self.tabs_cfg_table.setSelectionMode(QTableWidget.NoSelection)
+        hdr = self.tabs_cfg_table.horizontalHeader()
+        hdr.setSectionResizeMode(0, QHeaderView.Stretch)
+        hdr.setSectionResizeMode(1, QHeaderView.Fixed)
+        self.tabs_cfg_table.setColumnWidth(1, 96)
+        hdr.setSectionResizeMode(2, QHeaderView.ResizeToContents)
+        hdr.setSectionResizeMode(3, QHeaderView.Stretch)
+        hdr.setSectionResizeMode(4, QHeaderView.ResizeToContents)
+        hdr.setSectionResizeMode(5, QHeaderView.Fixed)
+        self.tabs_cfg_table.setColumnWidth(5, 200)
+        right_lay.addWidget(self.tabs_cfg_table, 1)
+
+        splitter.addWidget(left_pane)
+        splitter.addWidget(right_pane)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 4)
+        root.addWidget(splitter, 1)
+        return w
+
+    def _selected_tabs_cfg_key(self) -> tuple[str, str, str | None] | None:
+        item = self.tabs_cfg_list.currentItem()
+        if item is None:
+            return None
+        val = item.data(Qt.UserRole)
+        return val if isinstance(val, tuple) else None
+
+    def _get_section_meta(self, data: dict, key: tuple[str, str, str | None]) -> tuple[list[dict], int, int]:
+        scope, kind, slug = key
+        if scope == "tab":
+            return bms._unpack_section_cfg(data.get(kind))
+        hubs = (data.get("tmdbFilters") or {}).get(kind) or []
+        for hub in hubs:
+            if str(hub.get("slug") or "") == slug:
+                return bms._unpack_section_cfg(hub)
+        return [], 6, 24
+
+    def _set_section_meta(
+        self,
+        data: dict,
+        key: tuple[str, str, str | None],
+        rows: list[dict],
+        pool_slots: int | None = None,
+        pool_hours: int | None = None,
+    ) -> None:
+        scope, kind, slug = key
+        if scope == "tab":
+            _, cur_slots, cur_hours = bms._unpack_section_cfg(data.get(kind))
+            slots = cur_slots if pool_slots is None else pool_slots
+            hours = cur_hours if pool_hours is None else pool_hours
+            has_pool = any(str(r.get("placement") or "fixed").lower() == "pool" for r in rows)
+            if has_pool or isinstance(data.get(kind), dict):
+                data[kind] = {"poolSlots": slots, "poolPeriodHours": hours, "rows": rows}
+            else:
+                data[kind] = rows
+            return
+        hubs = data.setdefault("tmdbFilters", {}).setdefault(kind, [])
+        for hub in hubs:
+            if str(hub.get("slug") or "") == slug:
+                hub["rows"] = rows
+                if pool_slots is not None:
+                    hub["poolSlots"] = pool_slots
+                elif "poolSlots" not in hub:
+                    hub["poolSlots"] = 6
+                if pool_hours is not None:
+                    hub["poolPeriodHours"] = pool_hours
+                elif "poolPeriodHours" not in hub:
+                    hub["poolPeriodHours"] = 24
+                return
+
+    def _on_tabs_pool_settings_changed(self):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        self._set_section_meta(
+            data,
+            key,
+            rows,
+            pool_slots=self.tabs_pool_slots_spin.value(),
+            pool_hours=self.tabs_pool_hours_spin.value(),
+        )
+        self._save_tabs_cfg(data)
+        self._update_tabs_cfg_status_text(key, rows, self.tabs_pool_slots_spin.value(), self.tabs_pool_hours_spin.value())
+
+    def _update_tabs_cfg_status_text(self, key: tuple[str, str, str | None], rows: list[dict], pool_slots: int, pool_hours: int):
+        scope, kind, slug = key
+        fixed_cnt = sum(1 for r in rows if str(r.get("placement") or "fixed").lower() != "pool")
+        pool_cnt = len(rows) - fixed_cnt
+        scope_txt = f"Pestaña '{kind}'" if scope == "tab" else f"Filtro TMDB ({'Películas' if kind == 'movies' else 'Series'}) → {slug}"
+        if pool_cnt > 0:
+            shown_pool = min(pool_slots, pool_cnt)
+            detail = f"{fixed_cnt} fija(s) + {pool_cnt} en banco Pool (muestra {shown_pool} c/{pool_hours}h)"
+        else:
+            detail = f"{fixed_cnt} fija(s)  •  0 en Pool (cambia filas a 🎲 Pool para activar rotación)"
+        self.tabs_cfg_status.setText(f"{scope_txt}  •  {detail}")
+
+    def _refresh_tabs_cfg_sidebar(self, keep_key: tuple[str, str, str | None] | None = None):
+        data = self._load_tabs_cfg()
+        target = keep_key if keep_key is not None else self._selected_tabs_cfg_key()
+        self.tabs_cfg_list.blockSignals(True)
+        self.tabs_cfg_list.clear()
+
+        def _cnt(cfg) -> int:
+            r, _, _ = bms._unpack_section_cfg(cfg)
+            return len(r)
+
+        entries: list[tuple[str, tuple[str, str, str | None]]] = [
+            (f"🎬 Pestaña Películas (MX)  ({_cnt(data.get('movies'))})", ("tab", "movies", None)),
+            (f"📺 Pestaña Series (MX)  ({_cnt(data.get('series'))})", ("tab", "series", None)),
+            (f"🇺🇸 Películas (US)  ({_cnt(data.get('movies_us'))})", ("tab", "movies_us", None)),
+            (f"🇺🇸 Series (US)  ({_cnt(data.get('series_us'))})", ("tab", "series_us", None)),
+        ]
+        tf = data.get("tmdbFilters") or {}
+        for hub in tf.get("movies") or []:
+            slug = str(hub.get("slug") or "")
+            title = str(hub.get("title") or slug)
+            entries.append((f"🎬 Filtro: {title}  ({len(hub.get('rows') or [])})", ("filter", "movies", slug)))
+        for hub in tf.get("series") or []:
+            slug = str(hub.get("slug") or "")
+            title = str(hub.get("title") or slug)
+            entries.append((f"📺 Filtro: {title}  ({len(hub.get('rows') or [])})", ("filter", "series", slug)))
+
+        sel_idx = 0
+        for idx, (label, key) in enumerate(entries):
+            it = QListWidgetItem(label)
+            it.setData(Qt.UserRole, key)
+            self.tabs_cfg_list.addItem(it)
+            if target == key:
+                sel_idx = idx
+
+        if entries:
+            self.tabs_cfg_list.setCurrentRow(sel_idx)
+        self.tabs_cfg_list.blockSignals(False)
+        self._render_tabs_cfg_table()
+
+    def _on_tabs_cfg_section_selected(self, _cur, _prev):
+        self._render_tabs_cfg_table()
+
+    def _render_tabs_cfg_table(self):
+        key = self._selected_tabs_cfg_key()
+        is_filter = bool(key and key[0] == "filter")
+        self.btn_rename_plat.setEnabled(is_filter)
+        self.btn_delete_plat.setEnabled(is_filter)
+        if not key:
+            self.tabs_cfg_table.setRowCount(0)
+            return
+
+        data = self._load_tabs_cfg()
+        rows, pool_slots, pool_hours = self._get_section_meta(data, key)
+
+        self.tabs_pool_slots_spin.blockSignals(True)
+        self.tabs_pool_hours_spin.blockSignals(True)
+        self.tabs_pool_slots_spin.setValue(max(1, pool_slots))
+        self.tabs_pool_hours_spin.setValue(max(1, pool_hours))
+        self.tabs_pool_slots_spin.blockSignals(False)
+        self.tabs_pool_hours_spin.blockSignals(False)
+        self._update_tabs_cfg_status_text(key, rows, pool_slots, pool_hours)
+
+        src_labels = {
+            "tmdb": "TMDB",
+            "mdblist": "MDBList",
+            "trakt": "Trakt",
+            "githubraw": "GitHub Raw",
+            "existingrow": "Fila existente",
+        }
+        self.tabs_cfg_table.setRowCount(len(rows))
+        for idx, r in enumerate(rows):
+            self.tabs_cfg_table.setRowHeight(idx, 56)
+            t_es = str(r.get("title") or "")
+            t_en = str(r.get("titleEn") or "")
+            rid = str(r.get("id") or "")
+            title_cell = f"{t_es}\n{t_en}  •  {rid}" if t_en and t_en != t_es else f"{t_es}\n{rid}"
+            self.tabs_cfg_table.setItem(idx, 0, QTableWidgetItem(title_cell))
+
+            is_pool = str(r.get("placement") or "fixed").lower() == "pool"
+            btn_mode = QPushButton("🎲 Pool" if is_pool else "📌 Fija")
+            btn_mode.setToolTip("Clic para alternar entre Fila Fija (siempre arriba) y Pool (banco rotativo)")
+            if is_pool:
+                btn_mode.setStyleSheet("QPushButton { background: #2D5A27; color: white; font-weight: bold; border-radius: 4px; padding: 4px 6px; }")
+            else:
+                btn_mode.setStyleSheet("QPushButton { background: #3A3D45; color: white; font-weight: bold; border-radius: 4px; padding: 4px 6px; }")
+            btn_mode.clicked.connect(lambda _c=False, i=idx: self._toggle_tabs_cfg_row_placement(i))
+            mode_wrap = QWidget()
+            ml = QHBoxLayout(mode_wrap)
+            ml.setContentsMargins(6, 10, 6, 10)
+            ml.addWidget(btn_mode)
+            self.tabs_cfg_table.setCellWidget(idx, 1, mode_wrap)
+
+            src_raw = str(r.get("source") or "tmdb").lower()
+            src_lbl = src_labels.get(src_raw, src_raw)
+            if r.get("style") == "top10":
+                src_lbl += " (Top 10)"
+            self.tabs_cfg_table.setItem(idx, 2, QTableWidgetItem(src_lbl))
+
+            if src_raw in ("mdblist", "trakt", "githubraw"):
+                param_txt = str(r.get("url") or "(sin URL)")
+            elif src_raw == "existingrow":
+                param_txt = f"Reutiliza rows/{bms._slugify(rid)}.json"
+            elif r.get("endpoint"):
+                param_txt = f"endpoint: {r.get('endpoint')}"
+            else:
+                parts = []
+                if r.get("providerIds"):
+                    parts.append(f"provider={r['providerIds']} ({r.get('watchRegion', 'MX')})")
+                if r.get("genres"):
+                    parts.append(f"genres={r['genres']}")
+                if r.get("sortBy"):
+                    parts.append(str(r["sortBy"]))
+                if r.get("recentDays"):
+                    parts.append(f"{r['recentDays']}d")
+                if r.get("minVotes"):
+                    parts.append(f"votos≥{r['minVotes']}")
+                param_txt = "  •  ".join(parts) or "TMDB Discover"
+            self.tabs_cfg_table.setItem(idx, 3, QTableWidgetItem(param_txt))
+            self.tabs_cfg_table.setItem(idx, 4, QTableWidgetItem(str(r.get("limit") or 40)))
+
+            act_wrap = QWidget()
+            al = QHBoxLayout(act_wrap)
+            al.setContentsMargins(4, 10, 4, 10)
+            al.setSpacing(4)
+
+            btn_up = QPushButton("▲")
+            btn_up.setFixedWidth(28)
+            btn_up.setEnabled(idx > 0)
+            btn_up.clicked.connect(lambda _c=False, i=idx: self._move_tabs_cfg_row(i, -1))
+            al.addWidget(btn_up)
+
+            btn_dn = QPushButton("▼")
+            btn_dn.setFixedWidth(28)
+            btn_dn.setEnabled(idx < len(rows) - 1)
+            btn_dn.clicked.connect(lambda _c=False, i=idx: self._move_tabs_cfg_row(i, 1))
+            al.addWidget(btn_dn)
+
+            btn_edit = QPushButton("Editar")
+            btn_edit.setFixedWidth(56)
+            btn_edit.clicked.connect(lambda _c=False, i=idx: self._edit_tabs_cfg_row(i))
+            al.addWidget(btn_edit)
+
+            btn_del = QPushButton("Borrar")
+            btn_del.setFixedWidth(56)
+            btn_del.setStyleSheet("QPushButton { background: #9E2A2B; color: white; border-radius: 4px; padding: 4px 6px; }")
+            btn_del.clicked.connect(lambda _c=False, i=idx: self._delete_tabs_cfg_row(i))
+            al.addWidget(btn_del)
+
+            self.tabs_cfg_table.setCellWidget(idx, 5, act_wrap)
+
+    def _toggle_tabs_cfg_row_placement(self, row_idx: int):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        if not (0 <= row_idx < len(rows)):
+            return
+        cur = str(rows[row_idx].get("placement") or "fixed").lower()
+        new_p = "fixed" if cur == "pool" else "pool"
+        rows[row_idx]["placement"] = new_p
+        if new_p == "pool" and not rows[row_idx].get("itemRotation"):
+            rows[row_idx]["itemRotation"] = "daily"
+        self._set_section_meta(data, key, rows)
+        self._save_tabs_cfg(data)
+        self._render_tabs_cfg_table()
+
+    def _add_tabs_cfg_row(self):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        scope, kind, _slug = key
+        default_media = "tv" if "series" in kind else "movie"
+        default_region = "US" if kind.endswith("_us") else "MX"
+        default_prov = ""
+        for existing in rows:
+            if existing.get("providerIds"):
+                default_prov = str(existing["providerIds"])
+                default_region = str(existing.get("watchRegion") or default_region)
+                break
+        fixed_cnt = sum(1 for r in rows if str(r.get("placement") or "fixed").lower() != "pool")
+        default_place = "pool" if (scope == "filter" and fixed_cnt >= 2) else "fixed"
+        dlg = TabsConfigRowDialog(
+            self,
+            default_media_type=default_media,
+            default_provider_ids=default_prov,
+            default_region=default_region,
+            default_placement=default_place,
+        )
+        if dlg.exec() != QDialog.Accepted:
+            return
+        rows.append(dlg.build_row_dict())
+        self._set_section_meta(data, key, rows)
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=key)
+
+    def _edit_tabs_cfg_row(self, row_idx: int):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        if not (0 <= row_idx < len(rows)):
+            return
+        dlg = TabsConfigRowDialog(self, row=rows[row_idx])
+        if dlg.exec() != QDialog.Accepted:
+            return
+        rows[row_idx] = dlg.build_row_dict()
+        self._set_section_meta(data, key, rows)
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=key)
+
+    def _move_tabs_cfg_row(self, row_idx: int, delta: int):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        new_idx = row_idx + delta
+        if not (0 <= row_idx < len(rows) and 0 <= new_idx < len(rows)):
+            return
+        rows[row_idx], rows[new_idx] = rows[new_idx], rows[row_idx]
+        self._set_section_meta(data, key, rows)
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=key)
+
+    def _delete_tabs_cfg_row(self, row_idx: int):
+        key = self._selected_tabs_cfg_key()
+        if not key:
+            return
+        data = self._load_tabs_cfg()
+        rows, _, _ = self._get_section_meta(data, key)
+        if not (0 <= row_idx < len(rows)):
+            return
+        title = rows[row_idx].get("title") or rows[row_idx].get("id")
+        if QMessageBox.question(self, "Borrar fila", f"¿Eliminar la fila '{title}'?") != QMessageBox.Yes:
+            return
+        rows.pop(row_idx)
+        self._set_section_meta(data, key, rows)
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=key)
+
+    def _add_tmdb_filter_platform(self):
+        kind_lbl, ok = QInputDialog.getItem(self, "Nueva plataforma", "¿Para qué pestaña es este filtro?", ["🎬 Películas", "📺 Series"], 0, False)
+        if not ok:
+            return
+        kind = "series" if "Series" in kind_lbl else "movies"
+        title, ok2 = QInputDialog.getText(self, "Nombre de plataforma", "Ej. Crunchyroll, Hulu, MUBI, Starz:")
+        if not ok2 or not title.strip():
+            return
+        clean_title = title.strip()
+        slug = bms._slugify(clean_title)
+        data = self._load_tabs_cfg()
+        hubs = data.setdefault("tmdbFilters", {}).setdefault(kind, [])
+        if any(str(h.get("slug") or "") == slug for h in hubs):
+            QMessageBox.warning(self, "Duplicada", f"Ya existe una plataforma con slug '{slug}'.")
+            return
+        hubs.append({
+            "id": f"tmdb-{kind}-{slug}",
+            "slug": slug,
+            "title": clean_title,
+            "titleEn": clean_title,
+            "poolSlots": 6,
+            "poolPeriodHours": 24,
+            "rows": [],
+        })
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=("filter", kind, slug))
+
+    def _rename_tmdb_filter_platform(self):
+        key = self._selected_tabs_cfg_key()
+        if not key or key[0] != "filter":
+            return
+        _scope, kind, slug = key
+        data = self._load_tabs_cfg()
+        hubs = (data.get("tmdbFilters") or {}).get(kind) or []
+        hub = next((h for h in hubs if str(h.get("slug") or "") == slug), None)
+        if not hub:
+            return
+        new_title, ok = QInputDialog.getText(self, "Renombrar plataforma", "Nuevo nombre:", text=str(hub.get("title") or ""))
+        if not ok or not new_title.strip():
+            return
+        hub["title"] = new_title.strip()
+        hub["titleEn"] = new_title.strip()
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=key)
+
+    def _delete_tmdb_filter_platform(self):
+        key = self._selected_tabs_cfg_key()
+        if not key or key[0] != "filter":
+            return
+        _scope, kind, slug = key
+        data = self._load_tabs_cfg()
+        hubs = (data.get("tmdbFilters") or {}).get(kind) or []
+        hub = next((h for h in hubs if str(h.get("slug") or "") == slug), None)
+        if not hub:
+            return
+        if QMessageBox.question(self, "Borrar plataforma", f"¿Eliminar la plataforma '{hub.get('title')}' y sus filas?") != QMessageBox.Yes:
+            return
+        data["tmdbFilters"][kind] = [h for h in hubs if str(h.get("slug") or "") != slug]
+        self._save_tabs_cfg(data)
+        self._refresh_tabs_cfg_sidebar(keep_key=("tab", kind, None))
+
+    def _edit_tabs_cfg_raw_json(self):
+        raw = TABS_CONFIG_PATH.read_text(encoding="utf-8") if TABS_CONFIG_PATH.exists() else "{}"
+        dlg = RawJsonEditorDialog(self, initial_text=raw)
+        if dlg.exec() == QDialog.Accepted and dlg.parsed_data is not None:
+            self._save_tabs_cfg(dlg.parsed_data)
+            self._refresh_tabs_cfg_sidebar()
+
+    def _run_tabs_build(self):
+        if self.tabs_build_worker is not None and self.tabs_build_worker.isRunning():
+            return
+        self.btn_build_tabs.setEnabled(False)
+        self.btn_build_tabs.setText("Generando...")
+        self.tabs_cfg_status.setText("Generando Películas, Series y Filtros TMDB (sin subir a R2)... revisa el log en Tab 1.")
+        self.log_box.append("==> [Filtros TMDB] Ejecutando build_movies_and_series.py desde normal/tabs_config.json...")
+        self.tabs_build_worker = TabsBuildWorker(
+            tmdb_key=self.tmdb_input.text().strip(),
+            mdblist_key=self.mdblist_input.text().strip(),
+        )
+        self.tabs_build_worker.log.connect(self.log_box.append)
+        self.tabs_build_worker.finished_ok.connect(self._on_tabs_build_done)
+        self.tabs_build_worker.start()
+
+    def _on_tabs_build_done(self, ok: bool, msg: str):
+        self.btn_build_tabs.setEnabled(True)
+        self.btn_build_tabs.setText("Generar filas ahora (sin R2)")
+        self.log_box.append(f"\n{msg}")
+        self._refresh_stats()
+        self._load_titles_table()
+        self._render_tabs_cfg_table()
+        if ok:
+            QMessageBox.information(self, "Listo", msg)
+        else:
+            QMessageBox.critical(self, "Error", msg)
 
 def main():
     app = QApplication(sys.argv)

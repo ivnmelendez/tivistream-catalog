@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "id": "uplus-movies-trending",
+      "file": "rows/uplus-movies-trending.json",
+      "title": "Top 10 en Universal+",
+      "titleEn": "Top 10 on Universal+",
+      "limit": 40,
+      "poolSize": 74,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-universal-plus",
+      "file": "rows/movies-universal-plus.json",
+      "title": "Estrenos recientes en Universal+",
+      "titleEn": "New Releases on Universal+",
+      "limit": 40,
+      "poolSize": 36,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "uplus-movies-top-rated",
+        "file": "rows/uplus-movies-top-rated.json",
+        "title": "Mejor calificadas en Universal+",
+        "titleEn": "Top Rated on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-action",
+        "file": "rows/uplus-movies-action.json",
+        "title": "Acción y aventura en Universal+",
+        "titleEn": "Action & Adventure on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-thriller",
+        "file": "rows/uplus-movies-thriller.json",
+        "title": "Suspenso en Universal+",
+        "titleEn": "Thrillers on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-comedy",
+        "file": "rows/uplus-movies-comedy.json",
+        "title": "Comedias en Universal+",
+        "titleEn": "Comedies on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-drama",
+        "file": "rows/uplus-movies-drama.json",
+        "title": "Dramas en Universal+",
+        "titleEn": "Dramas on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-horror",
+        "file": "rows/uplus-movies-horror.json",
+        "title": "Terror en Universal+",
+        "titleEn": "Horror on Universal+",
+        "limit": 40,
+        "poolSize": 64,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-scifi",
+        "file": "rows/uplus-movies-scifi.json",
+        "title": "Ciencia ficción en Universal+",
+        "titleEn": "Sci-Fi on Universal+",
+        "limit": 40,
+        "poolSize": 85,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-crime",
+        "file": "rows/uplus-movies-crime.json",
+        "title": "Crimen en Universal+",
+        "titleEn": "Crime Movies on Universal+",
+        "limit": 40,
+        "poolSize": 63,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-romance",
+        "file": "rows/uplus-movies-romance.json",
+        "title": "Romance en Universal+",
+        "titleEn": "Romance on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-family",
+        "file": "rows/uplus-movies-family.json",
+        "title": "En familia en Universal+",
+        "titleEn": "Family Movies on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-documentary",
+        "file": "rows/uplus-movies-documentary.json",
+        "title": "Documentales en Universal+",
+        "titleEn": "Documentaries on Universal+",
+        "limit": 40,
+        "poolSize": 5,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-recent-gems",
+        "file": "rows/uplus-movies-recent-gems.json",
+        "title": "Joyas recientes en Universal+",
+        "titleEn": "Recent Gems on Universal+",
+        "limit": 40,
+        "poolSize": 74,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "uplus-movies-under-100",
+        "file": "rows/uplus-movies-under-100.json",
+        "title": "Cortas para hoy en Universal+ (< 100 min)",
+        "titleEn": "Under 100 Min on Universal+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

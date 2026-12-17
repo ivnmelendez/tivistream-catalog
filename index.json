@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T05:50:17Z",
+  "updatedAt": "2026-12-17T18:17:37Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -8,7 +8,9 @@
     "movies_us": "normal/movies_us.json",
     "series_us": "normal/series_us.json",
     "categories": "normal/categories/index.json",
-    "homeHead": "normal/home-head.json"
+    "homeHead": "normal/home-head.json",
+    "tmdbFiltersMovies": "normal/tmdb-filters/movies/index.json",
+    "tmdbFiltersSeries": "normal/tmdb-filters/series/index.json"
   },
   "kids": {
     "home": "kids/home.json",

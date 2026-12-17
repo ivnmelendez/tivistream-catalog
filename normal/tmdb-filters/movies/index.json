@@ -1,0 +1,58 @@
+{
+  "filters": [
+    {
+      "id": "tmdb-movies-netflix",
+      "file": "normal/tmdb-filters/movies/netflix.json",
+      "title": "Netflix",
+      "titleEn": "Netflix"
+    },
+    {
+      "id": "tmdb-movies-disney-plus",
+      "file": "normal/tmdb-filters/movies/disney-plus.json",
+      "title": "Disney+",
+      "titleEn": "Disney+"
+    },
+    {
+      "id": "tmdb-movies-hbo-max",
+      "file": "normal/tmdb-filters/movies/hbo-max.json",
+      "title": "HBO Max",
+      "titleEn": "Max"
+    },
+    {
+      "id": "tmdb-movies-prime-video",
+      "file": "normal/tmdb-filters/movies/prime-video.json",
+      "title": "Prime Video",
+      "titleEn": "Prime Video"
+    },
+    {
+      "id": "tmdb-movies-apple-tv",
+      "file": "normal/tmdb-filters/movies/apple-tv.json",
+      "title": "Apple TV+",
+      "titleEn": "Apple TV+"
+    },
+    {
+      "id": "tmdb-movies-paramount-plus",
+      "file": "normal/tmdb-filters/movies/paramount-plus.json",
+      "title": "Paramount+",
+      "titleEn": "Paramount+"
+    },
+    {
+      "id": "tmdb-movies-peacock",
+      "file": "normal/tmdb-filters/movies/peacock.json",
+      "title": "Peacock",
+      "titleEn": "Peacock"
+    },
+    {
+      "id": "tmdb-movies-universal-plus",
+      "file": "normal/tmdb-filters/movies/universal-plus.json",
+      "title": "Universal+",
+      "titleEn": "Universal+"
+    },
+    {
+      "id": "tmdb-movies-vix",
+      "file": "normal/tmdb-filters/movies/vix.json",
+      "title": "ViX",
+      "titleEn": "ViX"
+    }
+  ]
+}

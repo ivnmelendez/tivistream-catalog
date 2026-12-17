@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "id": "vix-series-trending",
+      "file": "rows/vix-series-trending.json",
+      "title": "Top 10 en ViX",
+      "titleEn": "Top 10 on ViX",
+      "limit": 40,
+      "poolSize": 66,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-vix",
+      "file": "rows/series-vix.json",
+      "title": "Estrenos recientes en ViX",
+      "titleEn": "New Releases on ViX",
+      "limit": 40,
+      "poolSize": 68,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "vix-series-top-rated",
+        "file": "rows/vix-series-top-rated.json",
+        "title": "Mejor calificadas en ViX",
+        "titleEn": "Top Rated on ViX",
+        "limit": 40,
+        "poolSize": 96,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-drama",
+        "file": "rows/vix-series-drama.json",
+        "title": "Drama y suspenso en ViX",
+        "titleEn": "Drama & Mystery on ViX",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-crime",
+        "file": "rows/vix-series-crime.json",
+        "title": "Crimen en ViX",
+        "titleEn": "Crime Shows on ViX",
+        "limit": 40,
+        "poolSize": 27,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-comedy",
+        "file": "rows/vix-series-comedy.json",
+        "title": "Comedias en ViX",
+        "titleEn": "Comedies on ViX",
+        "limit": 40,
+        "poolSize": 97,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-action",
+        "file": "rows/vix-series-action.json",
+        "title": "Acción y aventura en ViX",
+        "titleEn": "Action & Adventure on ViX",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-scifi-fantasy",
+        "file": "rows/vix-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en ViX",
+        "titleEn": "Sci-Fi & Fantasy on ViX",
+        "limit": 40,
+        "poolSize": 9,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-mystery",
+        "file": "rows/vix-series-mystery.json",
+        "title": "Misterio en ViX",
+        "titleEn": "Mystery on ViX",
+        "limit": 40,
+        "poolSize": 25,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-documentary",
+        "file": "rows/vix-series-documentary.json",
+        "title": "Documentales en ViX",
+        "titleEn": "Documentaries on ViX",
+        "limit": 40,
+        "poolSize": 16,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-family",
+        "file": "rows/vix-series-family.json",
+        "title": "En familia en ViX",
+        "titleEn": "Family Shows on ViX",
+        "limit": 40,
+        "poolSize": 62,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-reality",
+        "file": "rows/vix-series-reality.json",
+        "title": "Reality y entretenimiento en ViX",
+        "titleEn": "Reality & Variety on ViX",
+        "limit": 40,
+        "poolSize": 11,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-mexican",
+        "file": "rows/vix-series-mexican.json",
+        "title": "Series mexicanas en ViX",
+        "titleEn": "Mexican Series on ViX",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-recent-gems",
+        "file": "rows/vix-series-recent-gems.json",
+        "title": "Joyas recientes en ViX",
+        "titleEn": "Recent Gems on ViX",
+        "limit": 40,
+        "poolSize": 61,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-series-miniseries",
+        "file": "rows/vix-series-miniseries.json",
+        "title": "Miniseries en ViX",
+        "titleEn": "Miniseries on ViX",
+        "limit": 40,
+        "poolSize": 19,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

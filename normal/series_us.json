@@ -1,81 +1,274 @@
 {
   "rows": [
     {
-      "id": "series-netflix-us",
-      "file": "rows/series-netflix-us.json",
-      "title": "Series de Netflix",
-      "titleEn": "Netflix Shows",
+      "id": "series-trending-week",
+      "file": "rows/series-trending-week.json",
+      "title": "Tendencias de la semana",
+      "titleEn": "Trending This Week",
       "limit": 40,
-      "poolSize": 99,
+      "poolSize": 93,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
+      "updatedAt": "2026-12-17T18:04:15Z"
     },
     {
-      "id": "series-disney-plus-us",
-      "file": "rows/series-disney-plus-us.json",
-      "title": "Series de Disney+",
-      "titleEn": "Disney+ Shows",
+      "id": "series-on-the-air",
+      "file": "rows/series-on-the-air.json",
+      "title": "En emisión ahora",
+      "titleEn": "On The Air Now",
+      "limit": 40,
+      "poolSize": 93,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-new-releases",
+      "file": "rows/series-new-releases.json",
+      "title": "Estrenos recientes",
+      "titleEn": "New Series",
       "limit": 40,
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
+      "updatedAt": "2026-12-17T18:04:15Z"
     },
     {
-      "id": "series-hbo-max-us",
-      "file": "rows/series-hbo-max-us.json",
-      "title": "Series de Max",
-      "titleEn": "Max Shows",
+      "id": "series-top-rated-recent",
+      "file": "rows/series-top-rated-recent.json",
+      "title": "Mejor calificadas recientes",
+      "titleEn": "Top Rated Recent Series",
       "limit": 40,
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "series-prime-video-us",
-      "file": "rows/series-prime-video-us.json",
-      "title": "Series de Prime Video",
-      "titleEn": "Prime Video Shows",
-      "limit": 40,
-      "poolSize": 99,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "series-apple-tv-us",
-      "file": "rows/series-apple-tv-us.json",
-      "title": "Series de Apple TV+",
-      "titleEn": "Apple TV+ Shows",
-      "limit": 40,
-      "poolSize": 77,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "series-hulu-us",
-      "file": "rows/series-hulu-us.json",
-      "title": "Series de Hulu",
-      "titleEn": "Hulu Shows",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
-    },
-    {
-      "id": "series-peacock-us",
-      "file": "rows/series-peacock-us.json",
-      "title": "Series de Peacock",
-      "titleEn": "Peacock Shows",
-      "limit": 40,
-      "poolSize": 100,
-      "itemRotation": "none",
-      "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
+      "updatedAt": "2026-12-17T18:04:15Z"
     }
-  ]
+  ],
+  "pool": {
+    "slots": 10,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "series-drama-recent",
+        "file": "rows/series-drama-recent.json",
+        "title": "Dramas imperdibles",
+        "titleEn": "Must-Watch Dramas",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-crime-recent",
+        "file": "rows/series-crime-recent.json",
+        "title": "Crimen y suspenso",
+        "titleEn": "Crime & Thriller",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-action-recent",
+        "file": "rows/series-action-recent.json",
+        "title": "Acción y aventura",
+        "titleEn": "Action & Adventure",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-scifi-recent",
+        "file": "rows/series-scifi-recent.json",
+        "title": "Ciencia ficción y fantasía",
+        "titleEn": "Sci-Fi & Fantasy",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-comedy-recent",
+        "file": "rows/series-comedy-recent.json",
+        "title": "Comedias para maratonear",
+        "titleEn": "Binge-Worthy Comedies",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-mystery-recent",
+        "file": "rows/series-mystery-recent.json",
+        "title": "Misterio e intriga",
+        "titleEn": "Mystery & Intrigue",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-animation-recent",
+        "file": "rows/series-animation-recent.json",
+        "title": "Animación",
+        "titleEn": "Animated Series",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-anime-recent",
+        "file": "rows/series-anime-recent.json",
+        "title": "Anime en tendencia",
+        "titleEn": "Trending Anime",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-kdrama-recent",
+        "file": "rows/series-kdrama-recent.json",
+        "title": "K-Dramas recientes",
+        "titleEn": "Latest K-Dramas",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-spanish-recent",
+        "file": "rows/series-spanish-recent.json",
+        "title": "Series en español recientes",
+        "titleEn": "Spanish-Language Series",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-documentary-recent",
+        "file": "rows/series-documentary-recent.json",
+        "title": "Docuseries destacadas",
+        "titleEn": "Featured Docuseries",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-reality-recent",
+        "file": "rows/series-reality-recent.json",
+        "title": "Reality y competencia",
+        "titleEn": "Reality & Competition",
+        "limit": 40,
+        "poolSize": 96,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-family-recent",
+        "file": "rows/series-family-recent.json",
+        "title": "Series en familia",
+        "titleEn": "Family Series",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-war-politics-recent",
+        "file": "rows/series-war-politics-recent.json",
+        "title": "Política y poder",
+        "titleEn": "War & Politics",
+        "limit": 40,
+        "poolSize": 52,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-british-recent",
+        "file": "rows/series-british-recent.json",
+        "title": "Series británicas",
+        "titleEn": "British Television",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-mexican-recent",
+        "file": "rows/series-mexican-recent.json",
+        "title": "Series mexicanas y latinas",
+        "titleEn": "Mexican & Latin Series",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-critics-acclaimed",
+        "file": "rows/series-critics-acclaimed.json",
+        "title": "Aclamadas por la crítica",
+        "titleEn": "Critically Acclaimed",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-alltime-popular",
+        "file": "rows/series-alltime-popular.json",
+        "title": "Las más populares",
+        "titleEn": "All-Time Fan Favorites",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-miniseries-recent",
+        "file": "rows/series-miniseries-recent.json",
+        "title": "Miniseries para maratonear",
+        "titleEn": "Binge-Worthy Miniseries",
+        "limit": 40,
+        "poolSize": 97,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "series-hidden-gems",
+        "file": "rows/series-hidden-gems.json",
+        "title": "Joyas ocultas recientes",
+        "titleEn": "Recent Hidden Gems",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
 }

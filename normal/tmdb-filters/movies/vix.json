@@ -1,0 +1,186 @@
+{
+  "rows": [
+    {
+      "id": "vix-movies-trending",
+      "file": "rows/vix-movies-trending.json",
+      "title": "Top 10 en ViX",
+      "titleEn": "Top 10 on ViX",
+      "limit": 40,
+      "poolSize": 65,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-vix",
+      "file": "rows/movies-vix.json",
+      "title": "Estrenos recientes en ViX",
+      "titleEn": "New Releases on ViX",
+      "limit": 40,
+      "poolSize": 39,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 5,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "vix-movies-top-rated",
+        "file": "rows/vix-movies-top-rated.json",
+        "title": "Mejor calificadas en ViX",
+        "titleEn": "Top Rated on ViX",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-action",
+        "file": "rows/vix-movies-action.json",
+        "title": "Acción y aventura en ViX",
+        "titleEn": "Action & Adventure on ViX",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-thriller",
+        "file": "rows/vix-movies-thriller.json",
+        "title": "Suspenso en ViX",
+        "titleEn": "Thrillers on ViX",
+        "limit": 40,
+        "poolSize": 82,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-comedy",
+        "file": "rows/vix-movies-comedy.json",
+        "title": "Comedias en ViX",
+        "titleEn": "Comedies on ViX",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-drama",
+        "file": "rows/vix-movies-drama.json",
+        "title": "Dramas en ViX",
+        "titleEn": "Dramas on ViX",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-horror",
+        "file": "rows/vix-movies-horror.json",
+        "title": "Terror en ViX",
+        "titleEn": "Horror on ViX",
+        "limit": 40,
+        "poolSize": 54,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-scifi",
+        "file": "rows/vix-movies-scifi.json",
+        "title": "Ciencia ficción en ViX",
+        "titleEn": "Sci-Fi on ViX",
+        "limit": 40,
+        "poolSize": 37,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-crime",
+        "file": "rows/vix-movies-crime.json",
+        "title": "Crimen en ViX",
+        "titleEn": "Crime Movies on ViX",
+        "limit": 40,
+        "poolSize": 47,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-romance",
+        "file": "rows/vix-movies-romance.json",
+        "title": "Romance en ViX",
+        "titleEn": "Romance on ViX",
+        "limit": 40,
+        "poolSize": 98,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-family",
+        "file": "rows/vix-movies-family.json",
+        "title": "En familia en ViX",
+        "titleEn": "Family Movies on ViX",
+        "limit": 40,
+        "poolSize": 62,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-documentary",
+        "file": "rows/vix-movies-documentary.json",
+        "title": "Documentales en ViX",
+        "titleEn": "Documentaries on ViX",
+        "limit": 40,
+        "poolSize": 8,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-mexican",
+        "file": "rows/vix-movies-mexican.json",
+        "title": "Cine mexicano en ViX",
+        "titleEn": "Mexican Cinema on ViX",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-recent-gems",
+        "file": "rows/vix-movies-recent-gems.json",
+        "title": "Joyas recientes en ViX",
+        "titleEn": "Recent Gems on ViX",
+        "limit": 40,
+        "poolSize": 63,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "vix-movies-under-100",
+        "file": "rows/vix-movies-under-100.json",
+        "title": "Cortas para hoy en ViX (< 100 min)",
+        "titleEn": "Under 100 Min on ViX",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

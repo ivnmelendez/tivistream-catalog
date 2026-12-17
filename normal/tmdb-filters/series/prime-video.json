@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "pv-series-trending",
+      "file": "rows/pv-series-trending.json",
+      "title": "Top 10 en Prime Video",
+      "titleEn": "Top 10 on Prime Video",
+      "limit": 40,
+      "poolSize": 88,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-prime-video",
+      "file": "rows/series-prime-video.json",
+      "title": "Estrenos recientes en Prime Video",
+      "titleEn": "New Releases on Prime Video",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "pv-series-originals",
+      "file": "rows/pv-series-originals.json",
+      "title": "Originales de Prime Video",
+      "titleEn": "Prime Video Originals",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "pv-series-top-rated",
+        "file": "rows/pv-series-top-rated.json",
+        "title": "Mejor calificadas en Prime Video",
+        "titleEn": "Top Rated on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-drama",
+        "file": "rows/pv-series-drama.json",
+        "title": "Drama y suspenso en Prime Video",
+        "titleEn": "Drama & Mystery on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-crime",
+        "file": "rows/pv-series-crime.json",
+        "title": "Crimen en Prime Video",
+        "titleEn": "Crime Shows on Prime Video",
+        "limit": 40,
+        "poolSize": 64,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-comedy",
+        "file": "rows/pv-series-comedy.json",
+        "title": "Comedias en Prime Video",
+        "titleEn": "Comedies on Prime Video",
+        "limit": 40,
+        "poolSize": 88,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-action",
+        "file": "rows/pv-series-action.json",
+        "title": "Acción y aventura en Prime Video",
+        "titleEn": "Action & Adventure on Prime Video",
+        "limit": 40,
+        "poolSize": 59,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-scifi-fantasy",
+        "file": "rows/pv-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en Prime Video",
+        "titleEn": "Sci-Fi & Fantasy on Prime Video",
+        "limit": 40,
+        "poolSize": 49,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-mystery",
+        "file": "rows/pv-series-mystery.json",
+        "title": "Misterio en Prime Video",
+        "titleEn": "Mystery on Prime Video",
+        "limit": 40,
+        "poolSize": 55,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-documentary",
+        "file": "rows/pv-series-documentary.json",
+        "title": "Documentales en Prime Video",
+        "titleEn": "Documentaries on Prime Video",
+        "limit": 40,
+        "poolSize": 71,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-family",
+        "file": "rows/pv-series-family.json",
+        "title": "En familia en Prime Video",
+        "titleEn": "Family Shows on Prime Video",
+        "limit": 40,
+        "poolSize": 54,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-reality",
+        "file": "rows/pv-series-reality.json",
+        "title": "Reality y entretenimiento en Prime Video",
+        "titleEn": "Reality & Variety on Prime Video",
+        "limit": 40,
+        "poolSize": 59,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-animation",
+        "file": "rows/pv-series-animation.json",
+        "title": "Animación en Prime Video",
+        "titleEn": "Animation on Prime Video",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-war-politics",
+        "file": "rows/pv-series-war-politics.json",
+        "title": "Política y guerra en Prime Video",
+        "titleEn": "War & Politics on Prime Video",
+        "limit": 40,
+        "poolSize": 9,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-spanish",
+        "file": "rows/pv-series-spanish.json",
+        "title": "Series en español en Prime Video",
+        "titleEn": "Spanish-Language on Prime Video",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-anime",
+        "file": "rows/pv-series-anime.json",
+        "title": "Anime en Prime Video",
+        "titleEn": "Anime on Prime Video",
+        "limit": 40,
+        "poolSize": 48,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-kdrama",
+        "file": "rows/pv-series-kdrama.json",
+        "title": "Series coreanas en Prime Video",
+        "titleEn": "K-Dramas on Prime Video",
+        "limit": 40,
+        "poolSize": 51,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-kids",
+        "file": "rows/pv-series-kids.json",
+        "title": "Infantiles en Prime Video",
+        "titleEn": "Kids Shows on Prime Video",
+        "limit": 40,
+        "poolSize": 54,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-recent-gems",
+        "file": "rows/pv-series-recent-gems.json",
+        "title": "Joyas recientes en Prime Video",
+        "titleEn": "Recent Gems on Prime Video",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-miniseries",
+        "file": "rows/pv-series-miniseries.json",
+        "title": "Miniseries en Prime Video",
+        "titleEn": "Miniseries on Prime Video",
+        "limit": 40,
+        "poolSize": 78,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "pv-series-hidden-gems",
+        "file": "rows/pv-series-hidden-gems.json",
+        "title": "Joyas ocultas en Prime Video",
+        "titleEn": "Hidden Gems on Prime Video",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

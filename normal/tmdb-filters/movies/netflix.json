@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "nf-movies-trending",
+      "file": "rows/nf-movies-trending.json",
+      "title": "Top 10 en Netflix",
+      "titleEn": "Top 10 on Netflix",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "movies-netflix",
+      "file": "rows/movies-netflix.json",
+      "title": "Estrenos recientes en Netflix",
+      "titleEn": "New Releases on Netflix",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "nf-movies-top-rated",
+        "file": "rows/nf-movies-top-rated.json",
+        "title": "Mejor calificadas en Netflix",
+        "titleEn": "Top Rated on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-action",
+        "file": "rows/nf-movies-action.json",
+        "title": "Acción y aventura en Netflix",
+        "titleEn": "Action & Adventure on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-thriller",
+        "file": "rows/nf-movies-thriller.json",
+        "title": "Suspenso en Netflix",
+        "titleEn": "Thrillers on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-comedy",
+        "file": "rows/nf-movies-comedy.json",
+        "title": "Comedias en Netflix",
+        "titleEn": "Comedies on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-drama",
+        "file": "rows/nf-movies-drama.json",
+        "title": "Dramas en Netflix",
+        "titleEn": "Dramas on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-horror",
+        "file": "rows/nf-movies-horror.json",
+        "title": "Terror en Netflix",
+        "titleEn": "Horror on Netflix",
+        "limit": 40,
+        "poolSize": 53,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-scifi",
+        "file": "rows/nf-movies-scifi.json",
+        "title": "Ciencia ficción en Netflix",
+        "titleEn": "Sci-Fi on Netflix",
+        "limit": 40,
+        "poolSize": 53,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-crime",
+        "file": "rows/nf-movies-crime.json",
+        "title": "Crimen en Netflix",
+        "titleEn": "Crime Movies on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-romance",
+        "file": "rows/nf-movies-romance.json",
+        "title": "Romance en Netflix",
+        "titleEn": "Romance on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-family",
+        "file": "rows/nf-movies-family.json",
+        "title": "En familia en Netflix",
+        "titleEn": "Family Movies on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-documentary",
+        "file": "rows/nf-movies-documentary.json",
+        "title": "Documentales en Netflix",
+        "titleEn": "Documentaries on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-animation",
+        "file": "rows/nf-movies-animation.json",
+        "title": "Animación en Netflix",
+        "titleEn": "Animation on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-mystery",
+        "file": "rows/nf-movies-mystery.json",
+        "title": "Misterio en Netflix",
+        "titleEn": "Mystery on Netflix",
+        "limit": 40,
+        "poolSize": 63,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-fantasy",
+        "file": "rows/nf-movies-fantasy.json",
+        "title": "Fantasía en Netflix",
+        "titleEn": "Fantasy on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-boxoffice",
+        "file": "rows/nf-movies-boxoffice.json",
+        "title": "Éxitos de taquilla en Netflix",
+        "titleEn": "Blockbusters on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-spanish",
+        "file": "rows/nf-movies-spanish.json",
+        "title": "Cine en español en Netflix",
+        "titleEn": "Spanish-Language on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-war-history",
+        "file": "rows/nf-movies-war-history.json",
+        "title": "Historia y guerra en Netflix",
+        "titleEn": "History & War on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-recent-gems",
+        "file": "rows/nf-movies-recent-gems.json",
+        "title": "Joyas recientes en Netflix",
+        "titleEn": "Recent Gems on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-under-100",
+        "file": "rows/nf-movies-under-100.json",
+        "title": "Cortas para hoy en Netflix (< 100 min)",
+        "titleEn": "Under 100 Min on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "nf-movies-hidden-gems",
+        "file": "rows/nf-movies-hidden-gems.json",
+        "title": "Joyas ocultas en Netflix",
+        "titleEn": "Hidden Gems on Netflix",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

@@ -42,10 +42,10 @@
       "title": "Series en Tendencia",
       "titleEn": "Trending TV Shows",
       "limit": 50,
-      "poolSize": 78,
+      "poolSize": 79,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T05:49:12Z"
+      "updatedAt": "2026-12-17T18:04:15Z"
     }
   ],
   "pool": {

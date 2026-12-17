@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "id": "dp-series-trending",
+      "file": "rows/dp-series-trending.json",
+      "title": "Top 10 en Disney+",
+      "titleEn": "Top 10 on Disney+",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-disney-plus",
+      "file": "rows/series-disney-plus.json",
+      "title": "Estrenos recientes en Disney+",
+      "titleEn": "New Releases on Disney+",
+      "limit": 40,
+      "poolSize": 100,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "dp-series-originals",
+      "file": "rows/dp-series-originals.json",
+      "title": "Originales de Disney+",
+      "titleEn": "Disney+ Originals",
+      "limit": 40,
+      "poolSize": 94,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 8,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "dp-series-top-rated",
+        "file": "rows/dp-series-top-rated.json",
+        "title": "Mejor calificadas en Disney+",
+        "titleEn": "Top Rated on Disney+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-drama",
+        "file": "rows/dp-series-drama.json",
+        "title": "Drama y suspenso en Disney+",
+        "titleEn": "Drama & Mystery on Disney+",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-crime",
+        "file": "rows/dp-series-crime.json",
+        "title": "Crimen en Disney+",
+        "titleEn": "Crime Shows on Disney+",
+        "limit": 40,
+        "poolSize": 55,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-comedy",
+        "file": "rows/dp-series-comedy.json",
+        "title": "Comedias en Disney+",
+        "titleEn": "Comedies on Disney+",
+        "limit": 40,
+        "poolSize": 77,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-action",
+        "file": "rows/dp-series-action.json",
+        "title": "Acción y aventura en Disney+",
+        "titleEn": "Action & Adventure on Disney+",
+        "limit": 40,
+        "poolSize": 74,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-scifi-fantasy",
+        "file": "rows/dp-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en Disney+",
+        "titleEn": "Sci-Fi & Fantasy on Disney+",
+        "limit": 40,
+        "poolSize": 75,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-mystery",
+        "file": "rows/dp-series-mystery.json",
+        "title": "Misterio en Disney+",
+        "titleEn": "Mystery on Disney+",
+        "limit": 40,
+        "poolSize": 51,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-documentary",
+        "file": "rows/dp-series-documentary.json",
+        "title": "Documentales en Disney+",
+        "titleEn": "Documentaries on Disney+",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-family",
+        "file": "rows/dp-series-family.json",
+        "title": "En familia en Disney+",
+        "titleEn": "Family Shows on Disney+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-reality",
+        "file": "rows/dp-series-reality.json",
+        "title": "Reality y entretenimiento en Disney+",
+        "titleEn": "Reality & Variety on Disney+",
+        "limit": 40,
+        "poolSize": 32,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-animation",
+        "file": "rows/dp-series-animation.json",
+        "title": "Animación en Disney+",
+        "titleEn": "Animation on Disney+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-war-politics",
+        "file": "rows/dp-series-war-politics.json",
+        "title": "Política y guerra en Disney+",
+        "titleEn": "War & Politics on Disney+",
+        "limit": 40,
+        "poolSize": 10,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-spanish",
+        "file": "rows/dp-series-spanish.json",
+        "title": "Series en español en Disney+",
+        "titleEn": "Spanish-Language on Disney+",
+        "limit": 40,
+        "poolSize": 72,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-anime",
+        "file": "rows/dp-series-anime.json",
+        "title": "Anime en Disney+",
+        "titleEn": "Anime on Disney+",
+        "limit": 40,
+        "poolSize": 41,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-kdrama",
+        "file": "rows/dp-series-kdrama.json",
+        "title": "Series coreanas en Disney+",
+        "titleEn": "K-Dramas on Disney+",
+        "limit": 40,
+        "poolSize": 57,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-kids",
+        "file": "rows/dp-series-kids.json",
+        "title": "Infantiles en Disney+",
+        "titleEn": "Kids Shows on Disney+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-recent-gems",
+        "file": "rows/dp-series-recent-gems.json",
+        "title": "Joyas recientes en Disney+",
+        "titleEn": "Recent Gems on Disney+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-miniseries",
+        "file": "rows/dp-series-miniseries.json",
+        "title": "Miniseries en Disney+",
+        "titleEn": "Miniseries on Disney+",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "dp-series-hidden-gems",
+        "file": "rows/dp-series-hidden-gems.json",
+        "title": "Joyas ocultas en Disney+",
+        "titleEn": "Hidden Gems on Disney+",
+        "limit": 40,
+        "poolSize": 99,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}

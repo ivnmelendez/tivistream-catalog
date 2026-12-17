@@ -1,0 +1,208 @@
+{
+  "rows": [
+    {
+      "id": "atv-series-trending",
+      "file": "rows/atv-series-trending.json",
+      "title": "Top 10 en Apple TV+",
+      "titleEn": "Top 10 on Apple TV+",
+      "limit": 40,
+      "poolSize": 73,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "series-apple-tv",
+      "file": "rows/series-apple-tv.json",
+      "title": "Estrenos recientes en Apple TV+",
+      "titleEn": "New Releases on Apple TV+",
+      "limit": 40,
+      "poolSize": 75,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    },
+    {
+      "id": "atv-series-originals",
+      "file": "rows/atv-series-originals.json",
+      "title": "Originales de Apple TV+",
+      "titleEn": "Apple TV+ Originals",
+      "limit": 40,
+      "poolSize": 99,
+      "itemRotation": "none",
+      "refresh": "daily",
+      "updatedAt": "2026-12-17T18:04:15Z"
+    }
+  ],
+  "pool": {
+    "slots": 6,
+    "periodHours": 24,
+    "rows": [
+      {
+        "id": "atv-series-top-rated",
+        "file": "rows/atv-series-top-rated.json",
+        "title": "Mejor calificadas en Apple TV+",
+        "titleEn": "Top Rated on Apple TV+",
+        "limit": 40,
+        "poolSize": 100,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-drama",
+        "file": "rows/atv-series-drama.json",
+        "title": "Drama y suspenso en Apple TV+",
+        "titleEn": "Drama & Mystery on Apple TV+",
+        "limit": 40,
+        "poolSize": 65,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-crime",
+        "file": "rows/atv-series-crime.json",
+        "title": "Crimen en Apple TV+",
+        "titleEn": "Crime Shows on Apple TV+",
+        "limit": 40,
+        "poolSize": 29,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-comedy",
+        "file": "rows/atv-series-comedy.json",
+        "title": "Comedias en Apple TV+",
+        "titleEn": "Comedies on Apple TV+",
+        "limit": 40,
+        "poolSize": 41,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-action",
+        "file": "rows/atv-series-action.json",
+        "title": "Acción y aventura en Apple TV+",
+        "titleEn": "Action & Adventure on Apple TV+",
+        "limit": 40,
+        "poolSize": 14,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-scifi-fantasy",
+        "file": "rows/atv-series-scifi-fantasy.json",
+        "title": "Ciencia ficción y fantasía en Apple TV+",
+        "titleEn": "Sci-Fi & Fantasy on Apple TV+",
+        "limit": 40,
+        "poolSize": 22,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-mystery",
+        "file": "rows/atv-series-mystery.json",
+        "title": "Misterio en Apple TV+",
+        "titleEn": "Mystery on Apple TV+",
+        "limit": 40,
+        "poolSize": 29,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-documentary",
+        "file": "rows/atv-series-documentary.json",
+        "title": "Documentales en Apple TV+",
+        "titleEn": "Documentaries on Apple TV+",
+        "limit": 40,
+        "poolSize": 52,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-family",
+        "file": "rows/atv-series-family.json",
+        "title": "En familia en Apple TV+",
+        "titleEn": "Family Shows on Apple TV+",
+        "limit": 40,
+        "poolSize": 16,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-reality",
+        "file": "rows/atv-series-reality.json",
+        "title": "Reality y entretenimiento en Apple TV+",
+        "titleEn": "Reality & Variety on Apple TV+",
+        "limit": 40,
+        "poolSize": 4,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-animation",
+        "file": "rows/atv-series-animation.json",
+        "title": "Animación en Apple TV+",
+        "titleEn": "Animation on Apple TV+",
+        "limit": 40,
+        "poolSize": 20,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-war-politics",
+        "file": "rows/atv-series-war-politics.json",
+        "title": "Política y guerra en Apple TV+",
+        "titleEn": "War & Politics on Apple TV+",
+        "limit": 40,
+        "poolSize": 6,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-recent-gems",
+        "file": "rows/atv-series-recent-gems.json",
+        "title": "Joyas recientes en Apple TV+",
+        "titleEn": "Recent Gems on Apple TV+",
+        "limit": 40,
+        "poolSize": 68,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-miniseries",
+        "file": "rows/atv-series-miniseries.json",
+        "title": "Miniseries en Apple TV+",
+        "titleEn": "Miniseries on Apple TV+",
+        "limit": 40,
+        "poolSize": 52,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      },
+      {
+        "id": "atv-series-hidden-gems",
+        "file": "rows/atv-series-hidden-gems.json",
+        "title": "Joyas ocultas en Apple TV+",
+        "titleEn": "Hidden Gems on Apple TV+",
+        "limit": 40,
+        "poolSize": 44,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-17T18:04:15Z"
+      }
+    ]
+  }
+}
