@@ -103,6 +103,45 @@ LIVE_ROW_IDS = {
     "github-latest-tvshow",
 }
 
+# Re-query TMDB for cached titles missing artwork/Spanish metadata after a cooldown
+LOGO_RETRY_HOURS = 24
+RECENT_ES_RETRY_HOURS = 72
+
+
+def _parse_iso_utc(ts: str | None) -> datetime | None:
+    if not ts:
+        return None
+    try:
+        return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    except Exception:
+        return None
+
+
+def _needs_metadata_refresh(meta: dict, updated_at: str | None, raw: dict, now_dt: datetime) -> bool:
+    """Returns True if a cached TMDB entry should be re-fetched for newly added logos or ES metadata."""
+    has_logo = bool(meta.get("logo") or meta.get("logo_en"))
+    has_es_desc = bool(meta.get("description"))
+    only_en_logo = bool(meta.get("logo") and meta.get("logo") == meta.get("logo_en"))
+
+    checked_dt = _parse_iso_utc(meta.get("_tmdb_checked_at") or updated_at)
+    elapsed_hours = ((now_dt - checked_dt).total_seconds() / 3600.0) if checked_dt else 9999.0
+
+    # 1. Missing any logo at all -> retry every 24h
+    if not has_logo:
+        return elapsed_hours >= LOGO_RETRY_HOURS
+
+    # 2. Recent releases missing Spanish logo (still using EN fallback) or Spanish synopsis -> retry every 72h
+    if not has_es_desc or only_en_logo:
+        year_val = raw.get("year")
+        try:
+            year_int = int(str(year_val)[:4]) if year_val else None
+        except Exception:
+            year_int = None
+        if year_int and year_int >= now_dt.year - 1:
+            return elapsed_hours >= RECENT_ES_RETRY_HOURS
+
+    return False
+
 
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
@@ -424,41 +463,66 @@ def hydrate_rows(
 
     # 2. Check SQLite cache
     cached: dict[tuple[str, int], tuple[str | None, dict]] = {}
-    cur = conn.execute("SELECT media_type, tmdb_id, imdb_id, meta_json FROM tmdb_cache")
-    for mtype, tid, imdb_id, meta_json in cur.fetchall():
-        cached[(mtype, int(tid))] = (imdb_id, json.loads(meta_json) if meta_json else {})
+    cached_updated: dict[tuple[str, int], str | None] = {}
+    cur = conn.execute("SELECT media_type, tmdb_id, imdb_id, meta_json, updated_at FROM tmdb_cache")
+    for mtype, tid, imdb_id, meta_json, updated_at in cur.fetchall():
+        key = (mtype, int(tid))
+        cached[key] = (imdb_id, json.loads(meta_json) if meta_json else {})
+        cached_updated[key] = updated_at
 
+    now_dt = datetime.now(timezone.utc)
     missing = [k for k in needed if k not in cached]
-    print(f"Unique titles needed: {len(needed)} | Cached: {len(needed) - len(missing)} | To fetch from TMDB: {len(missing)}")
+    refresh = [
+        k for k in needed
+        if k in cached and _needs_metadata_refresh(cached[k][1], cached_updated.get(k), needed[k], now_dt)
+    ]
+    to_fetch = missing + refresh
+    print(
+        f"Unique titles needed: {len(needed)} | Cached: {len(needed) - len(missing)} | "
+        f"New: {len(missing)} | Refreshing missing logo/ES: {len(refresh)}"
+    )
 
-    # 3. Fetch missing in parallel
-    if missing and tmdb_key:
+    # 3. Fetch missing + stale/incomplete items in parallel
+    if to_fetch and tmdb_key:
         lock = threading.Lock()
         done_count = 0
 
         def work(key: tuple[str, int]):
             mtype, tid = key
             raw = needed[key]
+            existing_imdb = cached[key][0] if key in cached else None
             imdb_id, meta = resolve_tmdb_item(
                 tmdb_key=tmdb_key,
                 media_type=mtype,
                 tmdb_id=tid,
                 fallback_title=raw.get("title") or str(tid),
-                fallback_imdb=raw.get("imdbId"),
+                fallback_imdb=existing_imdb or raw.get("imdbId"),
                 origin_countries=raw.get("originCountries"),
                 original_language=raw.get("originalLanguage"),
             )
             return key, imdb_id, meta
 
         with ThreadPoolExecutor(max_workers=workers) as ex:
-            futures = [ex.submit(work, k) for k in missing]
+            futures = [ex.submit(work, k) for k in to_fetch]
             batch = []
             for fut in as_completed(futures):
-                key, imdb_id, meta = fut.result()
+                key, new_imdb_id, new_meta = fut.result()
+                checked_ts = now_iso()
+                if key in cached:
+                    old_imdb_id, old_meta = cached[key]
+                    imdb_id = new_imdb_id or old_imdb_id
+                    meta = dict(old_meta)
+                    for mk, mv in new_meta.items():
+                        if mv not in (None, "", []):
+                            meta[mk] = mv
+                else:
+                    imdb_id = new_imdb_id
+                    meta = dict(new_meta)
+                meta["_tmdb_checked_at"] = checked_ts
                 cached[key] = (imdb_id, meta)
-                batch.append((key[0], key[1], imdb_id, json.dumps(meta, ensure_ascii=False), now_iso()))
+                batch.append((key[0], key[1], imdb_id, json.dumps(meta, ensure_ascii=False), checked_ts))
                 done_count += 1
-                if len(batch) >= 50 or done_count == len(missing):
+                if len(batch) >= 50 or done_count == len(to_fetch):
                     with lock:
                         conn.executemany(
                             "INSERT OR REPLACE INTO tmdb_cache (media_type, tmdb_id, imdb_id, meta_json, updated_at) VALUES (?, ?, ?, ?, ?)",
@@ -466,9 +530,9 @@ def hydrate_rows(
                         )
                         conn.commit()
                         batch.clear()
-                    if done_count % 200 == 0 or done_count == len(missing):
-                        print(f"  TMDB hydrated: {done_count}/{len(missing)}")
-    elif missing and not tmdb_key:
+                    if done_count % 200 == 0 or done_count == len(to_fetch):
+                        print(f"  TMDB hydrated: {done_count}/{len(to_fetch)}")
+    elif to_fetch and not tmdb_key:
         print("WARNING: TMDB_API_KEY not set — skipping TMDB hydration for missing items.")
 
     # 4. Build final hydrated item lists per row

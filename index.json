@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T04:56:21Z",
+  "updatedAt": "2026-12-17T05:50:16Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -20,39 +20,35 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt34385689",
+        "id": "tt17055444",
         "type": "movie",
-        "title": "Paper Tiger",
+        "title": "Hershey",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-        "title_es": "Tigre De Papel",
-        "logo": "https://image.tmdb.org/t/p/w500/yw5ZxHGnVnY6jhilsZI3uKB3on.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/AokS5vcC2c02vqbXlYbkaABYKkD.png",
         "genres": [
-          "Crimen",
           "Drama",
-          "Suspense"
+          "Historia",
+          "Romance"
         ],
         "genres_en": [
-          "Crime",
           "Drama",
-          "Thriller"
+          "History",
+          "Romance"
         ]
       },
       {
-        "id": "tt31614143",
+        "id": "tt52101992",
         "type": "series",
-        "title": "The Murder of JonBenét Ramsey",
+        "title": "TIMBERLAKE",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/pcgNWjdkyTouK1Fm7RVS0O5rw11.jpg",
-        "title_es": "El asesinato de JonBenét Ramsey",
-        "logo": "https://image.tmdb.org/t/p/w500/AhgrVNYtCNt4AOBkoGb3NsAZv0q.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/S4KxeAJ91j3PFZCQ2RYEs8BVQJ.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/99DfXjzMpG3YuQy59YFVeII5FcL.png",
         "genres": [
-          "Drama",
-          "Crimen"
+          "Documental"
         ],
         "genres_en": [
-          "Drama",
-          "Crime"
+          "Documentary"
         ]
       }
     ],
