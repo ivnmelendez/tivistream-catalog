@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 99,
+      "poolSize": 57,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:21Z"
+      "updatedAt": "2026-12-20T03:19:16Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-action",
@@ -33,10 +33,10 @@
         "title": "Acción y aventura",
         "titleEn": "Action & Adventure",
         "limit": 40,
-        "poolSize": 45,
+        "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-thriller",
@@ -44,10 +44,10 @@
         "title": "Suspenso",
         "titleEn": "Thrillers",
         "limit": 40,
-        "poolSize": 45,
+        "poolSize": 48,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-comedy",
@@ -55,10 +55,10 @@
         "title": "Comedias",
         "titleEn": "Comedies",
         "limit": 40,
-        "poolSize": 53,
+        "poolSize": 55,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-drama",
@@ -66,10 +66,10 @@
         "title": "Dramas",
         "titleEn": "Dramas",
         "limit": 40,
-        "poolSize": 39,
+        "poolSize": 42,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-horror",
@@ -77,10 +77,10 @@
         "title": "Terror",
         "titleEn": "Horror",
         "limit": 40,
-        "poolSize": 34,
+        "poolSize": 37,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-scifi",
@@ -88,10 +88,10 @@
         "title": "Ciencia ficción",
         "titleEn": "Sci-Fi",
         "limit": 40,
-        "poolSize": 12,
+        "poolSize": 13,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-crime",
@@ -99,10 +99,10 @@
         "title": "Crimen",
         "titleEn": "Crime Movies",
         "limit": 40,
-        "poolSize": 27,
+        "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-romance",
@@ -110,10 +110,10 @@
         "title": "Romance",
         "titleEn": "Romance",
         "limit": 40,
-        "poolSize": 48,
+        "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-family",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-documentary",
@@ -132,10 +132,10 @@
         "title": "Documentales",
         "titleEn": "Documentaries",
         "limit": 40,
-        "poolSize": 37,
+        "poolSize": 40,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-animation",
@@ -143,10 +143,10 @@
         "title": "Animación",
         "titleEn": "Animation",
         "limit": 40,
-        "poolSize": 76,
+        "poolSize": 77,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-mystery",
@@ -157,7 +157,7 @@
         "poolSize": 15,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-fantasy",
@@ -165,10 +165,10 @@
         "title": "Fantasía",
         "titleEn": "Fantasy",
         "limit": 40,
-        "poolSize": 75,
+        "poolSize": 76,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-recent-gems",
@@ -176,10 +176,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 56,
+        "poolSize": 61,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-under-100",
@@ -187,10 +187,10 @@
         "title": "Cortas para hoy (< 100 min)",
         "titleEn": "Under 100 Min",
         "limit": 40,
-        "poolSize": 78,
+        "poolSize": 83,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-hidden-gems",
@@ -198,10 +198,10 @@
         "title": "Joyas ocultas",
         "titleEn": "Hidden Gems",
         "limit": 40,
-        "poolSize": 25,
+        "poolSize": 27,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-acclaimed",
@@ -209,10 +209,10 @@
         "title": "Aclamadas por la crítica",
         "titleEn": "Critically Acclaimed",
         "limit": 40,
-        "poolSize": 43,
+        "poolSize": 45,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-fan-favorites",
@@ -223,7 +223,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-90s-2000s",
@@ -231,10 +231,10 @@
         "title": "Clásicos de los 90 y 2000",
         "titleEn": "90s & 2000s Classics",
         "limit": 40,
-        "poolSize": 35,
+        "poolSize": 37,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-last-decade",
@@ -242,10 +242,10 @@
         "title": "Lo mejor de la última década",
         "titleEn": "Best of the Last Decade",
         "limit": 40,
-        "poolSize": 40,
+        "poolSize": 41,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-epics",
@@ -256,7 +256,7 @@
         "poolSize": 40,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-romcom",
@@ -267,7 +267,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-scifi-action",
@@ -275,10 +275,10 @@
         "title": "Acción y ciencia ficción",
         "titleEn": "Sci-Fi Action",
         "limit": 40,
-        "poolSize": 20,
+        "poolSize": 22,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-dark-thrillers",
@@ -286,10 +286,10 @@
         "title": "Suspenso y crimen",
         "titleEn": "Dark Thrillers & Crime",
         "limit": 40,
-        "poolSize": 69,
+        "poolSize": 72,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-horror-thriller",
@@ -297,10 +297,10 @@
         "title": "Terror y suspenso",
         "titleEn": "Horror Thrillers",
         "limit": 40,
-        "poolSize": 50,
+        "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-family-comedy",
@@ -308,10 +308,10 @@
         "title": "Para reír en familia",
         "titleEn": "Family Comedies",
         "limit": 40,
-        "poolSize": 77,
+        "poolSize": 78,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-music-biopics",
@@ -319,10 +319,10 @@
         "title": "Música y biografías",
         "titleEn": "Music & Biopics",
         "limit": 40,
-        "poolSize": 47,
+        "poolSize": 50,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-european",
@@ -333,7 +333,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       },
       {
         "id": "peacock-movies-asian",
@@ -344,7 +344,7 @@
         "poolSize": 11,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:16Z"
       }
     ]
   }

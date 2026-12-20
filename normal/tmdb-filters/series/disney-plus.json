@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:21Z"
+      "updatedAt": "2026-12-20T03:19:17Z"
     },
     {
       "id": "dp-series-originals",
@@ -20,7 +20,7 @@
       "poolSize": 94,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:21Z"
+      "updatedAt": "2026-12-20T03:19:17Z"
     }
   ],
   "pool": {
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-drama",
@@ -47,7 +47,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-crime",
@@ -58,7 +58,7 @@
         "poolSize": 55,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-comedy",
@@ -69,7 +69,7 @@
         "poolSize": 77,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-action",
@@ -77,10 +77,10 @@
         "title": "Acción y aventura",
         "titleEn": "Action & Adventure",
         "limit": 40,
-        "poolSize": 74,
+        "poolSize": 75,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-scifi-fantasy",
@@ -88,10 +88,10 @@
         "title": "Ciencia ficción y fantasía",
         "titleEn": "Sci-Fi & Fantasy",
         "limit": 40,
-        "poolSize": 75,
+        "poolSize": 74,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-mystery",
@@ -99,10 +99,10 @@
         "title": "Misterio",
         "titleEn": "Mystery",
         "limit": 40,
-        "poolSize": 51,
+        "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-documentary",
@@ -113,7 +113,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-family",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-reality",
@@ -135,7 +135,7 @@
         "poolSize": 32,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-animation",
@@ -146,7 +146,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-war-politics",
@@ -157,7 +157,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-spanish",
@@ -168,7 +168,7 @@
         "poolSize": 72,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-anime",
@@ -179,7 +179,7 @@
         "poolSize": 41,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-kdrama",
@@ -190,7 +190,7 @@
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-kids",
@@ -201,7 +201,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-recent-gems",
@@ -212,7 +212,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-miniseries",
@@ -223,7 +223,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-hidden-gems",
@@ -234,7 +234,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-completed-binge",
@@ -245,7 +245,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-ongoing",
@@ -253,10 +253,10 @@
         "title": "En emisión y nuevas temporadas",
         "titleEn": "Ongoing & Returning Series",
         "limit": 40,
-        "poolSize": 81,
+        "poolSize": 82,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-acclaimed",
@@ -267,7 +267,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-fan-favorites",
@@ -278,7 +278,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-tv-classics",
@@ -289,7 +289,7 @@
         "poolSize": 95,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-crime-mystery",
@@ -297,10 +297,10 @@
         "title": "Crimen y misterio",
         "titleEn": "Crime & Mystery",
         "limit": 40,
-        "poolSize": 29,
+        "poolSize": 30,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-dramedies",
@@ -311,7 +311,7 @@
         "poolSize": 74,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-docuseries",
@@ -319,10 +319,10 @@
         "title": "Docuseries imperdibles",
         "titleEn": "Must-Watch Docuseries",
         "limit": 40,
-        "poolSize": 60,
+        "poolSize": 61,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-european",
@@ -333,7 +333,7 @@
         "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "dp-series-adult-animation",
@@ -344,7 +344,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       }
     ]
   }

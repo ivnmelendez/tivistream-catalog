@@ -9,7 +9,7 @@
       "poolSize": 68,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:22Z"
+      "updatedAt": "2026-12-20T03:19:17Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 96,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-drama",
@@ -36,7 +36,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-crime",
@@ -47,7 +47,7 @@
         "poolSize": 27,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-action",
@@ -69,7 +69,7 @@
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-scifi-fantasy",
@@ -80,7 +80,7 @@
         "poolSize": 9,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-mystery",
@@ -91,7 +91,7 @@
         "poolSize": 25,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-documentary",
@@ -102,7 +102,7 @@
         "poolSize": 16,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-family",
@@ -113,7 +113,7 @@
         "poolSize": 62,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-reality",
@@ -124,7 +124,7 @@
         "poolSize": 11,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-mexican",
@@ -135,7 +135,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-recent-gems",
@@ -146,7 +146,7 @@
         "poolSize": 61,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-miniseries",
@@ -157,7 +157,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-completed-binge",
@@ -168,7 +168,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-ongoing",
@@ -179,7 +179,7 @@
         "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-acclaimed",
@@ -190,7 +190,7 @@
         "poolSize": 91,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-fan-favorites",
@@ -201,7 +201,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-tv-classics",
@@ -212,7 +212,7 @@
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-crime-mystery",
@@ -223,7 +223,7 @@
         "poolSize": 7,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-dramedies",
@@ -234,7 +234,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-docuseries",
@@ -245,7 +245,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-european",
@@ -256,7 +256,7 @@
         "poolSize": 17,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "vix-series-adult-animation",
@@ -267,7 +267,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       }
     ]
   }

@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 72,
+      "poolSize": 73,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:22Z"
+      "updatedAt": "2026-12-20T03:19:17Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-drama",
@@ -36,7 +36,7 @@
         "poolSize": 78,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-crime",
@@ -47,7 +47,7 @@
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-comedy",
@@ -55,10 +55,10 @@
         "title": "Comedias",
         "titleEn": "Comedies",
         "limit": 40,
-        "poolSize": 20,
+        "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-action",
@@ -69,7 +69,7 @@
         "poolSize": 13,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-scifi-fantasy",
@@ -80,7 +80,7 @@
         "poolSize": 11,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-mystery",
@@ -91,7 +91,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-documentary",
@@ -102,7 +102,7 @@
         "poolSize": 36,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-reality",
@@ -113,7 +113,7 @@
         "poolSize": 35,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-recent-gems",
@@ -124,7 +124,7 @@
         "poolSize": 68,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-miniseries",
@@ -135,7 +135,7 @@
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-completed-binge",
@@ -146,7 +146,7 @@
         "poolSize": 26,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-ongoing",
@@ -157,7 +157,7 @@
         "poolSize": 46,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-acclaimed",
@@ -168,7 +168,7 @@
         "poolSize": 31,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-fan-favorites",
@@ -179,7 +179,7 @@
         "poolSize": 50,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-tv-classics",
@@ -190,7 +190,7 @@
         "poolSize": 12,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-crime-mystery",
@@ -201,7 +201,7 @@
         "poolSize": 8,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-dramedies",
@@ -212,7 +212,7 @@
         "poolSize": 7,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-docuseries",
@@ -223,7 +223,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-european",
@@ -234,7 +234,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       },
       {
         "id": "uplus-series-adult-animation",
@@ -245,7 +245,7 @@
         "poolSize": 1,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:22Z"
+        "updatedAt": "2026-12-20T03:19:17Z"
       }
     ]
   }

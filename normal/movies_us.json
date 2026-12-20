@@ -6,10 +6,10 @@
       "title": "Tendencias de la semana",
       "titleEn": "Trending This Week",
       "limit": 40,
-      "poolSize": 83,
+      "poolSize": 94,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:21Z"
+      "updatedAt": "2026-12-20T03:19:15Z"
     },
     {
       "id": "movies-top-rated-recent",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-17T20:00:21Z"
+      "updatedAt": "2026-12-20T03:19:15Z"
     }
   ],
   "pool": {
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-action-recent",
@@ -47,7 +47,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-thriller-recent",
@@ -58,7 +58,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-horror-recent",
@@ -69,7 +69,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-comedy-recent",
@@ -80,7 +80,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-scifi-recent",
@@ -91,7 +91,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-drama-recent",
@@ -102,7 +102,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-animation-recent",
@@ -110,10 +110,10 @@
         "title": "Animación para todos",
         "titleEn": "Animated Favorites",
         "limit": 40,
-        "poolSize": 99,
+        "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-crime-recent",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-romance-recent",
@@ -135,7 +135,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-adventure-recent",
@@ -146,7 +146,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-fantasy-recent",
@@ -157,7 +157,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-mystery-recent",
@@ -168,7 +168,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-family-recent",
@@ -176,10 +176,10 @@
         "title": "Noche en familia",
         "titleEn": "Family Movie Night",
         "limit": 40,
-        "poolSize": 91,
+        "poolSize": 88,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-documentary-recent",
@@ -190,7 +190,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-spanish-recent",
@@ -201,7 +201,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-war-history-recent",
@@ -209,10 +209,10 @@
         "title": "Historia y guerra",
         "titleEn": "History & War",
         "limit": 40,
-        "poolSize": 100,
+        "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-korean-recent",
@@ -220,10 +220,10 @@
         "title": "Cine coreano reciente",
         "titleEn": "Korean Cinema",
         "limit": 40,
-        "poolSize": 72,
+        "poolSize": 71,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-critics-acclaimed",
@@ -234,7 +234,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-alltime-blockbusters",
@@ -245,7 +245,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-short-under-100",
@@ -256,7 +256,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       },
       {
         "id": "movies-hidden-gems",
@@ -267,7 +267,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-17T20:00:21Z"
+        "updatedAt": "2026-12-20T03:19:15Z"
       }
     ]
   }

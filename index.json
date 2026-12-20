@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-18T05:17:19Z",
+  "updatedAt": "2026-12-20T03:19:58Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -22,21 +22,21 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt17055444",
+        "id": "tt18270542",
         "type": "movie",
-        "title": "Hershey",
+        "title": "Ray Gunn",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
-        "logo": "https://image.tmdb.org/t/p/w500/AokS5vcC2c02vqbXlYbkaABYKkD.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/eddnqbuR4wCD8qLwHbtuDIgoCTE.png",
         "genres": [
-          "Drama",
-          "Historia",
-          "Romance"
+          "Animación",
+          "Ciencia ficción",
+          "Crimen"
         ],
         "genres_en": [
-          "Drama",
-          "History",
-          "Romance"
+          "Animation",
+          "Science Fiction",
+          "Crime"
         ]
       },
       {
