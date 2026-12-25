@@ -6,10 +6,10 @@
       "title": "Tendencias de la semana",
       "titleEn": "Trending This Week",
       "limit": 40,
-      "poolSize": 92,
+      "poolSize": 87,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:15Z"
+      "updatedAt": "2026-12-25T16:47:34Z"
     },
     {
       "id": "series-top-rated-recent",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:15Z"
+      "updatedAt": "2026-12-25T16:47:34Z"
     }
   ],
   "pool": {
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-crime-recent",
@@ -47,7 +47,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-action-recent",
@@ -58,7 +58,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-scifi-recent",
@@ -69,7 +69,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-comedy-recent",
@@ -77,10 +77,10 @@
         "title": "Comedias para maratonear",
         "titleEn": "Binge-Worthy Comedies",
         "limit": 40,
-        "poolSize": 99,
+        "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-mystery-recent",
@@ -91,7 +91,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-animation-recent",
@@ -102,7 +102,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-anime-recent",
@@ -113,7 +113,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-kdrama-recent",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-spanish-recent",
@@ -135,7 +135,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-documentary-recent",
@@ -146,7 +146,7 @@
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-reality-recent",
@@ -154,10 +154,10 @@
         "title": "Reality y competencia",
         "titleEn": "Reality & Competition",
         "limit": 40,
-        "poolSize": 96,
+        "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-family-recent",
@@ -168,7 +168,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-war-politics-recent",
@@ -179,7 +179,7 @@
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-british-recent",
@@ -190,7 +190,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-mexican-recent",
@@ -201,7 +201,7 @@
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-critics-acclaimed",
@@ -212,7 +212,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-alltime-popular",
@@ -220,10 +220,10 @@
         "title": "Las más populares",
         "titleEn": "All-Time Fan Favorites",
         "limit": 40,
-        "poolSize": 100,
+        "poolSize": 94,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-miniseries-recent",
@@ -231,10 +231,10 @@
         "title": "Miniseries para maratonear",
         "titleEn": "Binge-Worthy Miniseries",
         "limit": 40,
-        "poolSize": 96,
+        "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "series-hidden-gems",
@@ -245,7 +245,7 @@
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:15Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       }
     ]
   }

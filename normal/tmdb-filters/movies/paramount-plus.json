@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 75,
+      "poolSize": 76,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:16Z"
+      "updatedAt": "2026-12-25T16:47:34Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-action",
@@ -33,10 +33,10 @@
         "title": "Acción y aventura",
         "titleEn": "Action & Adventure",
         "limit": 40,
-        "poolSize": 51,
+        "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-thriller",
@@ -47,7 +47,7 @@
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-comedy",
@@ -55,10 +55,10 @@
         "title": "Comedias",
         "titleEn": "Comedies",
         "limit": 40,
-        "poolSize": 42,
+        "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-drama",
@@ -66,10 +66,10 @@
         "title": "Dramas",
         "titleEn": "Dramas",
         "limit": 40,
-        "poolSize": 14,
+        "poolSize": 15,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-horror",
@@ -77,10 +77,10 @@
         "title": "Terror",
         "titleEn": "Horror",
         "limit": 40,
-        "poolSize": 23,
+        "poolSize": 24,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-scifi",
@@ -91,7 +91,7 @@
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-crime",
@@ -99,10 +99,10 @@
         "title": "Crimen",
         "titleEn": "Crime Movies",
         "limit": 40,
-        "poolSize": 15,
+        "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-romance",
@@ -113,7 +113,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-family",
@@ -121,10 +121,10 @@
         "title": "En familia",
         "titleEn": "Family Movies",
         "limit": 40,
-        "poolSize": 58,
+        "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-documentary",
@@ -132,10 +132,10 @@
         "title": "Documentales",
         "titleEn": "Documentaries",
         "limit": 40,
-        "poolSize": 28,
+        "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-animation",
@@ -146,7 +146,7 @@
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-mystery",
@@ -154,10 +154,10 @@
         "title": "Misterio",
         "titleEn": "Mystery",
         "limit": 40,
-        "poolSize": 9,
+        "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-fantasy",
@@ -168,7 +168,7 @@
         "poolSize": 30,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-recent-gems",
@@ -179,7 +179,7 @@
         "poolSize": 56,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-under-100",
@@ -187,10 +187,10 @@
         "title": "Cortas para hoy (< 100 min)",
         "titleEn": "Under 100 Min",
         "limit": 40,
-        "poolSize": 64,
+        "poolSize": 65,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-hidden-gems",
@@ -198,10 +198,10 @@
         "title": "Joyas ocultas",
         "titleEn": "Hidden Gems",
         "limit": 40,
-        "poolSize": 30,
+        "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-acclaimed",
@@ -212,7 +212,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-fan-favorites",
@@ -220,10 +220,10 @@
         "title": "Favoritas de todos los tiempos",
         "titleEn": "All-Time Fan Favorites",
         "limit": 40,
-        "poolSize": 69,
+        "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-90s-2000s",
@@ -234,7 +234,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-last-decade",
@@ -242,10 +242,10 @@
         "title": "Lo mejor de la última década",
         "titleEn": "Best of the Last Decade",
         "limit": 40,
-        "poolSize": 31,
+        "poolSize": 32,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-epics",
@@ -253,10 +253,10 @@
         "title": "Épicas para maratonear (+2 h)",
         "titleEn": "Epic Watch (+2 Hours)",
         "limit": 40,
-        "poolSize": 32,
+        "poolSize": 33,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-romcom",
@@ -267,7 +267,7 @@
         "poolSize": 13,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-scifi-action",
@@ -278,7 +278,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-dark-thrillers",
@@ -286,10 +286,10 @@
         "title": "Suspenso y crimen",
         "titleEn": "Dark Thrillers & Crime",
         "limit": 40,
-        "poolSize": 20,
+        "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-horror-thriller",
@@ -297,10 +297,10 @@
         "title": "Terror y suspenso",
         "titleEn": "Horror Thrillers",
         "limit": 40,
-        "poolSize": 18,
+        "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-family-comedy",
@@ -308,10 +308,10 @@
         "title": "Para reír en familia",
         "titleEn": "Family Comedies",
         "limit": 40,
-        "poolSize": 45,
+        "poolSize": 46,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-music-biopics",
@@ -322,7 +322,7 @@
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-european",
@@ -330,10 +330,10 @@
         "title": "Cine europeo",
         "titleEn": "European Cinema",
         "limit": 40,
-        "poolSize": 19,
+        "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "pplus-movies-asian",
@@ -344,7 +344,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       }
     ]
   }

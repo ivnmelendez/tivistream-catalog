@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-25T16:39:05Z",
+  "updatedAt": "2026-12-25T16:48:27Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -76,23 +76,23 @@
         ]
       },
       {
-        "id": "tt16995302",
-        "type": "movie",
-        "title": "The Man with the Bag",
-        "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/7SGz2lSS2JC2vIsoyfjX9ubYntD.jpg",
-        "title_es": "Misión bolsa mágica",
-        "logo": "https://image.tmdb.org/t/p/w500/qFpfbl1zKyZswhlHvHcwZWjSpz6.png",
-        "logo_en": "https://image.tmdb.org/t/p/w500/cxNapqIxbpCRssRJckLb9YnQ4LA.png",
+        "id": "tt14164922",
+        "type": "series",
+        "title": "Asterix & Obelix: The Big Fight",
+        "year": 2025,
+        "backdrop": "https://image.tmdb.org/t/p/w1280/rLUC7hOsXtYCg1DfUIVpnes4VJX.jpg",
+        "title_es": "Astérix y Obélix: El combate de los jefes",
+        "logo": "https://image.tmdb.org/t/p/w500/ibzy2dErY2KRMsAVL1kgIb86e7i.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/n9QM6x9a7S1ovFFSDYOVV0Kpe4V.png",
         "genres": [
-          "Familia",
-          "Comedia",
-          "Acción"
+          "Animación",
+          "Action & Adventure",
+          "Comedia"
         ],
         "genres_en": [
-          "Family",
-          "Comedy",
-          "Action"
+          "Animation",
+          "Action & Adventure",
+          "Comedy"
         ]
       }
     ]

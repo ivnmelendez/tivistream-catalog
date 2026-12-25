@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 35,
+      "poolSize": 32,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:16Z"
+      "updatedAt": "2026-12-25T16:47:35Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-action",
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-thriller",
@@ -47,7 +47,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-drama",
@@ -69,7 +69,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-horror",
@@ -80,7 +80,7 @@
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-scifi",
@@ -91,7 +91,7 @@
         "poolSize": 85,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-crime",
@@ -102,7 +102,7 @@
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-romance",
@@ -113,7 +113,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-family",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-documentary",
@@ -135,7 +135,7 @@
         "poolSize": 5,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-recent-gems",
@@ -143,10 +143,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 73,
+        "poolSize": 71,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-under-100",
@@ -157,7 +157,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-acclaimed",
@@ -168,7 +168,7 @@
         "poolSize": 47,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-fan-favorites",
@@ -179,7 +179,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-90s-2000s",
@@ -190,7 +190,7 @@
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-last-decade",
@@ -201,7 +201,7 @@
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-epics",
@@ -209,10 +209,10 @@
         "title": "Épicas para maratonear (+2 h)",
         "titleEn": "Epic Watch (+2 Hours)",
         "limit": 40,
-        "poolSize": 69,
+        "poolSize": 68,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-romcom",
@@ -220,10 +220,10 @@
         "title": "Comedias románticas",
         "titleEn": "Romantic Comedies",
         "limit": 40,
-        "poolSize": 64,
+        "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-scifi-action",
@@ -234,7 +234,7 @@
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-dark-thrillers",
@@ -245,7 +245,7 @@
         "poolSize": 40,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-horror-thriller",
@@ -256,7 +256,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-family-comedy",
@@ -267,7 +267,7 @@
         "poolSize": 84,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-music-biopics",
@@ -278,7 +278,7 @@
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "uplus-movies-european",
@@ -289,7 +289,7 @@
         "poolSize": 41,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       }
     ]
   }

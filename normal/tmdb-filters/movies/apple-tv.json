@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 38,
+      "poolSize": 39,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:16Z"
+      "updatedAt": "2026-12-25T16:47:34Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-action",
@@ -36,7 +36,7 @@
         "poolSize": 12,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-thriller",
@@ -47,7 +47,7 @@
         "poolSize": 5,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-drama",
@@ -69,7 +69,7 @@
         "poolSize": 26,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-scifi",
@@ -80,7 +80,7 @@
         "poolSize": 2,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-crime",
@@ -91,7 +91,7 @@
         "poolSize": 5,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-romance",
@@ -102,7 +102,7 @@
         "poolSize": 8,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-family",
@@ -110,10 +110,10 @@
         "title": "En familia",
         "titleEn": "Family Movies",
         "limit": 40,
-        "poolSize": 32,
+        "poolSize": 33,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-documentary",
@@ -124,7 +124,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-animation",
@@ -135,7 +135,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-fantasy",
@@ -146,7 +146,7 @@
         "poolSize": 5,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-recent-gems",
@@ -154,10 +154,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 43,
+        "poolSize": 42,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-under-100",
@@ -168,7 +168,7 @@
         "poolSize": 39,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-hidden-gems",
@@ -179,7 +179,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-acclaimed",
@@ -190,7 +190,7 @@
         "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-fan-favorites",
@@ -198,10 +198,10 @@
         "title": "Favoritas de todos los tiempos",
         "titleEn": "All-Time Fan Favorites",
         "limit": 40,
-        "poolSize": 37,
+        "poolSize": 38,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-90s-2000s",
@@ -212,7 +212,7 @@
         "poolSize": 6,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-last-decade",
@@ -223,7 +223,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-epics",
@@ -234,7 +234,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-romcom",
@@ -245,7 +245,7 @@
         "poolSize": 7,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-scifi-action",
@@ -256,7 +256,7 @@
         "poolSize": 5,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-dark-thrillers",
@@ -267,7 +267,18 @@
         "poolSize": 2,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
+      },
+      {
+        "id": "atv-movies-horror-thriller",
+        "file": "rows/atv-movies-horror-thriller.json",
+        "title": "Terror y suspenso",
+        "titleEn": "Horror Thrillers",
+        "limit": 40,
+        "poolSize": 1,
+        "itemRotation": "daily",
+        "refresh": "daily",
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-family-comedy",
@@ -278,7 +289,7 @@
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-music-biopics",
@@ -289,7 +300,7 @@
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       },
       {
         "id": "atv-movies-european",
@@ -300,7 +311,7 @@
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:34Z"
       }
     ]
   }

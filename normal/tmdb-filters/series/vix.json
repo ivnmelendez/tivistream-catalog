@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 68,
+      "poolSize": 67,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:17Z"
+      "updatedAt": "2026-12-25T16:47:35Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 96,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-drama",
@@ -33,10 +33,10 @@
         "title": "Drama y suspenso",
         "titleEn": "Drama & Mystery",
         "limit": 40,
-        "poolSize": 99,
+        "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-crime",
@@ -47,7 +47,7 @@
         "poolSize": 27,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 97,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-action",
@@ -69,7 +69,7 @@
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-scifi-fantasy",
@@ -77,10 +77,10 @@
         "title": "Ciencia ficción y fantasía",
         "titleEn": "Sci-Fi & Fantasy",
         "limit": 40,
-        "poolSize": 9,
+        "poolSize": 8,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-mystery",
@@ -91,7 +91,7 @@
         "poolSize": 25,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-documentary",
@@ -102,7 +102,7 @@
         "poolSize": 16,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-family",
@@ -110,10 +110,10 @@
         "title": "En familia",
         "titleEn": "Family Shows",
         "limit": 40,
-        "poolSize": 62,
+        "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-reality",
@@ -124,7 +124,7 @@
         "poolSize": 11,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-mexican",
@@ -132,10 +132,10 @@
         "title": "Series mexicanas",
         "titleEn": "Mexican Series",
         "limit": 40,
-        "poolSize": 99,
+        "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-recent-gems",
@@ -143,10 +143,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 61,
+        "poolSize": 60,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-miniseries",
@@ -154,10 +154,10 @@
         "title": "Miniseries",
         "titleEn": "Miniseries",
         "limit": 40,
-        "poolSize": 19,
+        "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-completed-binge",
@@ -168,7 +168,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-ongoing",
@@ -176,10 +176,10 @@
         "title": "En emisión y nuevas temporadas",
         "titleEn": "Ongoing & Returning Series",
         "limit": 40,
-        "poolSize": 44,
+        "poolSize": 42,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-acclaimed",
@@ -190,7 +190,7 @@
         "poolSize": 91,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-fan-favorites",
@@ -201,7 +201,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-tv-classics",
@@ -212,7 +212,7 @@
         "poolSize": 98,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-crime-mystery",
@@ -223,7 +223,7 @@
         "poolSize": 7,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-dramedies",
@@ -234,7 +234,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-docuseries",
@@ -245,7 +245,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-european",
@@ -256,7 +256,7 @@
         "poolSize": 17,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-series-adult-animation",
@@ -267,7 +267,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:17Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       }
     ]
   }

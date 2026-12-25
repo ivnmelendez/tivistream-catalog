@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 39,
+      "poolSize": 40,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-20T03:19:16Z"
+      "updatedAt": "2026-12-25T16:47:35Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-action",
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-thriller",
@@ -44,10 +44,10 @@
         "title": "Suspenso",
         "titleEn": "Thrillers",
         "limit": 40,
-        "poolSize": 87,
+        "poolSize": 86,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-drama",
@@ -69,7 +69,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-horror",
@@ -80,7 +80,7 @@
         "poolSize": 54,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-scifi",
@@ -91,7 +91,7 @@
         "poolSize": 37,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-crime",
@@ -102,7 +102,7 @@
         "poolSize": 50,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-romance",
@@ -113,7 +113,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-family",
@@ -121,10 +121,10 @@
         "title": "En familia",
         "titleEn": "Family Movies",
         "limit": 40,
-        "poolSize": 60,
+        "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-documentary",
@@ -132,10 +132,10 @@
         "title": "Documentales",
         "titleEn": "Documentaries",
         "limit": 40,
-        "poolSize": 8,
+        "poolSize": 6,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-mexican",
@@ -146,7 +146,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-recent-gems",
@@ -154,10 +154,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 63,
+        "poolSize": 64,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-under-100",
@@ -168,7 +168,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-acclaimed",
@@ -179,7 +179,7 @@
         "poolSize": 40,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-fan-favorites",
@@ -187,10 +187,10 @@
         "title": "Favoritas de todos los tiempos",
         "titleEn": "All-Time Fan Favorites",
         "limit": 40,
-        "poolSize": 87,
+        "poolSize": 88,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-90s-2000s",
@@ -198,10 +198,10 @@
         "title": "Clásicos de los 90 y 2000",
         "titleEn": "90s & 2000s Classics",
         "limit": 40,
-        "poolSize": 29,
+        "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-last-decade",
@@ -212,7 +212,7 @@
         "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-epics",
@@ -223,7 +223,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-romcom",
@@ -231,10 +231,10 @@
         "title": "Comedias románticas",
         "titleEn": "Romantic Comedies",
         "limit": 40,
-        "poolSize": 52,
+        "poolSize": 54,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-scifi-action",
@@ -245,7 +245,7 @@
         "poolSize": 24,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-dark-thrillers",
@@ -253,10 +253,10 @@
         "title": "Suspenso y crimen",
         "titleEn": "Dark Thrillers & Crime",
         "limit": 40,
-        "poolSize": 28,
+        "poolSize": 27,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-horror-thriller",
@@ -267,7 +267,7 @@
         "poolSize": 17,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-family-comedy",
@@ -278,7 +278,7 @@
         "poolSize": 38,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-music-biopics",
@@ -289,7 +289,7 @@
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-european",
@@ -297,10 +297,10 @@
         "title": "Cine europeo",
         "titleEn": "European Cinema",
         "limit": 40,
-        "poolSize": 42,
+        "poolSize": 43,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       },
       {
         "id": "vix-movies-asian",
@@ -311,7 +311,7 @@
         "poolSize": 4,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-20T03:19:16Z"
+        "updatedAt": "2026-12-25T16:47:35Z"
       }
     ]
   }
