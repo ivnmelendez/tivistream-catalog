@@ -9,7 +9,7 @@
       "poolSize": 74,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:35Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     },
     {
       "id": "atv-series-originals",
@@ -20,7 +20,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:35Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     }
   ],
   "pool": {
@@ -36,7 +36,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-drama",
@@ -47,7 +47,7 @@
         "poolSize": 65,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-crime",
@@ -58,7 +58,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-comedy",
@@ -69,7 +69,7 @@
         "poolSize": 41,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-action",
@@ -80,7 +80,7 @@
         "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-scifi-fantasy",
@@ -91,7 +91,7 @@
         "poolSize": 22,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-mystery",
@@ -102,7 +102,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-documentary",
@@ -113,7 +113,7 @@
         "poolSize": 52,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-family",
@@ -124,7 +124,7 @@
         "poolSize": 16,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-reality",
@@ -135,7 +135,7 @@
         "poolSize": 4,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-animation",
@@ -146,7 +146,7 @@
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-war-politics",
@@ -157,7 +157,7 @@
         "poolSize": 6,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-recent-gems",
@@ -168,7 +168,7 @@
         "poolSize": 65,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-miniseries",
@@ -179,7 +179,7 @@
         "poolSize": 51,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-hidden-gems",
@@ -190,7 +190,7 @@
         "poolSize": 44,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-completed-binge",
@@ -201,7 +201,7 @@
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-ongoing",
@@ -212,7 +212,7 @@
         "poolSize": 43,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-acclaimed",
@@ -223,7 +223,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-fan-favorites",
@@ -234,7 +234,7 @@
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-tv-classics",
@@ -245,7 +245,7 @@
         "poolSize": 2,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-crime-mystery",
@@ -256,7 +256,7 @@
         "poolSize": 12,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-dramedies",
@@ -267,7 +267,7 @@
         "poolSize": 22,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-docuseries",
@@ -278,7 +278,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-european",
@@ -289,7 +289,7 @@
         "poolSize": 47,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "atv-series-adult-animation",
@@ -300,7 +300,7 @@
         "poolSize": 6,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       }
     ]
   }

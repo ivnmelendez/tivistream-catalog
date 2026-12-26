@@ -6,10 +6,10 @@
       "title": "Estrenos recientes",
       "titleEn": "New Releases",
       "limit": 40,
-      "poolSize": 76,
+      "poolSize": 75,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:34Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-action",
@@ -36,7 +36,7 @@
         "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-thriller",
@@ -47,7 +47,7 @@
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-comedy",
@@ -55,10 +55,10 @@
         "title": "Comedias",
         "titleEn": "Comedies",
         "limit": 40,
-        "poolSize": 44,
+        "poolSize": 43,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-drama",
@@ -69,7 +69,7 @@
         "poolSize": 15,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-horror",
@@ -80,7 +80,7 @@
         "poolSize": 24,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-scifi",
@@ -91,7 +91,7 @@
         "poolSize": 18,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-crime",
@@ -102,7 +102,7 @@
         "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-romance",
@@ -113,7 +113,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-family",
@@ -124,7 +124,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-documentary",
@@ -135,7 +135,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-animation",
@@ -146,7 +146,7 @@
         "poolSize": 34,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-mystery",
@@ -157,7 +157,7 @@
         "poolSize": 10,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-fantasy",
@@ -165,10 +165,10 @@
         "title": "Fantasía",
         "titleEn": "Fantasy",
         "limit": 40,
-        "poolSize": 30,
+        "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-recent-gems",
@@ -176,10 +176,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 56,
+        "poolSize": 55,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-under-100",
@@ -190,7 +190,7 @@
         "poolSize": 65,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-hidden-gems",
@@ -201,7 +201,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-acclaimed",
@@ -212,7 +212,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-fan-favorites",
@@ -223,7 +223,7 @@
         "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-90s-2000s",
@@ -234,7 +234,7 @@
         "poolSize": 28,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-last-decade",
@@ -245,7 +245,7 @@
         "poolSize": 32,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-epics",
@@ -256,7 +256,7 @@
         "poolSize": 33,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-romcom",
@@ -267,7 +267,7 @@
         "poolSize": 13,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-scifi-action",
@@ -278,7 +278,7 @@
         "poolSize": 29,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-dark-thrillers",
@@ -289,7 +289,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-horror-thriller",
@@ -300,7 +300,7 @@
         "poolSize": 19,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-family-comedy",
@@ -311,7 +311,7 @@
         "poolSize": 46,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-music-biopics",
@@ -322,7 +322,7 @@
         "poolSize": 23,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-european",
@@ -333,7 +333,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-movies-asian",
@@ -344,7 +344,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       }
     ]
   }

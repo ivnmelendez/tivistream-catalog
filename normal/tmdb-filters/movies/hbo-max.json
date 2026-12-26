@@ -9,7 +9,7 @@
       "poolSize": 100,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:34Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     }
   ],
   "pool": {
@@ -25,7 +25,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-action",
@@ -36,7 +36,7 @@
         "poolSize": 53,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-thriller",
@@ -47,7 +47,7 @@
         "poolSize": 65,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-comedy",
@@ -58,7 +58,7 @@
         "poolSize": 51,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-drama",
@@ -69,7 +69,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-horror",
@@ -80,7 +80,7 @@
         "poolSize": 63,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-scifi",
@@ -91,7 +91,7 @@
         "poolSize": 42,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-crime",
@@ -102,7 +102,7 @@
         "poolSize": 38,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-romance",
@@ -113,7 +113,7 @@
         "poolSize": 36,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-family",
@@ -124,7 +124,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-documentary",
@@ -135,7 +135,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-animation",
@@ -146,7 +146,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-mystery",
@@ -157,7 +157,7 @@
         "poolSize": 39,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-fantasy",
@@ -168,7 +168,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-boxoffice",
@@ -179,7 +179,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-spanish",
@@ -190,7 +190,7 @@
         "poolSize": 85,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-war-history",
@@ -201,7 +201,7 @@
         "poolSize": 86,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-recent-gems",
@@ -212,7 +212,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-under-100",
@@ -223,7 +223,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-hidden-gems",
@@ -234,7 +234,7 @@
         "poolSize": 76,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-acclaimed",
@@ -245,7 +245,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-fan-favorites",
@@ -256,7 +256,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-90s-2000s",
@@ -267,7 +267,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-last-decade",
@@ -278,7 +278,7 @@
         "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-epics",
@@ -289,7 +289,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-romcom",
@@ -300,7 +300,7 @@
         "poolSize": 94,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-scifi-action",
@@ -311,7 +311,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-dark-thrillers",
@@ -322,7 +322,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-horror-thriller",
@@ -333,7 +333,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-family-comedy",
@@ -344,7 +344,7 @@
         "poolSize": 92,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-music-biopics",
@@ -355,7 +355,7 @@
         "poolSize": 94,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-european",
@@ -366,7 +366,7 @@
         "poolSize": 100,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "max-movies-asian",
@@ -377,7 +377,7 @@
         "poolSize": 12,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:34Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       }
     ]
   }

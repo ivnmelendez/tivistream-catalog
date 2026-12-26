@@ -9,7 +9,7 @@
       "poolSize": 73,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:35Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     },
     {
       "id": "pplus-series-originals",
@@ -20,7 +20,7 @@
       "poolSize": 56,
       "itemRotation": "none",
       "refresh": "daily",
-      "updatedAt": "2026-12-25T16:47:35Z"
+      "updatedAt": "2026-12-26T01:59:15Z"
     }
   ],
   "pool": {
@@ -36,7 +36,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-drama",
@@ -47,7 +47,7 @@
         "poolSize": 55,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-crime",
@@ -58,7 +58,7 @@
         "poolSize": 36,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-comedy",
@@ -69,7 +69,7 @@
         "poolSize": 45,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-action",
@@ -80,7 +80,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-scifi-fantasy",
@@ -91,7 +91,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-mystery",
@@ -102,7 +102,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-documentary",
@@ -113,7 +113,7 @@
         "poolSize": 14,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-family",
@@ -124,7 +124,7 @@
         "poolSize": 49,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-reality",
@@ -135,7 +135,7 @@
         "poolSize": 50,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-animation",
@@ -146,7 +146,7 @@
         "poolSize": 60,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-war-politics",
@@ -157,7 +157,7 @@
         "poolSize": 3,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-recent-gems",
@@ -165,10 +165,10 @@
         "title": "Joyas recientes",
         "titleEn": "Recent Gems",
         "limit": 40,
-        "poolSize": 72,
+        "poolSize": 71,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-miniseries",
@@ -179,7 +179,7 @@
         "poolSize": 26,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-hidden-gems",
@@ -190,7 +190,7 @@
         "poolSize": 57,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-completed-binge",
@@ -201,7 +201,7 @@
         "poolSize": 70,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-ongoing",
@@ -212,7 +212,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-acclaimed",
@@ -223,7 +223,7 @@
         "poolSize": 71,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-fan-favorites",
@@ -234,7 +234,7 @@
         "poolSize": 99,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-tv-classics",
@@ -245,7 +245,7 @@
         "poolSize": 59,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-crime-mystery",
@@ -256,7 +256,7 @@
         "poolSize": 16,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-dramedies",
@@ -267,7 +267,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-docuseries",
@@ -278,7 +278,7 @@
         "poolSize": 4,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-european",
@@ -289,7 +289,7 @@
         "poolSize": 20,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       },
       {
         "id": "pplus-series-adult-animation",
@@ -300,7 +300,7 @@
         "poolSize": 21,
         "itemRotation": "daily",
         "refresh": "daily",
-        "updatedAt": "2026-12-25T16:47:35Z"
+        "updatedAt": "2026-12-26T01:59:15Z"
       }
     ]
   }
