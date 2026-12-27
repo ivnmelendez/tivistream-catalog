@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-26T01:59:35Z",
+  "updatedAt": "2026-12-27T04:26:10Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -22,19 +22,20 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt39196981",
+        "id": "tt38686316",
         "type": "movie",
-        "title": "Chronovisor",
+        "title": "Ghost Soldier",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/s3qfgrfNLVIXM5H6mqiIbHsPIgc.jpg",
-        "logo": "https://image.tmdb.org/t/p/w500/c0clFWAvZUHJhOFTuB8ZhD5hZJq.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/oG2xaOERbYKs9RtEtOBkkDqqChb.jpg",
+        "title_es": "El Ángel Guardián",
+        "logo": "https://image.tmdb.org/t/p/w500/wLNBiQT6kWvp6vfFGl4dNfel8vp.png",
         "genres": [
-          "Ciencia ficción",
-          "Misterio"
+          "Acción",
+          "Suspense"
         ],
         "genres_en": [
-          "Science Fiction",
-          "Mystery"
+          "Action",
+          "Thriller"
         ]
       },
       {
