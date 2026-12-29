@@ -1,8 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "",
+  "updatedAt": "2026-12-29T18:26:15Z",
   "hiddenIds": [],
   "pinnedIds": [],
-  "overrides": {},
+  "overrides": {
+    "2620511": {
+      "channels": [
+        "MX | TVC DEPORTES"
+      ]
+    }
+  },
   "customEvents": []
 }

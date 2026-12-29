@@ -70,6 +70,7 @@ interface NormalizedSportsEvent {
   isLive: boolean;
   durationMinutes?: number;
   pinned?: boolean;
+  channels?: string[];
 }
 
 interface SportsEventOverride {
@@ -78,6 +79,18 @@ interface SportsEventOverride {
   forceLive?: boolean;
   event?: string;
   league?: string;
+  channels?: string[];
+}
+
+interface FollowingTargetConfig {
+  id: string;
+  type: "team" | "league";
+  teamId?: string;
+  leagueId?: string;
+  name: string;
+  sport?: string;
+  badge?: string;
+  banner?: string;
 }
 
 interface SportsOverridesFile {
@@ -85,7 +98,59 @@ interface SportsOverridesFile {
   pinnedIds?: string[];
   overrides?: Record<string, SportsEventOverride>;
   customEvents?: Partial<NormalizedSportsEvent>[];
+  following?: FollowingTargetConfig[];
 }
+
+const DEFAULT_FOLLOWING_TARGETS: FollowingTargetConfig[] = [
+  {
+    id: "league-4350",
+    type: "league",
+    leagueId: "4350",
+    name: "Liga MX",
+    sport: "Soccer",
+    badge: "https://r2.thesportsdb.com/images/media/league/badge/mav5rx1686157960.png",
+  },
+  {
+    id: "league-4391",
+    type: "league",
+    leagueId: "4391",
+    name: "NFL",
+    sport: "American Football",
+    badge: "https://r2.thesportsdb.com/images/media/league/badge/0z0j131793688031.png",
+  },
+  {
+    id: "league-4387",
+    type: "league",
+    leagueId: "4387",
+    name: "NBA",
+    sport: "Basketball",
+    badge: "https://r2.thesportsdb.com/images/media/league/badge/frdjqy1536585083.png",
+  },
+  {
+    id: "team-133738",
+    type: "team",
+    teamId: "133738",
+    name: "Real Madrid",
+    sport: "Soccer",
+    badge: "https://r2.thesportsdb.com/images/media/team/badge/vwvwrw1473502969.png",
+  },
+  {
+    id: "team-133739",
+    type: "team",
+    teamId: "133739",
+    name: "Barcelona",
+    sport: "Soccer",
+    badge: "https://r2.thesportsdb.com/images/media/team/badge/wq9sir1639406443.png",
+  },
+  {
+    id: "team-144766",
+    type: "team",
+    teamId: "144766",
+    name: "Barcelona Femení",
+    sport: "Soccer",
+    badge: "https://r2.thesportsdb.com/images/media/team/badge/2we5kr1641409884.png",
+  },
+];
 
 function formatUtcDate(date: Date): string {
   const y = date.getUTCFullYear();
@@ -340,6 +405,9 @@ async function handleSportsToday(
         typeof ce?.durationMinutes === "number" && ce.durationMinutes > 0
           ? Math.round(ce.durationMinutes)
           : undefined;
+      const customChannels = Array.isArray(ce?.channels)
+        ? ce.channels.map((c) => cleanStr(c)).filter(Boolean)
+        : [];
       byId.set(id, {
         id,
         event: eventName,
@@ -360,6 +428,7 @@ async function handleSportsToday(
         isLive: Boolean(ce?.isLive),
         ...(duration ? { durationMinutes: duration } : {}),
         ...(ce?.pinned || pinnedRank.has(id) ? { pinned: true } : {}),
+        ...(customChannels.length > 0 ? { channels: customChannels } : {}),
       });
     }
   }
@@ -370,6 +439,9 @@ async function handleSportsToday(
     const ov = perEventOverrides[id];
     const isPinned = Boolean(ev.pinned) || pinnedRank.has(id);
     if (ov || isPinned) {
+      const ovChannels = Array.isArray(ov?.channels)
+        ? ov.channels.map((c) => cleanStr(c)).filter(Boolean)
+        : [];
       const merged: NormalizedSportsEvent = {
         ...ev,
         event: cleanStr(ov?.event) || ev.event,
@@ -380,6 +452,7 @@ async function handleSportsToday(
           : {}),
         ...(ov?.forceLive ? { isLive: true, status: ev.status || "LIVE" } : {}),
         ...(isPinned ? { pinned: true } : {}),
+        ...(ovChannels.length > 0 ? { channels: ovChannels } : {}),
       };
       events.push(merged);
     } else {
@@ -799,6 +872,170 @@ async function handleRatingsBatch(
   });
 }
 
+async function fetchJsonSafe(url: string): Promise<any> {
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "Accept": "application/json",
+        "User-Agent": "tivistream-catalog-cdn/1.0",
+      },
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+async function handleSportsFollowing(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.get("refresh") === "1";
+  const cacheKey = new Request(`${url.origin}/sports/following.json`, { method: "GET" });
+  const cache = caches.default;
+
+  if (!bypassCache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      headers.set("X-Sports-Cache", "EDGE-HIT");
+      return new Response(request.method === "HEAD" ? null : cached.body, {
+        status: cached.status,
+        headers,
+      });
+    }
+  }
+
+  const apiKey = (env.SPORTSDB_API_KEY || "123").trim() || "123";
+  const overridesFile = await fetchSportsOverrides(bypassCache);
+  const perEventOverrides =
+    overridesFile.overrides && typeof overridesFile.overrides === "object"
+      ? overridesFile.overrides
+      : {};
+  const targets =
+    Array.isArray(overridesFile.following) && overridesFile.following.length > 0
+      ? overridesFile.following
+      : DEFAULT_FOLLOWING_TARGETS;
+
+  const items = [];
+  let totalEvents = 0;
+  for (const target of targets) {
+    let badge = cleanStr(target.badge);
+    let banner = cleanStr(target.banner);
+    let displayName = cleanStr(target.name);
+    let rawEvents: any[] = [];
+
+    if (target.type === "team" && target.teamId) {
+      const tid = encodeURIComponent(target.teamId);
+      if (!badge) {
+        const teamData = await fetchJsonSafe(
+          `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/lookupteam.php?id=${tid}`
+        );
+        const t = Array.isArray(teamData?.teams) ? teamData.teams[0] : null;
+        if (t) {
+          badge = badge || cleanStr(t.strBadge) || cleanStr(t.strTeamBadge);
+          banner = banner || cleanStr(t.strFanart1) || cleanStr(t.strBanner) || cleanStr(t.strStadiumThumb);
+          displayName = displayName || cleanStr(t.strTeam);
+        }
+      }
+      const nextData = await fetchJsonSafe(
+        `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/eventsnext.php?id=${tid}`
+      );
+      rawEvents = Array.isArray(nextData?.events) ? nextData.events : [];
+    } else if (target.type === "league" && target.leagueId) {
+      const lid = encodeURIComponent(target.leagueId);
+      if (!badge) {
+        const leagueData = await fetchJsonSafe(
+          `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/lookupleague.php?id=${lid}`
+        );
+        const l = Array.isArray(leagueData?.leagues) ? leagueData.leagues[0] : null;
+        if (l) {
+          badge = badge || cleanStr(l.strBadge) || cleanStr(l.strLogo);
+          banner = banner || cleanStr(l.strFanart1) || cleanStr(l.strBanner) || cleanStr(l.strPoster);
+          displayName = displayName || cleanStr(l.strLeague);
+        }
+      }
+      const nextData = await fetchJsonSafe(
+        `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(apiKey)}/eventsnextleague.php?id=${lid}`
+      );
+      rawEvents = Array.isArray(nextData?.events) ? nextData.events : [];
+    }
+
+    const cutoffMs = Date.now() + 21 * 24 * 60 * 60 * 1000;
+    const events: NormalizedSportsEvent[] = [];
+    for (const raw of rawEvents) {
+      const id = cleanStr(raw?.idEvent);
+      const eventName = cleanStr(raw?.strEvent);
+      if (!id || !eventName) continue;
+      const date = cleanStr(raw?.dateEvent);
+      const time = cleanStr(raw?.strTime);
+      const timestamp = cleanStr(raw?.strTimestamp) || (date && time ? `${date}T${time}Z` : "");
+      if (target.type === "league" && date) {
+        const evMs = Date.parse(timestamp || `${date}T00:00:00Z`);
+        if (!Number.isNaN(evMs) && evMs > cutoffMs) continue;
+      }
+      const ov = perEventOverrides[id];
+      const ovChannels = Array.isArray(ov?.channels)
+        ? ov.channels.map((c: unknown) => cleanStr(c)).filter(Boolean)
+        : [];
+      events.push({
+        id,
+        event: cleanStr(ov?.event) || eventName,
+        home: cleanStr(raw?.strHomeTeam),
+        away: cleanStr(raw?.strAwayTeam),
+        sport: cleanStr(raw?.strSport) || cleanStr(target.sport) || "Soccer",
+        league: cleanStr(ov?.league) || cleanStr(raw?.strLeague),
+        leagueId: cleanStr(raw?.idLeague),
+        date,
+        time,
+        timestamp,
+        thumb: cleanStr(ov?.thumb) || cleanStr(raw?.strThumb) || cleanStr(raw?.strBanner),
+        homeBadge: cleanStr(raw?.strHomeTeamBadge),
+        awayBadge: cleanStr(raw?.strAwayTeamBadge),
+        homeScore: cleanScore(raw?.intHomeScore),
+        awayScore: cleanScore(raw?.intAwayScore),
+        status: cleanStr(raw?.strStatus),
+        isLive: Boolean(ov?.forceLive),
+        ...(ovChannels.length > 0 ? { channels: ovChannels } : {}),
+      });
+    }
+    totalEvents += events.length;
+
+    items.push({
+      id: target.id,
+      type: target.type,
+      teamId: target.teamId || "",
+      leagueId: target.leagueId || "",
+      name: displayName || target.name,
+      sport: target.sport || "Soccer",
+      badge,
+      banner,
+      events,
+    });
+  }
+
+  const payload = JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    items,
+  });
+
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Cache-Control": totalEvents > 0 ? "public, max-age=1800, s-maxage=1800" : "no-store",
+    "X-Sports-Cache": "MISS",
+  });
+
+  const response = new Response(payload, { status: 200, headers });
+  if (request.method === "GET" && totalEvents > 0) {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return request.method === "HEAD" ? new Response(null, { status: 200, headers }) : response;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (request.method === "OPTIONS") {
@@ -825,6 +1062,10 @@ export default {
 
     if (pathname === "/sports/today.json") {
       return handleSportsToday(request, env, ctx);
+    }
+
+    if (pathname === "/sports/following.json") {
+      return handleSportsFollowing(request, env, ctx);
     }
 
     // Only allow clean JSON paths from the catalog repo

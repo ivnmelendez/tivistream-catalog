@@ -25,6 +25,9 @@ from urllib.parse import urlparse
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OVERRIDES_PATH = REPO_ROOT / "sports_overrides.json"
 INDEX_PATH = REPO_ROOT / "index.json"
+CACHE_DIR = REPO_ROOT / ".cache"
+XTREAM_CONFIG_PATH = CACHE_DIR / "xtream_sports_config.json"
+XTREAM_CHANNELS_CACHE_PATH = CACHE_DIR / "xtream_live_channels.json"
 DEFAULT_WORKER_ORIGIN = "https://tivistream-catalog-cdn.community-addons.workers.dev"
 DEFAULT_R2_PUBLIC_BASE = "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev"
 
@@ -192,6 +195,7 @@ def set_event_override(
     event_title: str | None = None,
     league: str | None = None,
     pinned: bool | None = None,
+    channels: list[str] | None = None,
 ) -> dict:
     data = load_overrides()
     eid = str(event_id).strip()
@@ -206,6 +210,9 @@ def set_event_override(
         ov["event"] = event_title.strip()
     if league and league.strip():
         ov["league"] = league.strip()
+    clean_channels = list(dict.fromkeys(str(c).strip() for c in (channels or []) if str(c).strip()))
+    if clean_channels:
+        ov["channels"] = clean_channels
 
     if ov:
         data["overrides"][eid] = ov
@@ -248,6 +255,7 @@ def add_or_update_custom_event(
     thumb: str,
     pinned: bool,
     force_live: bool,
+    channels: list[str] | None = None,
 ) -> dict:
     data = load_overrides()
     utc_dt = local_dt.astimezone(timezone.utc)
@@ -259,6 +267,7 @@ def add_or_update_custom_event(
     clean_away = away.strip()
     clean_title = title.strip() or (f"{clean_home} vs {clean_away}" if clean_home and clean_away else clean_home or clean_away)
     eid = (event_id or "").strip() or make_custom_event_id(clean_title, date_str)
+    clean_channels = list(dict.fromkeys(str(c).strip() for c in (channels or []) if str(c).strip()))
 
     entry = {
         "id": eid,
@@ -281,6 +290,8 @@ def add_or_update_custom_event(
         "durationMinutes": int(duration_minutes) if duration_minutes > 0 else 180,
         "pinned": bool(pinned),
     }
+    if clean_channels:
+        entry["channels"] = clean_channels
 
     existing_idx = next((i for i, e in enumerate(data["customEvents"]) if str(e.get("id") or "") == eid), -1)
     if existing_idx >= 0:
@@ -439,3 +450,137 @@ def count_active_overrides() -> int:
         + len(data.get("overrides") or {})
         + len(data.get("customEvents") or [])
     )
+
+
+# --- Local Xtream Codes credentials & live channels cache (never committed; stored in .cache/) ---
+
+
+def load_xtream_config() -> dict:
+    empty = {"server": "", "username": "", "password": ""}
+    if not XTREAM_CONFIG_PATH.exists():
+        return empty
+    try:
+        raw = json.loads(XTREAM_CONFIG_PATH.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return empty
+        return {
+            "server": str(raw.get("server") or "").strip().rstrip("/"),
+            "username": str(raw.get("username") or "").strip(),
+            "password": str(raw.get("password") or "").strip(),
+        }
+    except Exception:
+        return empty
+
+
+def save_xtream_config(server: str, username: str, password: str) -> dict:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    clean = {
+        "server": str(server or "").strip().rstrip("/"),
+        "username": str(username or "").strip(),
+        "password": str(password or "").strip(),
+    }
+    tmp = XTREAM_CONFIG_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(clean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(XTREAM_CONFIG_PATH)
+    return clean
+
+
+def load_cached_xtream_channels() -> dict:
+    empty = {"fetchedAt": "", "server": "", "channels": []}
+    if not XTREAM_CHANNELS_CACHE_PATH.exists():
+        return empty
+    try:
+        raw = json.loads(XTREAM_CHANNELS_CACHE_PATH.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            return empty
+        channels = raw.get("channels") if isinstance(raw.get("channels"), list) else []
+        return {
+            "fetchedAt": str(raw.get("fetchedAt") or ""),
+            "server": str(raw.get("server") or ""),
+            "channels": channels,
+        }
+    except Exception:
+        return empty
+
+
+def refresh_xtream_channels(
+    server: str | None = None,
+    username: str | None = None,
+    password: str | None = None,
+) -> dict:
+    """
+    Fetches live categories + live streams from the configured Xtream Codes server
+    and caches them locally in `.cache/xtream_live_channels.json`.
+    Only called when the user explicitly clicks the refresh/update button.
+    """
+    import requests
+
+    cfg = load_xtream_config()
+    srv = (server if server is not None else cfg["server"]).strip().rstrip("/")
+    usr = (username if username is not None else cfg["username"]).strip()
+    pwd = (password if password is not None else cfg["password"]).strip()
+    if not srv or not usr or not pwd:
+        raise ValueError("Faltan credenciales de Xtream Codes (Servidor, Usuario o Contraseña).")
+    if not srv.startswith("http://") and not srv.startswith("https://"):
+        srv = "http://" + srv
+
+    base_url = f"{srv}/player_api.php"
+    headers = {"User-Agent": "TiviStreamCatalogManager/2.0"}
+
+    cat_map: dict[str, str] = {}
+    try:
+        r_cat = requests.get(
+            base_url,
+            params={"username": usr, "password": pwd, "action": "get_live_categories"},
+            headers=headers,
+            timeout=25,
+        )
+        r_cat.raise_for_status()
+        cats = r_cat.json()
+        if isinstance(cats, list):
+            for c in cats:
+                if isinstance(c, dict):
+                    cid = str(c.get("category_id") or "").strip()
+                    cname = str(c.get("category_name") or "").strip()
+                    if cid:
+                        cat_map[cid] = cname
+    except Exception:
+        pass
+
+    r_streams = requests.get(
+        base_url,
+        params={"username": usr, "password": pwd, "action": "get_live_streams"},
+        headers=headers,
+        timeout=45,
+    )
+    r_streams.raise_for_status()
+    streams = r_streams.json()
+    if not isinstance(streams, list):
+        raise RuntimeError("El servidor Xtream no devolvió una lista válida de canales en vivo.")
+
+    channels: list[dict] = []
+    for s in streams:
+        if not isinstance(s, dict):
+            continue
+        name = str(s.get("name") or "").strip()
+        if not name:
+            continue
+        cid = str(s.get("category_id") or "").strip()
+        channels.append(
+            {
+                "id": str(s.get("stream_id") or "").strip(),
+                "name": name,
+                "category": cat_map.get(cid, ""),
+            }
+        )
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "fetchedAt": _now_iso(),
+        "server": srv,
+        "channels": channels,
+    }
+    tmp = XTREAM_CHANNELS_CACHE_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(XTREAM_CHANNELS_CACHE_PATH)
+    return payload

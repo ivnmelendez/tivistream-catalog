@@ -597,35 +597,128 @@ class BannerThumbLoader(QObject):
         return None
 
 
+class XtreamRefreshWorker(QThread):
+    finished_ok = Signal(dict)
+    failed = Signal(str)
+
+    def __init__(self, server: str | None = None, username: str | None = None, password: str | None = None):
+        super().__init__()
+        self.server = server
+        self.username = username
+        self.password = password
+
+    def run(self):
+        try:
+            payload = se.refresh_xtream_channels(self.server, self.username, self.password)
+            self.finished_ok.emit(payload)
+        except Exception as e:
+            self.failed.emit(str(e))
+
+
+class XtreamCredentialsDialog(QDialog):
+    """Configures local Xtream Codes credentials (saved in .cache/, never committed) and refreshes live channels."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Credenciales Xtream Codes (Local)")
+        self.resize(500, 250)
+        self.refresh_requested = False
+
+        cfg = se.load_xtream_config()
+        cached = se.load_cached_xtream_channels()
+        ch_count = len(cached.get("channels") or [])
+        fetched_at = cached.get("fetchedAt") or "nunca"
+
+        layout = QVBoxLayout(self)
+        note = QLabel(
+            "Se guardan solo en local (.cache/, ignorado por Git) para buscar canales en vivo al editar eventos. "
+            "No se consultan automáticamente; solo cuando pulses actualizar."
+        )
+        note.setWordWrap(True)
+        note.setStyleSheet("color: #888; font-size: 12px;")
+        layout.addWidget(note)
+
+        form = QFormLayout()
+        self.server_input = QLineEdit(cfg.get("server") or "")
+        self.server_input.setPlaceholderText("http://tu-servidor.com:8080")
+        self.user_input = QLineEdit(cfg.get("username") or "")
+        self.user_input.setPlaceholderText("usuario")
+        self.pass_input = QLineEdit(cfg.get("password") or "")
+        self.pass_input.setEchoMode(QLineEdit.PasswordEchoOnEdit)
+        self.pass_input.setPlaceholderText("contraseña")
+        form.addRow("Servidor:", self.server_input)
+        form.addRow("Usuario:", self.user_input)
+        form.addRow("Contraseña:", self.pass_input)
+        layout.addLayout(form)
+
+        status = QLabel(f"Caché local actual: {ch_count:,} canales en vivo  •  Última actualización: {fetched_at}")
+        status.setStyleSheet("color: #777; font-size: 11px;")
+        layout.addWidget(status)
+
+        btns = QHBoxLayout()
+        btns.addStretch(1)
+        btn_cancel = QPushButton("Cancelar")
+        btn_cancel.clicked.connect(self.reject)
+        btn_save = QPushButton("Solo guardar")
+        btn_save.clicked.connect(self._save_only)
+        btn_save_refresh = QPushButton("Guardar y actualizar canales")
+        btn_save_refresh.setStyleSheet(
+            "QPushButton { background: #1D63D6; color: white; font-weight: bold; padding: 6px 12px; border-radius: 5px; }"
+            "QPushButton:hover { background: #2673F0; }"
+        )
+        btn_save_refresh.clicked.connect(self._save_and_refresh)
+        btns.addWidget(btn_cancel)
+        btns.addWidget(btn_save)
+        btns.addWidget(btn_save_refresh)
+        layout.addLayout(btns)
+
+    def _save_only(self):
+        se.save_xtream_config(self.server_input.text(), self.user_input.text(), self.pass_input.text())
+        self.refresh_requested = False
+        self.accept()
+
+    def _save_and_refresh(self):
+        srv = self.server_input.text().strip()
+        usr = self.user_input.text().strip()
+        pwd = self.pass_input.text().strip()
+        if not srv or not usr or not pwd:
+            QMessageBox.warning(self, "Faltan datos", "Completa Servidor, Usuario y Contraseña.")
+            return
+        se.save_xtream_config(srv, usr, pwd)
+        self.refresh_requested = True
+        self.accept()
+
+
 class SportsEventEditorDialog(QDialog):
     """Dialog to create/edit a manual sports event OR override an existing Worker event."""
 
     def __init__(self, parent=None, *, is_custom: bool, event: dict | None = None, override: dict | None = None, is_pinned: bool = False):
         super().__init__(parent)
         self.is_custom = is_custom
-        self.event = event or {}
+        self.sport_event = event or {}
         self.override = override or {}
         self.reset_requested = False
+        self._xtream_channels = se.load_cached_xtream_channels().get("channels") or []
 
         self.setWindowTitle("Nuevo / Editar evento manual" if is_custom else "Editar override de evento")
-        self.resize(540, 390 if is_custom else 310)
+        self.resize(580, 560 if is_custom else 490)
 
         layout = QVBoxLayout(self)
         form = QFormLayout()
 
         if is_custom:
-            self.home_input = QLineEdit(str(self.event.get("home") or ""))
+            self.home_input = QLineEdit(str(self.sport_event.get("home") or ""))
             self.home_input.setPlaceholderText("Ej. CD Guadalajara (opcional para UFC/F1)")
-            self.away_input = QLineEdit(str(self.event.get("away") or ""))
+            self.away_input = QLineEdit(str(self.sport_event.get("away") or ""))
             self.away_input.setPlaceholderText("Ej. Cruz Azul")
-            self.title_input = QLineEdit(str(self.event.get("event") or ""))
+            self.title_input = QLineEdit(str(self.sport_event.get("event") or ""))
             self.title_input.setPlaceholderText("Se llena solo como 'Local vs Visitante' si lo dejas vacío")
             form.addRow("Equipo Local:", self.home_input)
             form.addRow("Equipo Visitante:", self.away_input)
             form.addRow("Título del evento:", self.title_input)
 
             self.sport_combo = QComboBox()
-            cur_sport = str(self.event.get("sport") or "Soccer")
+            cur_sport = str(self.sport_event.get("sport") or "Soccer")
             selected_idx = 0
             for i, (code, label) in enumerate(se.SPORT_CHOICES):
                 self.sport_combo.addItem(label, code)
@@ -634,14 +727,14 @@ class SportsEventEditorDialog(QDialog):
             self.sport_combo.setCurrentIndex(selected_idx)
             form.addRow("Deporte:", self.sport_combo)
 
-            self.league_input = QLineEdit(str(self.event.get("league") or ""))
+            self.league_input = QLineEdit(str(self.sport_event.get("league") or ""))
             self.league_input.setPlaceholderText("Ej. Mexican Liga MX, UFC, Champions League")
             form.addRow("Liga / Torneo:", self.league_input)
 
             self.dt_edit = QDateTimeEdit()
             self.dt_edit.setCalendarPopup(True)
             self.dt_edit.setDisplayFormat("dd/MM/yyyy hh:mm AP")
-            existing_dt = se.parse_event_local_dt(self.event) if self.event else None
+            existing_dt = se.parse_event_local_dt(self.sport_event) if self.sport_event else None
             if existing_dt is not None:
                 self.dt_edit.setDateTime(QDateTime.fromSecsSinceEpoch(int(existing_dt.timestamp())))
             else:
@@ -651,14 +744,14 @@ class SportsEventEditorDialog(QDialog):
             self.duration_spin = QSpinBox()
             self.duration_spin.setRange(60, 480)
             self.duration_spin.setSuffix(" min")
-            default_dur = int(self.event.get("durationMinutes") or se.DEFAULT_DURATION_BY_SPORT.get(cur_sport, 180))
+            default_dur = int(self.sport_event.get("durationMinutes") or se.DEFAULT_DURATION_BY_SPORT.get(cur_sport, 180))
             self.duration_spin.setValue(default_dur)
             self.sport_combo.currentIndexChanged.connect(self._on_sport_changed)
             form.addRow("Duración EN VIVO:", self.duration_spin)
         else:
-            ev_name = str(self.event.get("event") or "")
-            ev_id = str(self.event.get("id") or "")
-            ev_time = se.format_local_time_label(self.event)
+            ev_name = str(self.sport_event.get("event") or "")
+            ev_id = str(self.sport_event.get("id") or "")
+            ev_time = se.format_local_time_label(self.sport_event)
             lbl_info = QLabel(f"<b>{ev_name}</b><br><span style='color:#888;'>ID: {ev_id}  •  {ev_time}</span>")
             lbl_info.setWordWrap(True)
             layout.addWidget(lbl_info)
@@ -668,7 +761,7 @@ class SportsEventEditorDialog(QDialog):
             form.addRow("Título custom:", self.title_input)
 
             self.league_input = QLineEdit(str(self.override.get("league") or ""))
-            self.league_input.setPlaceholderText(str(self.event.get("league") or "") + " (dejar vacío = original)")
+            self.league_input.setPlaceholderText(str(self.sport_event.get("league") or "") + " (dejar vacío = original)")
             form.addRow("Liga custom:", self.league_input)
 
             self.duration_spin = QSpinBox()
@@ -680,7 +773,7 @@ class SportsEventEditorDialog(QDialog):
 
         # Banner URL + R2 upload button
         banner_row = QHBoxLayout()
-        init_thumb = str(self.event.get("thumb") or "") if is_custom else str(self.override.get("thumb") or "")
+        init_thumb = str(self.sport_event.get("thumb") or "") if is_custom else str(self.override.get("thumb") or "")
         self.banner_input = QLineEdit(init_thumb)
         self.banner_input.setPlaceholderText("https://... (opcional o sube imagen local a R2)")
         banner_row.addWidget(self.banner_input, 1)
@@ -690,15 +783,57 @@ class SportsEventEditorDialog(QDialog):
         form.addRow("Banner 16:9:", banner_row)
 
         self.cb_pinned = QCheckBox("⭐ Fijar en el Hero (arriba de todo)")
-        self.cb_pinned.setChecked(bool(is_pinned or self.event.get("pinned")))
+        self.cb_pinned.setChecked(bool(is_pinned or self.sport_event.get("pinned")))
         form.addRow("", self.cb_pinned)
 
         self.cb_force_live = QCheckBox("● Forzar estado EN VIVO (ignora horario de inicio)")
-        init_live = bool(self.event.get("isLive")) if is_custom else bool(self.override.get("forceLive"))
+        init_live = bool(self.sport_event.get("isLive")) if is_custom else bool(self.override.get("forceLive"))
         self.cb_force_live.setChecked(init_live)
         form.addRow("", self.cb_force_live)
 
+        # Manual channel matching (from local Xtream cache or typed manually)
+        init_channels = (
+            self.sport_event.get("channels") if is_custom else (self.override.get("channels") or self.sport_event.get("channels"))
+        ) or []
+        if not isinstance(init_channels, list):
+            init_channels = []
+        self.channels_input = QLineEdit(", ".join(str(c).strip() for c in init_channels if str(c).strip()))
+        self.channels_input.setPlaceholderText("Ej. ES | MOVISTAR DEPORTES, DAZN 1 (separados por coma)")
+        form.addRow("Canales asignados:", self.channels_input)
+
         layout.addLayout(form)
+
+        # Local Xtream live channel picker (uses .cache/xtream_live_channels.json, zero network calls)
+        xt_box = QVBoxLayout()
+        xt_header = QHBoxLayout()
+        xt_lbl = QLabel(
+            f"Buscar canal en caché Xtream ({len(self._xtream_channels):,} canales):"
+            if self._xtream_channels
+            else "Caché Xtream vacía (configura 'Credenciales Xtream' en la pestaña Deportes):"
+        )
+        xt_lbl.setStyleSheet("font-size: 12px; color: #888;")
+        xt_header.addWidget(xt_lbl, 1)
+        self.btn_add_xtream_ch = QPushButton("+ Agregar seleccionado")
+        self.btn_add_xtream_ch.setEnabled(bool(self._xtream_channels))
+        self.btn_add_xtream_ch.clicked.connect(self._add_selected_xtream_channel)
+        xt_header.addWidget(self.btn_add_xtream_ch)
+        xt_box.addLayout(xt_header)
+
+        self.xtream_search_input = QLineEdit()
+        self.xtream_search_input.setPlaceholderText("Filtrar canales Xtream por nombre o categoría (ej. movistar, dazn, gol)...")
+        self.xtream_search_input.setEnabled(bool(self._xtream_channels))
+        self.xtream_search_input.textChanged.connect(self._filter_xtream_channels)
+        xt_box.addWidget(self.xtream_search_input)
+
+        self.xtream_results_list = QListWidget()
+        self.xtream_results_list.setMaximumHeight(115)
+        self.xtream_results_list.setEnabled(bool(self._xtream_channels))
+        self.xtream_results_list.itemDoubleClicked.connect(lambda _: self._add_selected_xtream_channel())
+        xt_box.addWidget(self.xtream_results_list)
+        layout.addLayout(xt_box)
+
+        if self._xtream_channels:
+            self._filter_xtream_channels("")
 
         buttons = QDialogButtonBox(QDialogButtonBox.Save | QDialogButtonBox.Cancel)
         buttons.button(QDialogButtonBox.Save).setText("Guardar")
@@ -728,7 +863,7 @@ class SportsEventEditorDialog(QDialog):
         self.btn_upload_r2.setText("Subiendo...")
         QApplication.processEvents()
         try:
-            slug_hint = self.title_input.text().strip() or str(self.event.get("event") or "event")
+            slug_hint = self.title_input.text().strip() or str(self.sport_event.get("event") or "event")
             public_url = se.upload_sports_banner_to_r2(path, slug_hint=slug_hint)
             self.banner_input.setText(public_url)
             QMessageBox.information(self, "R2", f"Banner convertido a WebP y subido a R2:\n{public_url}")
@@ -737,6 +872,43 @@ class SportsEventEditorDialog(QDialog):
         finally:
             self.btn_upload_r2.setEnabled(True)
             self.btn_upload_r2.setText("Subir a R2...")
+
+    def _filter_xtream_channels(self, query: str):
+        self.xtream_results_list.clear()
+        q = (query or "").strip().lower()
+        tokens = [t for t in q.split() if t]
+        shown = 0
+        for ch in self._xtream_channels:
+            name = str(ch.get("name") or "")
+            cat = str(ch.get("category") or "")
+            hay = f"{name} {cat}".lower()
+            if tokens and not all(t in hay for t in tokens):
+                continue
+            label = f"{name}  [{cat}]" if cat else name
+            item = QListWidgetItem(label)
+            item.setData(Qt.UserRole, name)
+            self.xtream_results_list.addItem(item)
+            shown += 1
+            if shown >= 80:
+                break
+
+    def _add_selected_xtream_channel(self):
+        item = self.xtream_results_list.currentItem()
+        if not item:
+            return
+        ch_name = str(item.data(Qt.UserRole) or "").strip()
+        if not ch_name:
+            return
+        current = self.selected_channels()
+        if ch_name not in current:
+            current.append(ch_name)
+            self.channels_input.setText(", ".join(current))
+
+    def selected_channels(self) -> list[str]:
+        raw = self.channels_input.text().strip()
+        if not raw:
+            return []
+        return list(dict.fromkeys(part.strip() for part in raw.split(",") if part.strip()))
 
     def _on_reset(self):
         self.reset_requested = True
@@ -765,6 +937,7 @@ class CatalogManagerWindow(QMainWindow):
         self.r2_worker: R2SyncWorker | None = None
         self.tabs_build_worker: TabsBuildWorker | None = None
         self.sports_worker: SportsFetchWorker | None = None
+        self.xtream_worker: XtreamRefreshWorker | None = None
         self.poster_loader = PosterThumbLoader(self)
         self.poster_loader.loaded.connect(self._on_poster_loaded)
         self._poster_labels_by_url: dict[str, list[QLabel]] = {}
@@ -855,6 +1028,21 @@ class CatalogManagerWindow(QMainWindow):
         btn_pub.clicked.connect(self._git_push)
         bar.addWidget(btn_pub)
         root.addLayout(bar)
+
+        xt_bar = QHBoxLayout()
+        btn_xt_cfg = QPushButton("Credenciales Xtream...")
+        btn_xt_cfg.clicked.connect(self._open_xtream_credentials_dialog)
+        xt_bar.addWidget(btn_xt_cfg)
+
+        self.btn_xt_refresh = QPushButton("↻ Actualizar canales Xtream")
+        self.btn_xt_refresh.clicked.connect(self._refresh_xtream_channels)
+        xt_bar.addWidget(self.btn_xt_refresh)
+
+        self.xtream_cache_label = QLabel("")
+        self.xtream_cache_label.setStyleSheet("font-size: 12px; color: #777;")
+        xt_bar.addWidget(self.xtream_cache_label, 1)
+        root.addLayout(xt_bar)
+        self._update_xtream_cache_label()
 
         self.sports_status_label = QLabel("Abre esta pestaña o pulsa 'Recargar eventos' para cargar /sports/today.json.")
         self.sports_status_label.setStyleSheet("font-size: 12px; color: #777;")
@@ -1141,6 +1329,52 @@ class CatalogManagerWindow(QMainWindow):
         self._refresh_stats()
         self.log_box.append(f"[Deportes] {'Ocultado' if now_hidden else 'Visible de nuevo'}: {event_id}")
 
+    def _update_xtream_cache_label(self):
+        cached = se.load_cached_xtream_channels()
+        cnt = len(cached.get("channels") or [])
+        ts = cached.get("fetchedAt") or ""
+        if cnt:
+            self.xtream_cache_label.setText(f"Xtream caché local: {cnt:,} canales ({ts})")
+        else:
+            self.xtream_cache_label.setText("Xtream caché local: sin descargar (pulsa 'Credenciales Xtream...')")
+
+    def _open_xtream_credentials_dialog(self):
+        dlg = XtreamCredentialsDialog(self)
+        if dlg.exec() == QDialog.Accepted:
+            self._update_xtream_cache_label()
+            if dlg.refresh_requested:
+                self._refresh_xtream_channels()
+
+    def _refresh_xtream_channels(self):
+        if self.xtream_worker and self.xtream_worker.isRunning():
+            return
+        cfg = se.load_xtream_config()
+        if not cfg.get("server") or not cfg.get("username") or not cfg.get("password"):
+            self._open_xtream_credentials_dialog()
+            return
+        self.btn_xt_refresh.setEnabled(False)
+        self.btn_xt_refresh.setText("Actualizando canales...")
+        self.xtream_cache_label.setText("Consultando canales en vivo al servidor Xtream...")
+        self.xtream_worker = XtreamRefreshWorker()
+        self.xtream_worker.finished_ok.connect(self._on_xtream_channels_loaded)
+        self.xtream_worker.failed.connect(self._on_xtream_channels_failed)
+        self.xtream_worker.start()
+
+    def _on_xtream_channels_loaded(self, payload: dict):
+        self.btn_xt_refresh.setEnabled(True)
+        self.btn_xt_refresh.setText("↻ Actualizar canales Xtream")
+        self._update_xtream_cache_label()
+        cnt = len(payload.get("channels") or [])
+        self.log_box.append(f"[Deportes/Xtream] Caché local actualizada: {cnt:,} canales en vivo.")
+        QMessageBox.information(self, "Xtream actualizado", f"Se guardaron {cnt:,} canales en vivo en la caché local.")
+
+    def _on_xtream_channels_failed(self, err: str):
+        self.btn_xt_refresh.setEnabled(True)
+        self.btn_xt_refresh.setText("↻ Actualizar canales Xtream")
+        self._update_xtream_cache_label()
+        self.log_box.append(f"[Deportes/Xtream] Error actualizando canales: {err}")
+        QMessageBox.warning(self, "Error Xtream", f"No se pudieron descargar los canales:\n{err}")
+
     def _open_new_custom_sport_dialog(self):
         dlg = SportsEventEditorDialog(self, is_custom=True)
         if dlg.exec() == QDialog.Accepted:
@@ -1157,6 +1391,7 @@ class CatalogManagerWindow(QMainWindow):
                 thumb=dlg.banner_input.text(),
                 pinned=dlg.cb_pinned.isChecked(),
                 force_live=dlg.cb_force_live.isChecked(),
+                channels=dlg.selected_channels(),
             )
             self._render_sports_table()
             self._refresh_stats()
@@ -1187,6 +1422,7 @@ class CatalogManagerWindow(QMainWindow):
                 thumb=dlg.banner_input.text(),
                 pinned=dlg.cb_pinned.isChecked(),
                 force_live=dlg.cb_force_live.isChecked(),
+                channels=dlg.selected_channels(),
             )
             self.log_box.append(f"[Deportes] Actualizado evento manual '{entry['event']}'.")
         elif dlg.reset_requested:
@@ -1202,6 +1438,7 @@ class CatalogManagerWindow(QMainWindow):
                 event_title=dlg.title_input.text(),
                 league=dlg.league_input.text(),
                 pinned=dlg.cb_pinned.isChecked(),
+                channels=dlg.selected_channels(),
             )
             self.log_box.append(f"[Deportes] Guardado override para '{item['eff_title']}' ({item['eid']}).")
         self._render_sports_table()
