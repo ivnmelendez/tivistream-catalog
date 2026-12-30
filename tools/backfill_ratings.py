@@ -21,13 +21,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent
 CACHE_DIR = REPO_ROOT / ".cache"
+NEGATIVE_RETRY_DAYS = 3
 DB_PATH = CACHE_DIR / "catalog_cache.sqlite"
 MDBLIST_KEY_PATH = CACHE_DIR / "mdblist_api_key"
 MDBLIST_API = "https://api.mdblist.com"
@@ -290,6 +291,18 @@ def export_ratings_index(
     return len(index)
 
 
+def _is_older_than(updated_at: str | None, cutoff_dt: datetime) -> bool:
+    if not updated_at:
+        return True
+    try:
+        parsed = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed < cutoff_dt
+    except Exception:
+        return True
+
+
 def sync_missing_ratings(
     conn: sqlite3.Connection,
     api_key: str,
@@ -300,30 +313,46 @@ def sync_missing_ratings(
     log_fn=print,
 ) -> tuple[int, int]:
     """
-    Fetches MDBList ratings (rt_score, rt_audience, imdb_rating) ONLY for titles
-    not yet present in `mdblist_ratings`, caches them in SQLite (`mdblist_ratings`
-    and `tmdb_cache.meta_json`), and patches `rows/*.json`.
+    Fetches MDBList ratings (rt_score, rt_audience, imdb_rating) for titles not yet
+    present in `mdblist_ratings` or with all-NULL ratings older than NEGATIVE_RETRY_DAYS,
+    caches them in SQLite (`mdblist_ratings` and `tmdb_cache.meta_json`), and patches `rows/*.json`.
     Returns (fetched_count, patched_items).
     """
     init_ratings_table(conn)
 
     all_titles = collect_all_titles(conn)
     existing: dict[tuple[str, int], tuple[int | None, int | None, float | None]] = {}
-    for mtype, tid, rt_s, rt_a, imdb_r in conn.execute(
-        "SELECT media_type, tmdb_id, rt_score, rt_audience, imdb_rating FROM mdblist_ratings"
+    stale_empty: set[tuple[str, int]] = set()
+    cutoff_dt = datetime.now(timezone.utc) - timedelta(days=NEGATIVE_RETRY_DAYS)
+    for mtype, tid, rt_s, rt_a, imdb_r, updated_at in conn.execute(
+        "SELECT media_type, tmdb_id, rt_score, rt_audience, imdb_rating, updated_at FROM mdblist_ratings"
     ).fetchall():
-        existing[(mtype, int(tid))] = (rt_s, rt_a, imdb_r)
+        key = (mtype, int(tid))
+        existing[key] = (rt_s, rt_a, imdb_r)
+        if rt_s is None and rt_a is None and imdb_r is None and _is_older_than(updated_at, cutoff_dt):
+            stale_empty.add(key)
 
     if force:
         missing_movies = sorted(tid for (mtype, tid) in all_titles if mtype == "movie")
         missing_series = sorted(tid for (mtype, tid) in all_titles if mtype == "series")
+        retry_count = 0
     else:
-        missing_movies = sorted(tid for (mtype, tid) in all_titles if mtype == "movie" and (mtype, tid) not in existing)
-        missing_series = sorted(tid for (mtype, tid) in all_titles if mtype == "series" and (mtype, tid) not in existing)
+        retry_keys = {k for k in all_titles if k in stale_empty}
+        retry_count = len(retry_keys)
+        missing_movies = sorted(
+            tid for (mtype, tid) in all_titles
+            if mtype == "movie" and ((mtype, tid) not in existing or (mtype, tid) in stale_empty)
+        )
+        missing_series = sorted(
+            tid for (mtype, tid) in all_titles
+            if mtype == "series" and ((mtype, tid) not in existing or (mtype, tid) in stale_empty)
+        )
 
+    if retry_count > 0:
+        log_fn(f"Reintentando {retry_count} títulos sin ratings (>{NEGATIVE_RETRY_DAYS} días)")
     log_fn(
         f"Ratings MDBList -> Únicos: {len(all_titles)} | En caché: {len(existing)} | "
-        f"Nuevos por consultar: {len(missing_movies)} películas + {len(missing_series)} series"
+        f"Por consultar: {len(missing_movies)} películas + {len(missing_series)} series"
     )
 
     fetched_count = 0

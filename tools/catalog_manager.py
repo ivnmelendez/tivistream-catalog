@@ -1495,9 +1495,9 @@ class CatalogManagerWindow(QMainWindow):
         self.cb_norm_cats = QCheckBox("Normal: Categorías (21 géneros)")
         self.cb_norm_cats.setChecked(True)
         self.cb_kids_home = QCheckBox("Kids: Home")
-        self.cb_kids_home.setChecked(True)
+        self.cb_kids_home.setChecked(False)
         self.cb_kids_cats = QCheckBox("Kids: Categorías (17 géneros)")
-        self.cb_kids_cats.setChecked(True)
+        self.cb_kids_cats.setChecked(False)
         self.cb_movies_series = QCheckBox("Películas + Series + Filtros TMDB")
         self.cb_movies_series.setChecked(True)
         for cb in (self.cb_home, self.cb_norm_cats, self.cb_kids_home, self.cb_kids_cats, self.cb_movies_series):

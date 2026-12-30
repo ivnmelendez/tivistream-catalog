@@ -605,7 +605,7 @@ def main():
 
     # 2. Collect unique row definitions across tabs & platform hubs
     all_row_cfgs: list[dict] = []
-    for tab_key in ("movies", "series", "movies_us", "series_us"):
+    for tab_key in ("movies", "series"):
         tab_rows, _, _ = _unpack_section_cfg(tabs_cfg.get(tab_key))
         all_row_cfgs.extend(tab_rows)
     tmdb_filters = tabs_cfg.get("tmdbFilters") or {}
@@ -667,8 +667,6 @@ def main():
     # 4. Write editable tab layouts
     write_layout_file(conn, REPO_ROOT / "normal" / "movies.json", tabs_cfg.get("movies") or [], hydrated)
     write_layout_file(conn, REPO_ROOT / "normal" / "series.json", tabs_cfg.get("series") or [], hydrated)
-    write_layout_file(conn, REPO_ROOT / "normal" / "movies_us.json", tabs_cfg.get("movies_us") or [], hydrated)
-    write_layout_file(conn, REPO_ROOT / "normal" / "series_us.json", tabs_cfg.get("series_us") or [], hydrated)
 
     # 5. Write lazy-loaded TMDB platform filter hubs & register in index.json
     m_idx = build_tmdb_filter_hubs(conn, "movies", tmdb_filters.get("movies") or [], hydrated)

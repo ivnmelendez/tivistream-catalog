@@ -788,7 +788,7 @@ def main():
     if args.targets:
         targets = {t.strip() for t in args.targets.split(",") if t.strip()}
     elif args.all:
-        targets = {"home", "normal_categories", "kids_home", "kids_categories"}
+        targets = {"home", "normal_categories"}
     else:
         targets = {"home", "normal_categories"}
 
