@@ -111,6 +111,14 @@ const DEFAULT_FOLLOWING_TARGETS: FollowingTargetConfig[] = [
     badge: "https://r2.thesportsdb.com/images/media/league/badge/mav5rx1686157960.png",
   },
   {
+    id: "league-4424",
+    type: "league",
+    leagueId: "4424",
+    name: "MLB",
+    sport: "Baseball",
+    badge: "https://r2.thesportsdb.com/images/media/league/badge/c5r83j1521893739.png",
+  },
+  {
     id: "league-4391",
     type: "league",
     leagueId: "4391",

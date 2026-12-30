@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-29T18:27:18Z",
+  "updatedAt": "2026-12-30T02:58:16Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -22,38 +22,38 @@
   "profileShowcase": {
     "normal": [
       {
-        "id": "tt38686316",
+        "id": "tt34966140",
         "type": "movie",
-        "title": "Ghost Soldier",
+        "title": "Focker In-Law",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/oG2xaOERbYKs9RtEtOBkkDqqChb.jpg",
-        "title_es": "El Ángel Guardián",
-        "logo": "https://image.tmdb.org/t/p/w500/wLNBiQT6kWvp6vfFGl4dNfel8vp.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/6IfsmHoVWwgJwzxA9DLim2XZbSn.jpg",
+        "title_es": "La nueva Focker",
+        "logo": "https://image.tmdb.org/t/p/w500/lGsvdM0z3UUmH9I6hQvCjaFZ8vJ.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/wtz38IrQstLunVG1L7RlAmSg3gz.png",
         "genres": [
-          "Acción",
-          "Suspense"
+          "Comedia",
+          "Romance"
         ],
         "genres_en": [
-          "Action",
-          "Thriller"
+          "Comedy",
+          "Romance"
         ]
       },
       {
-        "id": "tt37196475",
+        "id": "tt13918446",
         "type": "series",
-        "title": "Frisco King",
+        "title": "Harry Potter",
         "year": 2026,
-        "backdrop": "https://image.tmdb.org/t/p/w1280/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
-        "logo": "https://image.tmdb.org/t/p/w500/cp5KOyU4e4mU4tQ2iYjLaPU5CMb.png",
+        "backdrop": "https://image.tmdb.org/t/p/w1280/8wWi0uWbHlsp2L304PnRI4CgeHY.jpg",
+        "logo": "https://image.tmdb.org/t/p/w500/AqnEbLfASD2fTcAxeO4Wmgm3e4Q.png",
+        "logo_en": "https://image.tmdb.org/t/p/w500/yt48YkQPnutGCyCXSXkHnpRjPFM.png",
         "genres": [
-          "Crimen",
-          "Drama",
-          "Comedia"
+          "Sci-Fi & Fantasy",
+          "Action & Adventure"
         ],
         "genres_en": [
-          "Crime",
-          "Drama",
-          "Comedy"
+          "Sci-Fi & Fantasy",
+          "Action & Adventure"
         ]
       }
     ],
