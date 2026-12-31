@@ -961,14 +961,13 @@ class CatalogManagerWindow(QMainWindow):
         self.tabs.addTab(self._build_scrape_tab(), "Scrapear y Publicar")
         self._tabs_cfg_tab_idx = self.tabs.addTab(self._build_tabs_config_tab(), "Películas / Series / Filtros TMDB")
         self.tabs.addTab(self._build_titles_tab(), "Títulos en Español")
-        self.tabs.addTab(self._build_paused_tab(), "Pausados (Solo Xtream)")
+        self.tabs.addTab(self._build_xtream_provider_tab(), "Proveedor Xtream")
         self._sports_tab_idx = self.tabs.addTab(self._build_sports_tab(), "Eventos de hoy (Deportes)")
         self.tabs.currentChanged.connect(self._on_tab_changed)
         self.setCentralWidget(self.tabs)
 
         self._refresh_stats()
         self._load_titles_table()
-        self._reload_paused_tab()
         self._render_sports_table()
         self._refresh_tabs_cfg_sidebar()
 
@@ -1567,6 +1566,190 @@ class CatalogManagerWindow(QMainWindow):
         return w
 
     # --- Tab 3: Paused / Stand-by Titles ---
+    # --- Tab 3: Proveedor Xtream (Escáner + Mapa local por TMDB ID) ---
+    def _build_xtream_provider_tab(self) -> QWidget:
+        w = QWidget()
+        layout = QVBoxLayout(w)
+        layout.setSpacing(10)
+
+        title = QLabel("Escáner de Proveedor Xtream Codes → Mapa TMDB")
+        title.setStyleSheet("font-weight: bold; font-size: 15px;")
+        layout.addWidget(title)
+
+        desc = QLabel(
+            "Escanea las películas y series de tu proveedor Xtream, las cruza con tu catálogo local "
+            "(tmdb_id, poster_hash y título+año) y genera la base SQLite y el mapa compacto de calidades/idiomas "
+            "en .cache/xtream_provider_map.json."
+        )
+        desc.setWordWrap(True)
+        desc.setStyleSheet("color: #aaa;")
+        layout.addWidget(desc)
+
+        creds_path = Path(__file__).resolve().parent.parent / ".cache" / "xtream_scanner_creds.json"
+        saved_creds = {}
+        if creds_path.exists():
+            try:
+                saved_creds = json.loads(creds_path.read_text(encoding="utf-8"))
+            except Exception:
+                saved_creds = {}
+
+        form = QHBoxLayout()
+        self.xp_server_input = QLineEdit(saved_creds.get("server", ""))
+        self.xp_server_input.setPlaceholderText("http://servidor:puerto")
+        self.xp_user_input = QLineEdit(saved_creds.get("user", ""))
+        self.xp_user_input.setPlaceholderText("Usuario")
+        self.xp_pass_input = QLineEdit(saved_creds.get("password", ""))
+        self.xp_pass_input.setPlaceholderText("Contraseña")
+        self.xp_pass_input.setEchoMode(QLineEdit.Password)
+
+        form.addWidget(QLabel("Servidor:"))
+        form.addWidget(self.xp_server_input, 3)
+        form.addWidget(QLabel("Usuario:"))
+        form.addWidget(self.xp_user_input, 1)
+        form.addWidget(QLabel("Clave:"))
+        form.addWidget(self.xp_pass_input, 1)
+        layout.addLayout(form)
+
+        btn_row = QHBoxLayout()
+        self.xp_scan_btn = QPushButton("Escanear proveedor y actualizar mapa")
+        self.xp_scan_btn.setStyleSheet("padding: 8px 16px; font-weight: bold;")
+        self.xp_scan_btn.clicked.connect(self._run_xtream_provider_scan)
+        self.xp_publish_btn = QPushButton("Publicar mapa al CDN")
+        self.xp_publish_btn.setStyleSheet("padding: 8px 16px; font-weight: bold;")
+        self.xp_publish_btn.clicked.connect(self._publish_xtream_provider_map)
+        self.xp_status_label = QLabel("Listo.")
+        self.xp_status_label.setStyleSheet("color: #aaa;")
+        btn_row.addWidget(self.xp_scan_btn)
+        btn_row.addWidget(self.xp_publish_btn)
+        btn_row.addWidget(self.xp_status_label, 1)
+        layout.addLayout(btn_row)
+
+        self.xp_log = QTextEdit()
+        self.xp_log.setReadOnly(True)
+        self.xp_log.setStyleSheet("font-family: Menlo, monospace; font-size: 12px;")
+        layout.addWidget(self.xp_log, 1)
+
+        self._xp_scan_thread: QThread | None = None
+        return w
+
+    def _run_xtream_provider_scan(self):
+        server = self.xp_server_input.text().strip()
+        user = self.xp_user_input.text().strip()
+        password = self.xp_pass_input.text().strip()
+        if not server or not user or not password:
+            QMessageBox.warning(self, "Datos incompletos", "Ingresa servidor, usuario y contraseña.")
+            return
+
+        creds_path = Path(__file__).resolve().parent.parent / ".cache" / "xtream_scanner_creds.json"
+        creds_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            creds_path.write_text(
+                json.dumps({"server": server, "user": user, "password": password}, indent=2),
+                encoding="utf-8",
+            )
+        except Exception:
+            pass
+
+        self.xp_scan_btn.setEnabled(False)
+        self.xp_status_label.setText("Escaneando proveedor…")
+        self.xp_log.clear()
+
+        class _ScanThread(QThread):
+            done = Signal(int, str)
+
+            def run(self_t):
+                try:
+                    repo_root = Path(__file__).resolve().parent.parent
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            str(repo_root / "tools" / "scan_xtream_provider.py"),
+                            "--server",
+                            server,
+                            "--user",
+                            user,
+                            "--password",
+                            password,
+                        ],
+                        cwd=str(repo_root),
+                        capture_output=True,
+                        text=True,
+                        timeout=180,
+                    )
+                    out = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
+                    self_t.done.emit(proc.returncode, out.strip())
+                except Exception as exc:
+                    self_t.done.emit(1, f"Error ejecutando escáner: {exc}")
+
+        t = _ScanThread(self)
+        t.done.connect(self._on_xtream_provider_scan_done)
+        self._xp_scan_thread = t
+        t.start()
+
+    def _on_xtream_provider_scan_done(self, code: int, output: str):
+        self.xp_scan_btn.setEnabled(True)
+        self.xp_log.setPlainText(output)
+        if code == 0:
+            self.xp_status_label.setText("Escaneo completado y mapa guardado en .cache/xtream_provider_map.json")
+        else:
+            self.xp_status_label.setText(f"Error (código {code}). Revisa el log.")
+
+    def _publish_xtream_provider_map(self):
+        repo_root = Path(__file__).resolve().parent.parent
+        src = repo_root / ".cache" / "xtream_provider_map.json"
+        if not src.exists():
+            QMessageBox.warning(self, "Sin mapa", "Primero ejecuta el escaneo del proveedor.")
+            return
+        self.xp_publish_btn.setEnabled(False)
+        self.xp_status_label.setText("Publicando providers/xtream_default.json al CDN…")
+
+        class _PublishThread(QThread):
+            done = Signal(int, str)
+
+            def run(self_t):
+                try:
+                    dst = repo_root / "providers" / "xtream_default.json"
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(src.read_bytes())
+
+                    idx_path = repo_root / "index.json"
+                    if idx_path.exists():
+                        idx_data = json.loads(idx_path.read_text(encoding="utf-8"))
+                        if idx_data.get("xtreamProviderMap") != "providers/xtream_default.json":
+                            idx_data["xtreamProviderMap"] = "providers/xtream_default.json"
+                            idx_path.write_text(json.dumps(idx_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+                    subprocess.run(["git", "-C", str(repo_root), "add", "providers/xtream_default.json", "index.json"], check=True)
+                    st = subprocess.run(["git", "-C", str(repo_root), "diff", "--cached", "--quiet"])
+                    if st.returncode == 0:
+                        self_t.done.emit(0, "Sin cambios nuevos en providers/xtream_default.json.")
+                        return
+                    subprocess.run(
+                        ["git", "-C", str(repo_root), "commit", "-m", "chore: update xtream_default provider map"],
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                    )
+                    push = subprocess.run(
+                        ["git", "-C", str(repo_root), "push"],
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self_t.done.emit(0, "Publicado al CDN correctamente.\n" + (push.stdout or push.stderr or ""))
+                except Exception as exc:
+                    self_t.done.emit(1, f"Error al publicar: {exc}")
+
+        t = _PublishThread(self)
+        t.done.connect(self._on_xtream_provider_publish_done)
+        self._xp_publish_thread = t
+        t.start()
+
+    def _on_xtream_provider_publish_done(self, code: int, msg: str):
+        self.xp_publish_btn.setEnabled(True)
+        self.xp_log.append("\n" + msg)
+        self.xp_status_label.setText("Publicado al CDN." if code == 0 else "Error al publicar.")
+
     def _build_paused_tab(self) -> QWidget:
         w = QWidget()
         root = QVBoxLayout(w)

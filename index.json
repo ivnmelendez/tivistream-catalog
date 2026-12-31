@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T18:52:45Z",
+  "updatedAt": "2026-12-31T21:39:19Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -18,6 +18,7 @@
     "homeHead": "kids/home-head.json"
   },
   "gen": "0ce2ce14ef4d",
+  "xtreamProviderMap": "providers/xtream_default.json",
   "imageBaseUrl": "https://pub-3909f19d86d94b8394307a047aca30ea.r2.dev",
   "profileShowcase": {
     "normal": [
@@ -97,13 +98,5 @@
         ]
       }
     ]
-  },
-  "xtreamExcludedIds": [
-    "tt29256561",
-    "tt46082332"
-  ],
-  "xtreamExcludedTmdbIds": [
-    1185344,
-    1772726
-  ]
+  }
 }
