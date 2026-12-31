@@ -54,6 +54,24 @@ def normalize_title(raw: str) -> str:
     return s
 
 
+PAREN_RE = re.compile(r"\(([^()]+)\)")
+
+def extract_candidate_titles(raw: str) -> list[str]:
+    """Return normalized main title + any non-year, non-tag parenthetical titles (e.g. '(Focker In-Law)')."""
+    out: list[str] = []
+    main = normalize_title(raw)
+    if main:
+        out.append(main)
+    for m in PAREN_RE.findall(raw or ""):
+        inner = m.strip()
+        if not inner or YEAR_RE.fullmatch(inner):
+            continue
+        norm_inner = normalize_title(inner)
+        if norm_inner and len(norm_inner) >= 2 and norm_inner not in out:
+            out.append(norm_inner)
+    return out
+
+
 def extract_year(raw: str) -> int | None:
     if not raw:
         return None
@@ -283,14 +301,16 @@ def main():
             tmdb_id = movie_hash_to_tmdb[poster_hash]
             match_method = "poster_hash"
         else:
-            nt = normalize_title(name)
             yr = extract_year(name)
-            if nt and yr:
-                for dy in (0, -1, 1):
-                    cand = movie_ty_to_tmdb.get((nt, yr + dy))
-                    if cand:
-                        tmdb_id = cand
-                        match_method = "title_year"
+            if yr:
+                for nt in extract_candidate_titles(name):
+                    for dy in (0, -1, 1):
+                        cand = movie_ty_to_tmdb.get((nt, yr + dy))
+                        if cand:
+                            tmdb_id = cand
+                            match_method = "title_year"
+                            break
+                    if tmdb_id:
                         break
 
         quality = detect_quality(name, cat_name)
