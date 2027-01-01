@@ -54,6 +54,10 @@ BACKDROP_HD_WIDTH = 1280
 BACKDROP_HD_QUALITY = 80
 LOGO_WIDTH = 500
 LOGO_QUALITY = 80
+POSTER_JPG_SIZE = (320, 480)
+BACKDROP_864_JPG_SIZE = (864, 486)
+BACKDROP_1280_JPG_SIZE = (1280, 720)
+JPEG_QUALITY = 85
 IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable"
 DEFAULT_RCLONE_REMOTE = "r2"
 DEFAULT_BUCKET = "tivistream-images"
@@ -164,6 +168,57 @@ def collect_unique_assets() -> tuple[dict[str, str], dict[str, str], dict[str, s
     return posters, backdrops, backdrops_hd, logos
 
 
+def collect_jpeg_assets() -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Returns (p320_jpg, b864_jpg, b1280_jpg) mapping R2 object key -> source TMDB URL."""
+    p320: dict[str, str] = {}
+    b864: dict[str, str] = {}
+    b1280: dict[str, str] = {}
+    rows_dir = REPO_ROOT / "rows"
+    for path in sorted(rows_dir.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for item in data.get("items") or []:
+            p_url = item.get("poster") or ""
+            m_p = TMDB_IMG_RE.match(p_url)
+            if m_p:
+                h = m_p.group(1)
+                p320.setdefault(f"p320/{h}.jpg", f"https://image.tmdb.org/t/p/w500/{h}.jpg")
+            b_url = item.get("background") or ""
+            m_b = TMDB_IMG_RE.match(b_url)
+            if m_b:
+                h = m_b.group(1)
+                src = f"https://image.tmdb.org/t/p/w1280/{h}.jpg"
+                b864.setdefault(f"b864/{h}.jpg", src)
+                b1280.setdefault(f"b1280/{h}.jpg", src)
+    return p320, b864, b1280
+
+
+def convert_to_jpeg(raw_bytes: bytes, target_width: int, target_height: int, quality: int = JPEG_QUALITY) -> bytes:
+    from PIL import Image, ImageOps
+
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+        if img.size != (target_width, target_height):
+            img = ImageOps.fit(
+                img,
+                (target_width, target_height),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
+        out = io.BytesIO()
+        img.save(out, format="JPEG", quality=quality, optimize=True, progressive=False)
+        return out.getvalue()
+
+
+def convert_asset(raw_bytes: bytes, key: str, width: int, height: int, quality: int) -> bytes:
+    if key.endswith(".jpg"):
+        return convert_to_jpeg(raw_bytes, width, height, quality)
+    return convert_to_webp(raw_bytes, width, quality)
+
+
 def convert_to_webp(raw_bytes: bytes, target_width: int, quality: int) -> bytes:
     from PIL import Image
 
@@ -183,9 +238,12 @@ def convert_to_webp(raw_bytes: bytes, target_width: int, quality: int) -> bytes:
         return out.getvalue()
 
 
-def upload_via_wrangler(bucket: str, key: str, webp_bytes: bytes) -> None:
-    with tempfile.NamedTemporaryFile(suffix=".webp", delete=False) as tf:
-        tf.write(webp_bytes)
+def upload_via_wrangler(bucket: str, key: str, img_bytes: bytes) -> None:
+    is_jpg = key.endswith(".jpg")
+    suffix = ".jpg" if is_jpg else ".webp"
+    content_type = "image/jpeg" if is_jpg else "image/webp"
+    with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tf:
+        tf.write(img_bytes)
         tmp_path = Path(tf.name)
     try:
         subprocess.run(
@@ -199,7 +257,7 @@ def upload_via_wrangler(bucket: str, key: str, webp_bytes: bytes) -> None:
                 "--file",
                 str(tmp_path),
                 "--content-type",
-                "image/webp",
+                content_type,
                 "--cache-control",
                 IMMUTABLE_CACHE_CONTROL,
                 "--remote",
@@ -241,19 +299,29 @@ def sync_new_images_rclone(
     try:
         uploaded = get_uploaded_keys(conn)
         posters, backdrops, backdrops_hd, logos = collect_unique_assets()
-        pending: list[tuple[str, str, int, int]] = []
+        p320_jpg, b864_jpg, b1280_jpg = collect_jpeg_assets()
+        pending: list[tuple[str, str, int, int, int]] = []
         for key, url in posters.items():
             if key not in uploaded:
-                pending.append((key, url, POSTER_WIDTH, POSTER_QUALITY))
+                pending.append((key, url, POSTER_WIDTH, 0, POSTER_QUALITY))
         for key, url in backdrops.items():
             if key not in uploaded:
-                pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
+                pending.append((key, url, BACKDROP_WIDTH, 0, BACKDROP_QUALITY))
         for key, url in backdrops_hd.items():
             if key not in uploaded:
-                pending.append((key, url, BACKDROP_HD_WIDTH, BACKDROP_HD_QUALITY))
+                pending.append((key, url, BACKDROP_HD_WIDTH, 0, BACKDROP_HD_QUALITY))
         for key, url in logos.items():
             if key not in uploaded:
-                pending.append((key, url, LOGO_WIDTH, LOGO_QUALITY))
+                pending.append((key, url, LOGO_WIDTH, 0, LOGO_QUALITY))
+        for key, url in p320_jpg.items():
+            if key not in uploaded:
+                pending.append((key, url, POSTER_JPG_SIZE[0], POSTER_JPG_SIZE[1], JPEG_QUALITY))
+        for key, url in b864_jpg.items():
+            if key not in uploaded:
+                pending.append((key, url, BACKDROP_864_JPG_SIZE[0], BACKDROP_864_JPG_SIZE[1], JPEG_QUALITY))
+        for key, url in b1280_jpg.items():
+            if key not in uploaded:
+                pending.append((key, url, BACKDROP_1280_JPG_SIZE[0], BACKDROP_1280_JPG_SIZE[1], JPEG_QUALITY))
 
         if not pending:
             log_fn(f"==> R2 al día: 0 imágenes nuevas pendientes ({len(uploaded):,} ya en R2).")
@@ -273,6 +341,8 @@ def sync_new_images_rclone(
         (PENDING_DIR / "b").mkdir(parents=True, exist_ok=True)
         (PENDING_DIR / "b1280").mkdir(parents=True, exist_ok=True)
         (PENDING_DIR / "l").mkdir(parents=True, exist_ok=True)
+        (PENDING_DIR / "p320").mkdir(parents=True, exist_ok=True)
+        (PENDING_DIR / "b864").mkdir(parents=True, exist_ok=True)
 
         session = requests.Session()
         adapter = requests.adapters.HTTPAdapter(
@@ -285,20 +355,20 @@ def sync_new_images_rclone(
         fail_count = 0
         total_bytes = 0
 
-        def convert_one(task: tuple[str, str, int, int]) -> None:
+        def convert_one(task: tuple[str, str, int, int, int]) -> None:
             nonlocal fail_count, total_bytes
-            key, url, width, quality = task
+            key, url, width, height, quality = task
             try:
                 resp = session.get(url, timeout=20)
                 resp.raise_for_status()
-                webp_bytes = convert_to_webp(resp.content, width, quality)
+                out_bytes = convert_asset(resp.content, key, width, height, quality)
                 out_path = PENDING_DIR / key
                 tmp_path = out_path.with_suffix(".tmp")
-                tmp_path.write_bytes(webp_bytes)
+                tmp_path.write_bytes(out_bytes)
                 tmp_path.replace(out_path)
                 with lock:
-                    exported.append((key, len(webp_bytes)))
-                    total_bytes += len(webp_bytes)
+                    exported.append((key, len(out_bytes)))
+                    total_bytes += len(out_bytes)
                     if len(exported) % 100 == 0:
                         log_fn(f"  Convertidas: {len(exported):,}/{len(pending):,} ({total_bytes / (1024 * 1024):.1f} MB)")
             except Exception as e:
@@ -372,7 +442,7 @@ def rebuild_db_from_rclone(
         if not line or ";" not in line:
             continue
         key, size_s = line.rsplit(";", 1)
-        if key.endswith(".webp"):
+        if key.endswith(".webp") or key.endswith(".jpg"):
             try:
                 items.append((key, int(size_s)))
             except ValueError:
@@ -419,14 +489,15 @@ def main() -> None:
         if args.mark_dir_uploaded:
             export_root = Path(args.mark_dir_uploaded)
             to_add: list[tuple[str, int]] = []
-            for sub in ("p", "b", "b1280", "l"):
+            for sub in ("p", "b", "b1280", "l", "p320", "b864"):
                 sub_dir = export_root / sub
                 if not sub_dir.exists():
                     continue
-                for fp in sub_dir.glob("*.webp"):
-                    key = f"{sub}/{fp.name}"
-                    if key not in uploaded:
-                        to_add.append((key, fp.stat().st_size))
+                for ext in ("*.webp", "*.jpg"):
+                    for fp in sub_dir.glob(ext):
+                        key = f"{sub}/{fp.name}"
+                        if key not in uploaded:
+                            to_add.append((key, fp.stat().st_size))
             record_uploaded_keys(conn, to_add)
             print(f"Marked {len(to_add):,} exported WebP files as uploaded (SQLite total: {count_uploaded_images(conn):,}).")
             if args.stamp_index:
@@ -435,44 +506,61 @@ def main() -> None:
             return
 
         posters, backdrops, backdrops_hd, logos = collect_unique_assets()
+        p320_jpg, b864_jpg, b1280_jpg = collect_jpeg_assets()
         export_root = Path(args.export_dir) if args.export_dir else None
         if export_root:
             (export_root / "b1280").mkdir(parents=True, exist_ok=True)
             (export_root / "l").mkdir(parents=True, exist_ok=True)
+            (export_root / "p320").mkdir(parents=True, exist_ok=True)
+            (export_root / "b864").mkdir(parents=True, exist_ok=True)
 
-        pending: list[tuple[str, str, int, int]] = []
+        pending: list[tuple[str, str, int, int, int]] = []
         for key, url in posters.items():
-            if key in uploaded:
+            if key in uploaded or (export_root and (export_root / key).exists()):
                 continue
-            if export_root and (export_root / key).exists():
-                continue
-            pending.append((key, url, POSTER_WIDTH, POSTER_QUALITY))
+            pending.append((key, url, POSTER_WIDTH, 0, POSTER_QUALITY))
         for key, url in backdrops.items():
-            if key in uploaded:
+            if key in uploaded or (export_root and (export_root / key).exists()):
                 continue
-            if export_root and (export_root / key).exists():
-                continue
-            pending.append((key, url, BACKDROP_WIDTH, BACKDROP_QUALITY))
+            pending.append((key, url, BACKDROP_WIDTH, 0, BACKDROP_QUALITY))
         for key, url in backdrops_hd.items():
-            if key in uploaded:
+            if key in uploaded or (export_root and (export_root / key).exists()):
                 continue
-            if export_root and (export_root / key).exists():
-                continue
-            pending.append((key, url, BACKDROP_HD_WIDTH, BACKDROP_HD_QUALITY))
+            pending.append((key, url, BACKDROP_HD_WIDTH, 0, BACKDROP_HD_QUALITY))
         for key, url in logos.items():
-            if key in uploaded:
+            if key in uploaded or (export_root and (export_root / key).exists()):
                 continue
-            if export_root and (export_root / key).exists():
+            pending.append((key, url, LOGO_WIDTH, 0, LOGO_QUALITY))
+        for key, url in p320_jpg.items():
+            if key in uploaded or (export_root and (export_root / key).exists()):
                 continue
-            pending.append((key, url, LOGO_WIDTH, LOGO_QUALITY))
+            pending.append((key, url, POSTER_JPG_SIZE[0], POSTER_JPG_SIZE[1], JPEG_QUALITY))
+        for key, url in b864_jpg.items():
+            if key in uploaded or (export_root and (export_root / key).exists()):
+                continue
+            pending.append((key, url, BACKDROP_864_JPG_SIZE[0], BACKDROP_864_JPG_SIZE[1], JPEG_QUALITY))
+        for key, url in b1280_jpg.items():
+            if key in uploaded or (export_root and (export_root / key).exists()):
+                continue
+            pending.append((key, url, BACKDROP_1280_JPG_SIZE[0], BACKDROP_1280_JPG_SIZE[1], JPEG_QUALITY))
 
-        total_assets = len(posters) + len(backdrops) + len(backdrops_hd) + len(logos)
-        print(f"Unique catalog assets: {len(posters):,} posters (p/500) + {len(backdrops):,} backdrops (b/780) + {len(backdrops_hd):,} HD backdrops (b1280/1280) + {len(logos):,} logos (l/500) = {total_assets:,}")
+        total_assets = (
+            len(posters) + len(backdrops) + len(backdrops_hd) + len(logos)
+            + len(p320_jpg) + len(b864_jpg) + len(b1280_jpg)
+        )
+        print(
+            f"Unique catalog assets: {len(posters):,} p/webp + {len(backdrops):,} b/webp + "
+            f"{len(backdrops_hd):,} b1280/webp + {len(logos):,} l/webp + "
+            f"{len(p320_jpg):,} p320/jpg + {len(b864_jpg):,} b864/jpg + {len(b1280_jpg):,} b1280/jpg = {total_assets:,}"
+        )
         print(f"Already in SQLite:     {len(uploaded):,}")
         print(f"Pending conversion:    {len(pending):,}")
 
         if args.dry_run:
-            est_mb = (len(posters) * 32 + len(backdrops) * 55 + len(backdrops_hd) * 135 + len(logos) * 28) / 1024.0
+            est_mb = (
+                len(posters) * 32 + len(backdrops) * 55 + len(backdrops_hd) * 135 + len(logos) * 28
+                + len(p320_jpg) * 35 + len(b864_jpg) * 68 + len(b1280_jpg) * 140
+            ) / 1024.0
             print(f"Estimated total R2 storage: ~{est_mb:.0f} MB (well within 10 GB free tier)")
             return
 
@@ -496,25 +584,25 @@ def main() -> None:
             total_bytes = 0
             batch_uploaded: list[tuple[str, int]] = []
 
-            def process_one(task: tuple[str, str, int, int]) -> None:
+            def process_one(task: tuple[str, str, int, int, int]) -> None:
                 nonlocal done_count, fail_count, total_bytes
-                key, url, width, quality = task
+                key, url, width, height, quality = task
                 try:
                     resp = session.get(url, timeout=20)
                     resp.raise_for_status()
-                    webp_bytes = convert_to_webp(resp.content, width, quality)
+                    out_bytes = convert_asset(resp.content, key, width, height, quality)
                     if export_root:
                         out_path = export_root / key
                         tmp_path = out_path.with_suffix(".tmp")
-                        tmp_path.write_bytes(webp_bytes)
+                        tmp_path.write_bytes(out_bytes)
                         tmp_path.replace(out_path)
                     else:
-                        upload_via_wrangler(args.bucket, key, webp_bytes)
+                        upload_via_wrangler(args.bucket, key, out_bytes)
                     with lock:
                         if not export_root:
-                            batch_uploaded.append((key, len(webp_bytes)))
+                            batch_uploaded.append((key, len(out_bytes)))
                         done_count += 1
-                        total_bytes += len(webp_bytes)
+                        total_bytes += len(out_bytes)
                         step = 200 if export_root else 50
                         if done_count % step == 0:
                             if not export_root and batch_uploaded:
