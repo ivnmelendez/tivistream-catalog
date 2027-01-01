@@ -298,18 +298,9 @@ def sync_new_images_rclone(
     conn = init_r2_db()
     try:
         uploaded = get_uploaded_keys(conn)
-        posters, backdrops, backdrops_hd, logos = collect_unique_assets()
+        _, _, _, logos = collect_unique_assets()
         p320_jpg, b864_jpg, b1280_jpg = collect_jpeg_assets()
         pending: list[tuple[str, str, int, int, int]] = []
-        for key, url in posters.items():
-            if key not in uploaded:
-                pending.append((key, url, POSTER_WIDTH, 0, POSTER_QUALITY))
-        for key, url in backdrops.items():
-            if key not in uploaded:
-                pending.append((key, url, BACKDROP_WIDTH, 0, BACKDROP_QUALITY))
-        for key, url in backdrops_hd.items():
-            if key not in uploaded:
-                pending.append((key, url, BACKDROP_HD_WIDTH, 0, BACKDROP_HD_QUALITY))
         for key, url in logos.items():
             if key not in uploaded:
                 pending.append((key, url, LOGO_WIDTH, 0, LOGO_QUALITY))
@@ -385,7 +376,7 @@ def sync_new_images_rclone(
             return 0, fail_count
 
         log_fn(
-            f"==> Subiendo {len(exported):,} WebP ({total_bytes / (1024 * 1024):.1f} MB) a {remote}:{bucket} vía rclone..."
+            f"==> Subiendo {len(exported):,} imágenes ({total_bytes / (1024 * 1024):.1f} MB) a {remote}:{bucket} vía rclone..."
         )
         res = subprocess.run(
             [
