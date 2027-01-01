@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-31T21:39:19Z",
+  "updatedAt": "2027-01-01T17:30:08Z",
   "normal": {
     "home": "normal/home.json",
     "movies": "normal/movies.json",
@@ -98,5 +98,11 @@
         ]
       }
     ]
+  },
+  "imageVariants": {
+    "poster": "p320",
+    "card": "b864",
+    "hero": "b1280",
+    "ext": "jpg"
   }
 }
