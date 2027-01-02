@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:44:57Z",
+  "updatedAt": "2027-01-02T17:48:37Z",
   "movies": [
     {
       "id": "tt18270542",
@@ -38,6 +38,42 @@
       ],
       "director": [
         "Brad Bird"
+      ]
+    },
+    {
+      "id": "tt33044571",
+      "type": "movie",
+      "title": "Aakasamlo Oka Tara",
+      "year": 2026,
+      "tmdb_id": 1322273,
+      "alt_titles": [
+        "ఆకాశం లో ఒక తార"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/lf616T7nIdAW5SCJCsySB1napfU.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/silocQuvM0e8T0hLCNdtNTZ34Uq.png",
+      "description": "Una joven de un pueblo remoto desafía a su entorno con su sueño de convertirse en astronauta y encuentra en un aliado inesperado el impulso que su viaje necesita.",
+      "description_en": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "genres_en": [
+        "Drama",
+        "Romance"
+      ],
+      "runtime": "159 min",
+      "rating": 9.0,
+      "rt_audience": 97,
+      "imdb_rating": 8.6,
+      "original_language": "te",
+      "cast": [
+        "Dulquer Salmaan",
+        "Satvika Veeravalli",
+        "Shruti Haasan"
+      ],
+      "director": [
+        "Pavan Sadineni"
       ]
     },
     {
@@ -166,45 +202,6 @@
       ]
     },
     {
-      "id": "tt45368240",
-      "type": "movie",
-      "title": "You Can See Everything",
-      "title_es": "Puedes verlo todo",
-      "year": 2026,
-      "tmdb_id": 1765072,
-      "alt_titles": [
-        "Puedes verlo todo"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
-      "description": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-      "description_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-      "genres": [
-        "Documental"
-      ],
-      "genres_en": [
-        "Documentary"
-      ],
-      "runtime": "175 min",
-      "rating": 8.5,
-      "rt_score": 97,
-      "rt_audience": 95,
-      "imdb_rating": 8.6,
-      "age_rating_us": "R",
-      "original_language": "en",
-      "cast": [
-        "Elizabeth Holmes",
-        "Nathan Fielder",
-        "Billy Evans"
-      ],
-      "director": [
-        "Nathan Fielder",
-        "Lance Oppenheim"
-      ],
-      "logo_en": "https://image.tmdb.org/t/p/w500/wz3JU2WtZMBeln4zpvR9RmVQ9gM.png"
-    },
-    {
       "id": "tt2056785",
       "type": "movie",
       "title": "Wildwood",
@@ -246,6 +243,45 @@
         "Travis Knight"
       ],
       "logo_en": "https://image.tmdb.org/t/p/w500/A7tnqAoxnYx9Oj5b0XUFAOohbH.png"
+    },
+    {
+      "id": "tt45368240",
+      "type": "movie",
+      "title": "You Can See Everything",
+      "title_es": "Puedes verlo todo",
+      "year": 2026,
+      "tmdb_id": 1765072,
+      "alt_titles": [
+        "Puedes verlo todo"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
+      "description": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+      "description_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "genres": [
+        "Documental"
+      ],
+      "genres_en": [
+        "Documentary"
+      ],
+      "runtime": "175 min",
+      "rating": 8.5,
+      "rt_score": 97,
+      "rt_audience": 95,
+      "imdb_rating": 8.6,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Elizabeth Holmes",
+        "Nathan Fielder",
+        "Billy Evans"
+      ],
+      "director": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/wz3JU2WtZMBeln4zpvR9RmVQ9gM.png"
     },
     {
       "id": "tt11995650",
@@ -326,45 +362,6 @@
         "Curry Barker"
       ],
       "logo_en": "https://image.tmdb.org/t/p/w500/2y6qVk9YIPxTzO43anxUQ9iTuh4.png"
-    },
-    {
-      "id": "tt29355505",
-      "type": "movie",
-      "title": "Toy Story 5",
-      "year": 2026,
-      "tmdb_id": 1084244,
-      "poster": "https://image.tmdb.org/t/p/w500/zkQmhKTszD48vEcjIfwAlqLnGSr.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/dpQ5yGNLRjEPh0mpX5iEYjqGEIJ.png",
-      "description": "Cuando Woody logra regresar con Buzz, Jessie y el resto de la pandilla, descubren una nueva amenaza: la tecnología. Un nuevo tiempo de juego para los niños.",
-      "description_en": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs become exponentially harder when they have to go head to head with the all-new threat to playtime.",
-      "genres": [
-        "Animación",
-        "Familia",
-        "Comedia",
-        "Aventura"
-      ],
-      "genres_en": [
-        "Animation",
-        "Family",
-        "Comedy",
-        "Adventure"
-      ],
-      "runtime": "102 min",
-      "rating": 8.2,
-      "rt_score": 92,
-      "rt_audience": 94,
-      "imdb_rating": 7.3,
-      "age_rating_us": "PG",
-      "original_language": "en",
-      "cast": [
-        "Joan Cusack",
-        "Tom Hanks",
-        "Tim Allen"
-      ],
-      "director": [
-        "Andrew Stanton"
-      ]
     },
     {
       "id": "tt33764258",
@@ -450,74 +447,6 @@
       "seasons": 1
     },
     {
-      "id": "tt39395275",
-      "type": "series",
-      "title": "Dragon Ball Super: Beerus",
-      "year": 2026,
-      "tmdb_id": 312359,
-      "alt_titles": [
-        "ドラゴンボール超 ビルス",
-        "Dragon Ball Super: Beerus ENHANCED Edition"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/sGuCmIy8kEmx3FWZyMj654rF6g8.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/kIDWT8gOEu6AufLKvT3Zq0gRodh.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/aFlyMKCE5hAR0OyUSMSbihFHgif.png",
-      "description": "Edición «mejorada» de «Dragon Ball Super» que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
-      "description_en": "When Beerus, the God of Destruction, awakens in search of a worthy rival, Goku and his friends face an epic battle to stop him from destroying Earth.\n\nRemastered and re-edited version of Dragon Ball Super.",
-      "genres": [
-        "Animación",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "genres_en": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "rating": 9.6,
-      "rt_audience": 88,
-      "imdb_rating": 8.8,
-      "age_rating_us": "TV-PG",
-      "original_language": "ja",
-      "cast": [
-        "Masako Nozawa",
-        "Ryo Horikawa",
-        "Naoko Watanabe"
-      ],
-      "seasons": 1
-    },
-    {
-      "id": "tt37140489",
-      "type": "series",
-      "title": "Purple Dahlia",
-      "year": 2026,
-      "tmdb_id": 297430,
-      "alt_titles": [
-        "紫色大丽花",
-        "Dahlia Will Bloom All the Time"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/yx4Uu6xJx2j2W2o6NK8ALtFupNb.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/cWzRjD18FjAkFPAkrJGPF7g7oWd.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/bOUT8X0Pru96PDdxtkXgVuXeqdb.png",
-      "description": "En el peor momento de su vida, la empresaria Xin Lihua se cruza con el joven Qiu Yue. Sus insistentes insinuaciones y sutiles pruebas despiertan en ella emociones que apenas puede contener. Cuando su relación secreta sale a la luz, su vida se ve sacudida.  Enfrentada a la feroz oposición de quienes la rodean, Lihua los desafía a todos, abrazando abiertamente su amor por Qiu Yue y negándose a que otros dicten su destino. Pero cuando los secretos sobre la verdadera identidad de Qiu Yue comienzan a desvelarse, Lihua, traicionada una vez más, decide convertirlo en un peón en su juego, usándolo para recuperar el control de su propia vida.  Sin embargo, Qiu Yue ya se ha enamorado de ella en medio de su constante tira y afloja. Lo que comenzó como un enfoque calculado se ha convertido gradualmente en una pasión incontrolable. Atrapados entre el amor y la ambición, ambos se enredan en un turbulento juego de deseo, traición e intereses contrapuestos, incapaces de liberarse el uno del otro.",
-      "description_en": "At the lowest point in her life, businesswoman Xin Lihua crosses paths with the younger Qiu Yue. His persistent advances and subtle tests stir emotions she can hardly contain. When their secret relationship comes to light, it sends shockwaves through her life. Faced with fierce opposition from those around her, Lihua defies them all, openly embracing her love for Qiu Yue and refusing to let others dictate her fate. But when the secrets behind Qiu Yue's true identity begin to unravel, Lihua, once again betrayed, decides to turn him into a pawn in her game, using him to reclaim control of her own life. Yet Qiu Yue has already fallen for her amid their constant push and pull. What began as a calculated approach has gradually blossomed into an uncontrollable passion. Caught between love and ambition, the two become entangled in a turbulent game of desire, betrayal, and conflicting interests, unable to break free from each other.",
-      "genres": [
-        "Drama"
-      ],
-      "genres_en": [
-        "Drama"
-      ],
-      "rating": 9.0,
-      "original_language": "zh",
-      "cast": [
-        "Chia Ching-wen",
-        "Chen Jingke",
-        "Zhao Zhiwei"
-      ],
-      "seasons": 1,
-      "logo_en": "https://image.tmdb.org/t/p/w500/kuVGypF77XHSNUq03PQdZkO7w8r.png"
-    },
-    {
       "id": "tt0388629",
       "type": "series",
       "title": "One Piece",
@@ -552,6 +481,81 @@
       ],
       "seasons": 23,
       "logo_en": "https://image.tmdb.org/t/p/w500/9F7daAmibx8ZHTE17CdM5FAwiHE.png"
+    },
+    {
+      "id": "tt31938062",
+      "type": "series",
+      "title": "The Pitt",
+      "year": 2025,
+      "tmdb_id": 250307,
+      "poster": "https://image.tmdb.org/t/p/w500/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/7Sgo1XdCrIpJpiNsTPMi9vwKSuC.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/7EXiNIRwXWcan3PynZM1vd2ZyrU.png",
+      "description": "El personal del Centro Médico de Traumatismo de Pittsburgh trabaja para salvar vidas en un servicio de urgencias saturado y sin fondos suficientes.",
+      "description_en": "The staff of Pittsburgh's Trauma Medical Center work around the clock to save lives in an overcrowded and underfunded emergency department.",
+      "genres": [
+        "Drama"
+      ],
+      "genres_en": [
+        "Drama"
+      ],
+      "rating": 8.7,
+      "rt_score": 96,
+      "rt_audience": 87,
+      "imdb_rating": 8.9,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Noah Wyle",
+        "Patrick Ball",
+        "Katherine LaNasa"
+      ],
+      "director": [
+        "R. Scott Gemmill"
+      ],
+      "seasons": 3,
+      "logo_en": "https://image.tmdb.org/t/p/w500/zqsePGDhPnk5KpSjlZFpmZyy8h6.png"
+    },
+    {
+      "id": "tt31510819",
+      "type": "series",
+      "title": "MobLand",
+      "title_es": "Tierra de Mafia",
+      "year": 2025,
+      "tmdb_id": 247718,
+      "alt_titles": [
+        "Tierra de Mafia",
+        "Guy Ritchie's The Associate"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/s7ye2BFq4HjGMi0dGkzGu5c2fyz.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/eEupFv8QIGVB7Z7a2QvECrlsvzu.png",
+      "description": "El poder está en juego cuando dos familias criminales rivales se enfrentan y arriesgan sus imperios y sus vidas. En el fuego cruzado está Harry Da Souza, un astuto \"solucionador\" que sabe dónde están las lealtades cuando las fuerzas opuestas chocan.",
+      "description_en": "Two mob families clash in a war that threatens to topple empires and lives.",
+      "genres": [
+        "Crimen",
+        "Drama"
+      ],
+      "genres_en": [
+        "Crime",
+        "Drama"
+      ],
+      "rating": 8.7,
+      "rt_score": 84,
+      "rt_audience": 76,
+      "imdb_rating": 8.4,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Tom Hardy",
+        "Pierce Brosnan",
+        "Paddy Considine"
+      ],
+      "director": [
+        "Ronan Bennett"
+      ],
+      "seasons": 3,
+      "logo_en": "https://image.tmdb.org/t/p/w500/fh6N94BUPuLPN70WpbM0OEgOJbc.png"
     },
     {
       "id": "tt26743760",
@@ -712,6 +716,50 @@
       "seasons": 2
     },
     {
+      "id": "tt11198330",
+      "type": "series",
+      "title": "House of the Dragon",
+      "title_es": "La casa del dragón",
+      "year": 2022,
+      "tmdb_id": 94997,
+      "alt_titles": [
+        "La casa del dragón",
+        "The House That Dragons Built"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/szyVpg9K3LL5s8VFAGkXzlxgZUk.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/rc7xLuJavZxGpkd5E38S1TRdEXM.png",
+      "description": "Basada en el libro 'Fuego y Sangre' de George R.R. Martin. La serie se centra en la casa Targaryen, trescientos años antes de los eventos vistos en 'Juego de Tronos'.",
+      "description_en": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "genres_en": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "rating": 8.4,
+      "rt_score": 88,
+      "rt_audience": 73,
+      "imdb_rating": 8.2,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Matt Smith",
+        "Emma D'Arcy",
+        "Olivia Cooke"
+      ],
+      "director": [
+        "George R.R. Martin",
+        "Ryan J. Condal"
+      ],
+      "seasons": 3,
+      "logo_en": "https://image.tmdb.org/t/p/w500/sWW8VURTOT0yVLS6Jlxw6BQQUSZ.png"
+    },
+    {
       "id": "tt11691774",
       "type": "series",
       "title": "Only Murders in the Building",
@@ -754,47 +802,6 @@
       ],
       "seasons": 6,
       "logo_en": "https://image.tmdb.org/t/p/w500/bVS4hS5NZpunwBMzDBKNpMtdooS.png"
-    },
-    {
-      "id": "tt16358384",
-      "type": "series",
-      "title": "Tulsa King",
-      "year": 2022,
-      "tmdb_id": 153312,
-      "alt_titles": [
-        "The Tulsa King"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/yzRnj5GMZEjiW9xTGkz8cVNyzH9.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/gZ4nvRFjJZXswKlsD5zCFpHBXv4.png",
-      "description": "Después de cumplir 25 años en prisión, Dwight Manfredi es exiliado por su jefe de la mafia para establecer una tienda en Oklahoma. Entonces, Dwight construye lentamente un nuevo imperio criminal en Tulsa.",
-      "description_en": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
-      "genres": [
-        "Crimen",
-        "Drama",
-        "Comedia"
-      ],
-      "genres_en": [
-        "Crime",
-        "Drama",
-        "Comedy"
-      ],
-      "rating": 8.3,
-      "rt_score": 86,
-      "rt_audience": 73,
-      "imdb_rating": 7.9,
-      "age_rating_us": "TV-MA",
-      "original_language": "en",
-      "cast": [
-        "Sylvester Stallone",
-        "Martin Starr",
-        "Jay Will"
-      ],
-      "director": [
-        "Taylor Sheridan"
-      ],
-      "seasons": 4,
-      "logo_en": "https://image.tmdb.org/t/p/w500/xz9iVJuRbNsdD7KZhr9dfi8F7Gs.png"
     }
   ]
 }
