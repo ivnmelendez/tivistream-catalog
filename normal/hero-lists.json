@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:34:00Z",
+  "updatedAt": "2027-01-02T01:44:57Z",
   "movies": [
     {
       "id": "tt18270542",
@@ -166,6 +166,45 @@
       ]
     },
     {
+      "id": "tt45368240",
+      "type": "movie",
+      "title": "You Can See Everything",
+      "title_es": "Puedes verlo todo",
+      "year": 2026,
+      "tmdb_id": 1765072,
+      "alt_titles": [
+        "Puedes verlo todo"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
+      "description": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+      "description_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "genres": [
+        "Documental"
+      ],
+      "genres_en": [
+        "Documentary"
+      ],
+      "runtime": "175 min",
+      "rating": 8.5,
+      "rt_score": 97,
+      "rt_audience": 95,
+      "imdb_rating": 8.6,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Elizabeth Holmes",
+        "Nathan Fielder",
+        "Billy Evans"
+      ],
+      "director": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/wz3JU2WtZMBeln4zpvR9RmVQ9gM.png"
+    },
+    {
       "id": "tt2056785",
       "type": "movie",
       "title": "Wildwood",
@@ -207,45 +246,6 @@
         "Travis Knight"
       ],
       "logo_en": "https://image.tmdb.org/t/p/w500/A7tnqAoxnYx9Oj5b0XUFAOohbH.png"
-    },
-    {
-      "id": "tt45368240",
-      "type": "movie",
-      "title": "You Can See Everything",
-      "title_es": "Puedes verlo todo",
-      "year": 2026,
-      "tmdb_id": 1765072,
-      "alt_titles": [
-        "Puedes verlo todo"
-      ],
-      "poster": "https://image.tmdb.org/t/p/w500/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
-      "description": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-      "description_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
-      "genres": [
-        "Documental"
-      ],
-      "genres_en": [
-        "Documentary"
-      ],
-      "runtime": "175 min",
-      "rating": 8.5,
-      "rt_score": 97,
-      "rt_audience": 95,
-      "imdb_rating": 8.6,
-      "age_rating_us": "R",
-      "original_language": "en",
-      "cast": [
-        "Elizabeth Holmes",
-        "Nathan Fielder",
-        "Billy Evans"
-      ],
-      "director": [
-        "Nathan Fielder",
-        "Lance Oppenheim"
-      ],
-      "logo_en": "https://image.tmdb.org/t/p/w500/wz3JU2WtZMBeln4zpvR9RmVQ9gM.png"
     },
     {
       "id": "tt11995650",
@@ -328,6 +328,45 @@
       "logo_en": "https://image.tmdb.org/t/p/w500/2y6qVk9YIPxTzO43anxUQ9iTuh4.png"
     },
     {
+      "id": "tt29355505",
+      "type": "movie",
+      "title": "Toy Story 5",
+      "year": 2026,
+      "tmdb_id": 1084244,
+      "poster": "https://image.tmdb.org/t/p/w500/zkQmhKTszD48vEcjIfwAlqLnGSr.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/qjTqY5coNiz6sVtPng40IzltsoN.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/dpQ5yGNLRjEPh0mpX5iEYjqGEIJ.png",
+      "description": "Cuando Woody logra regresar con Buzz, Jessie y el resto de la pandilla, descubren una nueva amenaza: la tecnología. Un nuevo tiempo de juego para los niños.",
+      "description_en": "When Bonnie receives a Lilypad tablet as a gift and becomes obsessed, Buzz, Woody, Jessie and the rest of the gang's jobs become exponentially harder when they have to go head to head with the all-new threat to playtime.",
+      "genres": [
+        "Animación",
+        "Familia",
+        "Comedia",
+        "Aventura"
+      ],
+      "genres_en": [
+        "Animation",
+        "Family",
+        "Comedy",
+        "Adventure"
+      ],
+      "runtime": "102 min",
+      "rating": 8.2,
+      "rt_score": 92,
+      "rt_audience": 94,
+      "imdb_rating": 7.3,
+      "age_rating_us": "PG",
+      "original_language": "en",
+      "cast": [
+        "Joan Cusack",
+        "Tom Hanks",
+        "Tim Allen"
+      ],
+      "director": [
+        "Andrew Stanton"
+      ]
+    },
+    {
       "id": "tt33764258",
       "type": "movie",
       "title": "The Odyssey",
@@ -369,71 +408,9 @@
         "Christopher Nolan"
       ],
       "logo_en": "https://image.tmdb.org/t/p/w500/kX6ZX4GL7km04332caiOVapR2lb.png"
-    },
-    {
-      "id": "tt35514120",
-      "type": "movie",
-      "title": "Werwulf",
-      "year": 2026,
-      "tmdb_id": 1421903,
-      "poster": "https://image.tmdb.org/t/p/w500/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/13XggQXaJidSpkhPIjBZfRKPKu.png",
-      "description": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
-      "description_en": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within.",
-      "genres": [
-        "Terror",
-        "Fantasía"
-      ],
-      "genres_en": [
-        "Horror",
-        "Fantasy"
-      ],
-      "runtime": "120 min",
-      "rating": 8.0,
-      "rt_score": 80,
-      "rt_audience": 77,
-      "imdb_rating": 7.6,
-      "age_rating_us": "R",
-      "original_language": "en",
-      "cast": [
-        "Aaron Taylor-Johnson",
-        "Willem Dafoe",
-        "Lily-Rose Depp"
-      ],
-      "director": [
-        "Robert Eggers"
-      ]
     }
   ],
   "series": [
-    {
-      "id": "tt43630561",
-      "type": "series",
-      "title": "The Day",
-      "year": 2026,
-      "tmdb_id": 339650,
-      "poster": "https://image.tmdb.org/t/p/w500/6hns2Gfo7U3ageBUGrNfDkW8SmU.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/qfQzzDKkwEqQMjkynmdZRwRSPye.png",
-      "description_en": "In a tense one-day heist, lead negotiator DI Voxley forms an unlikely alliance with hostage-taker Luke. Told from dual perspectives, Vox is determined to secure the hostages' safety while Luke grapples with other personal motives.",
-      "genres": [
-        "Drama",
-        "Crimen"
-      ],
-      "genres_en": [
-        "Drama",
-        "Crime"
-      ],
-      "original_language": "en",
-      "cast": [
-        "Minnie Driver",
-        "Luke Pasqualino",
-        "David Ganly"
-      ],
-      "seasons": 1,
-      "rating": 10.0
-    },
     {
       "id": "tt37196475",
       "type": "series",
@@ -469,6 +446,43 @@
       ],
       "director": [
         "Taylor Sheridan"
+      ],
+      "seasons": 1
+    },
+    {
+      "id": "tt39395275",
+      "type": "series",
+      "title": "Dragon Ball Super: Beerus",
+      "year": 2026,
+      "tmdb_id": 312359,
+      "alt_titles": [
+        "ドラゴンボール超 ビルス",
+        "Dragon Ball Super: Beerus ENHANCED Edition"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/sGuCmIy8kEmx3FWZyMj654rF6g8.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/kIDWT8gOEu6AufLKvT3Zq0gRodh.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/aFlyMKCE5hAR0OyUSMSbihFHgif.png",
+      "description": "Edición «mejorada» de «Dragon Ball Super» que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
+      "description_en": "When Beerus, the God of Destruction, awakens in search of a worthy rival, Goku and his friends face an epic battle to stop him from destroying Earth.\n\nRemastered and re-edited version of Dragon Ball Super.",
+      "genres": [
+        "Animación",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "genres_en": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "rating": 9.6,
+      "rt_audience": 88,
+      "imdb_rating": 8.8,
+      "age_rating_us": "TV-PG",
+      "original_language": "ja",
+      "cast": [
+        "Masako Nozawa",
+        "Ryo Horikawa",
+        "Naoko Watanabe"
       ],
       "seasons": 1
     },
@@ -538,40 +552,6 @@
       ],
       "seasons": 23,
       "logo_en": "https://image.tmdb.org/t/p/w500/9F7daAmibx8ZHTE17CdM5FAwiHE.png"
-    },
-    {
-      "id": "tt31938062",
-      "type": "series",
-      "title": "The Pitt",
-      "year": 2025,
-      "tmdb_id": 250307,
-      "poster": "https://image.tmdb.org/t/p/w500/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/7Sgo1XdCrIpJpiNsTPMi9vwKSuC.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/7EXiNIRwXWcan3PynZM1vd2ZyrU.png",
-      "description": "El personal del Centro Médico de Traumatismo de Pittsburgh trabaja para salvar vidas en un servicio de urgencias saturado y sin fondos suficientes.",
-      "description_en": "The staff of Pittsburgh's Trauma Medical Center work around the clock to save lives in an overcrowded and underfunded emergency department.",
-      "genres": [
-        "Drama"
-      ],
-      "genres_en": [
-        "Drama"
-      ],
-      "rating": 8.7,
-      "rt_score": 96,
-      "rt_audience": 87,
-      "imdb_rating": 8.9,
-      "age_rating_us": "TV-MA",
-      "original_language": "en",
-      "cast": [
-        "Noah Wyle",
-        "Patrick Ball",
-        "Katherine LaNasa"
-      ],
-      "director": [
-        "R. Scott Gemmill"
-      ],
-      "seasons": 3,
-      "logo_en": "https://image.tmdb.org/t/p/w500/zqsePGDhPnk5KpSjlZFpmZyy8h6.png"
     },
     {
       "id": "tt26743760",
@@ -732,48 +712,89 @@
       "seasons": 2
     },
     {
-      "id": "tt11198330",
+      "id": "tt11691774",
       "type": "series",
-      "title": "House of the Dragon",
-      "title_es": "La casa del dragón",
-      "year": 2022,
-      "tmdb_id": 94997,
+      "title": "Only Murders in the Building",
+      "title_es": "Solo Asesinatos en el Edificio",
+      "year": 2021,
+      "tmdb_id": 107113,
       "alt_titles": [
-        "La casa del dragón",
-        "The House That Dragons Built"
+        "Solo Asesinatos en el Edificio",
+        "Only Murders in London"
       ],
-      "poster": "https://image.tmdb.org/t/p/w500/szyVpg9K3LL5s8VFAGkXzlxgZUk.jpg",
-      "background": "https://image.tmdb.org/t/p/w1280/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
-      "logo": "https://image.tmdb.org/t/p/w500/rc7xLuJavZxGpkd5E38S1TRdEXM.png",
-      "description": "Basada en el libro 'Fuego y Sangre' de George R.R. Martin. La serie se centra en la casa Targaryen, trescientos años antes de los eventos vistos en 'Juego de Tronos'.",
-      "description_en": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+      "poster": "https://image.tmdb.org/t/p/w500/7yD7k8IX20WTpHlLqB97Q9d2clq.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/5GLTnUnyGVA2jGFFG9VcWRQGlM8.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/qsVIaAvXxHXVVsU3WHs43H9eesX.png",
+      "description": "Tres desconocidos con un interés común por los podcasts de crímenes reales se unen para investigar una muerte en el edificio de apartamentos en el que todos viven en Nueva York.",
+      "description_en": "Three strangers share an obsession with true crime and suddenly find themselves wrapped up in one.",
       "genres": [
-        "Sci-Fi & Fantasy",
-        "Drama",
-        "Action & Adventure"
+        "Comedia",
+        "Misterio",
+        "Crimen"
       ],
       "genres_en": [
-        "Sci-Fi & Fantasy",
-        "Drama",
-        "Action & Adventure"
+        "Comedy",
+        "Mystery",
+        "Crime"
       ],
       "rating": 8.4,
-      "rt_score": 88,
-      "rt_audience": 73,
-      "imdb_rating": 8.2,
+      "rt_score": 91,
+      "rt_audience": 89,
+      "imdb_rating": 8.0,
       "age_rating_us": "TV-MA",
       "original_language": "en",
       "cast": [
-        "Matt Smith",
-        "Emma D'Arcy",
-        "Olivia Cooke"
+        "Steve Martin",
+        "Martin Short",
+        "Selena Gomez"
       ],
       "director": [
-        "George R.R. Martin",
-        "Ryan J. Condal"
+        "Steve Martin",
+        "John Hoffman"
       ],
-      "seasons": 3,
-      "logo_en": "https://image.tmdb.org/t/p/w500/sWW8VURTOT0yVLS6Jlxw6BQQUSZ.png"
+      "seasons": 6,
+      "logo_en": "https://image.tmdb.org/t/p/w500/bVS4hS5NZpunwBMzDBKNpMtdooS.png"
+    },
+    {
+      "id": "tt16358384",
+      "type": "series",
+      "title": "Tulsa King",
+      "year": 2022,
+      "tmdb_id": 153312,
+      "alt_titles": [
+        "The Tulsa King"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/yzRnj5GMZEjiW9xTGkz8cVNyzH9.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/gZ4nvRFjJZXswKlsD5zCFpHBXv4.png",
+      "description": "Después de cumplir 25 años en prisión, Dwight Manfredi es exiliado por su jefe de la mafia para establecer una tienda en Oklahoma. Entonces, Dwight construye lentamente un nuevo imperio criminal en Tulsa.",
+      "description_en": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+      "genres": [
+        "Crimen",
+        "Drama",
+        "Comedia"
+      ],
+      "genres_en": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 8.3,
+      "rt_score": 86,
+      "rt_audience": 73,
+      "imdb_rating": 7.9,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Sylvester Stallone",
+        "Martin Starr",
+        "Jay Will"
+      ],
+      "director": [
+        "Taylor Sheridan"
+      ],
+      "seasons": 4,
+      "logo_en": "https://image.tmdb.org/t/p/w500/xz9iVJuRbNsdD7KZhr9dfi8F7Gs.png"
     }
   ]
 }
