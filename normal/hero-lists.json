@@ -1,0 +1,779 @@
+{
+  "updatedAt": "2027-01-02T01:28:34Z",
+  "movies": [
+    {
+      "id": "tt18270542",
+      "type": "movie",
+      "title": "Ray Gunn",
+      "year": 2026,
+      "tmdb_id": 940009,
+      "poster": "https://image.tmdb.org/t/p/w500/beGZqhL2Eb3lmAMLBGOmXPRuUnc.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/eddnqbuR4wCD8qLwHbtuDIgoCTE.png",
+      "description": "En la retrofuturista Metropia, el investigador privado Ray Gunn queda envuelto en un caso que incluye muerte, áliens... y a una celebridad multifacética.",
+      "description_en": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+      "genres": [
+        "Animación",
+        "Ciencia ficción",
+        "Crimen",
+        "Misterio"
+      ],
+      "genres_en": [
+        "Animation",
+        "Science Fiction",
+        "Crime",
+        "Mystery"
+      ],
+      "runtime": "119 min",
+      "rating": 9.1,
+      "rt_score": 90,
+      "rt_audience": 96,
+      "imdb_rating": 7.6,
+      "age_rating_us": "PG",
+      "original_language": "en",
+      "cast": [
+        "Sam Rockwell",
+        "Scarlett Johansson",
+        "Tom Waits"
+      ],
+      "director": [
+        "Brad Bird"
+      ]
+    },
+    {
+      "id": "tt12042730",
+      "type": "movie",
+      "title": "Project Hail Mary",
+      "title_es": "Proyecto Fin del Mundo",
+      "year": 2026,
+      "tmdb_id": 687163,
+      "alt_titles": [
+        "Proyecto Fin del Mundo",
+        "Projecto Fin del Mundo"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/cWpvRQcppLnXD0Kno4OZUzkA05R.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/8Tfys3mDZVp4tNoH2ktm06a0Tau.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/knpfBHokNXzwLNZtxeGbkI8oyF5.png",
+      "description": "El profesor de ciencias Ryland Grace despierta en una nave espacial a años luz de su hogar sin recordar quién es ni cómo llegó allí. A medida que recupera la memoria, comienza a descubrir su misión: resolver el enigma de la misteriosa sustancia que está causando la extinción del sol.",
+      "description_en": "Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction.",
+      "genres": [
+        "Ciencia ficción",
+        "Aventura"
+      ],
+      "genres_en": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "runtime": "156 min",
+      "rating": 8.6,
+      "rt_score": 95,
+      "rt_audience": 95,
+      "imdb_rating": 8.2,
+      "age_rating_us": "PG-13",
+      "original_language": "en",
+      "cast": [
+        "Ryan Gosling",
+        "Sandra Hüller",
+        "James Ortiz"
+      ],
+      "director": [
+        "Phil Lord",
+        "Christopher Miller"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/JYigeoTgWK9WCbaYqYYp22Fg5W.png"
+    },
+    {
+      "id": "tt22084616",
+      "type": "movie",
+      "title": "Spider-Man: Brand New Day",
+      "title_es": "Spider-Man: Un nuevo día",
+      "year": 2026,
+      "tmdb_id": 969681,
+      "alt_titles": [
+        "Spider-Man: Un nuevo día",
+        "Spider-Man: (Brand New) Brand New Day"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/fyaOQR7bgacK0BQNgEBDeIHdKhE.png",
+      "description": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
+      "description_en": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
+      "genres": [
+        "Ciencia ficción",
+        "Acción",
+        "Aventura"
+      ],
+      "genres_en": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "runtime": "145 min",
+      "rating": 8.5,
+      "rt_score": 90,
+      "rt_audience": 97,
+      "imdb_rating": 7.8,
+      "age_rating_us": "PG-13",
+      "original_language": "en",
+      "cast": [
+        "Tom Holland",
+        "Sadie Sink",
+        "Tramell Tillman"
+      ],
+      "director": [
+        "Destin Daniel Cretton"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/dGMb0iSnNp7UMAHkKX63Kh6AJvy.png"
+    },
+    {
+      "id": "tt38686316",
+      "type": "movie",
+      "title": "Ghost Soldier",
+      "title_es": "El Ángel Guardián",
+      "year": 2026,
+      "tmdb_id": 1562642,
+      "alt_titles": [
+        "El Ángel Guardián",
+        "Archangel"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/4SGiw29f5tqLcfBIJV3Kv3bw73m.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/oG2xaOERbYKs9RtEtOBkkDqqChb.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/wLNBiQT6kWvp6vfFGl4dNfel8vp.png",
+      "description": "Henry «Fitz» Fitzgerald ha pasado años viviendo discretamente, al margen de la sociedad y ocultando un pasado del que muy pocos saben algo. Sin embargo, cuando una poderosa corporación extranjera llega a su localidad natal con la intención de apoderarse de las tierras de sus vecinos para obtener un beneficio económico descomunal, Fitz se ve obligado a revelar quién es en realidad: un exsoldado de las Fuerzas Especiales y desarrollador de armamento avanzado. Provisto de tecnología experimental, letales habilidades de combate y un inquebrantable código de justicia, Fitz emprende una guerra en solitario contra un enemigo que jamás lo vio venir.",
+      "description_en": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "genres": [
+        "Acción",
+        "Suspense"
+      ],
+      "genres_en": [
+        "Action",
+        "Thriller"
+      ],
+      "runtime": "90 min",
+      "rating": 8.5,
+      "rt_score": 42,
+      "rt_audience": 90,
+      "imdb_rating": 6.6,
+      "age_rating_us": "PG-13",
+      "original_language": "en",
+      "cast": [
+        "Jim Caviezel",
+        "Cameron Gayden",
+        "Olivia Thirlby"
+      ],
+      "director": [
+        "William Eubank"
+      ]
+    },
+    {
+      "id": "tt2056785",
+      "type": "movie",
+      "title": "Wildwood",
+      "title_es": "Wildwood: El bosque salvaje",
+      "year": 2026,
+      "tmdb_id": 791523,
+      "alt_titles": [
+        "Wildwood: El bosque salvaje",
+        "El Bosque Salvaje: Wildwood"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/3AxfnEViGaVspgifEag5au5bVJc.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/sl5NJ1vtyhP9Vr88bB4blULsJYp.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/nxGCGtK0hrBs8DNFTeg9hbPngDk.png",
+      "description": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
+      "description_en": "Prue and her classmate Curtis are drawn into a magical forest filled with enchanted creatures, loyal allies, and formidable adversaries as they embark on a desperate quest to rescue Prue's abducted baby brother from a murder of crows led by a mysterious woman named Alexandra.",
+      "genres": [
+        "Animación",
+        "Aventura",
+        "Fantasía"
+      ],
+      "genres_en": [
+        "Animation",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": "132 min",
+      "rating": 8.5,
+      "rt_score": 97,
+      "rt_audience": 96,
+      "imdb_rating": 8.5,
+      "age_rating_us": "PG-13",
+      "original_language": "en",
+      "cast": [
+        "Peyton Elizabeth Lee",
+        "Jacob Tremblay",
+        "Carey Mulligan"
+      ],
+      "director": [
+        "Travis Knight"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/A7tnqAoxnYx9Oj5b0XUFAOohbH.png"
+    },
+    {
+      "id": "tt45368240",
+      "type": "movie",
+      "title": "You Can See Everything",
+      "title_es": "Puedes verlo todo",
+      "year": 2026,
+      "tmdb_id": 1765072,
+      "alt_titles": [
+        "Puedes verlo todo"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
+      "description": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+      "description_en": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "genres": [
+        "Documental"
+      ],
+      "genres_en": [
+        "Documentary"
+      ],
+      "runtime": "175 min",
+      "rating": 8.5,
+      "rt_score": 97,
+      "rt_audience": 95,
+      "imdb_rating": 8.6,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Elizabeth Holmes",
+        "Nathan Fielder",
+        "Billy Evans"
+      ],
+      "director": [
+        "Nathan Fielder",
+        "Lance Oppenheim"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/wz3JU2WtZMBeln4zpvR9RmVQ9gM.png"
+    },
+    {
+      "id": "tt11995650",
+      "type": "movie",
+      "title": "I Play Rocky",
+      "title_es": "Yo soy Rocky",
+      "year": 2026,
+      "tmdb_id": 1286656,
+      "alt_titles": [
+        "Yo soy Rocky"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/6ItqVHcsb2swkE7ajS6EVCH2mpd.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/yWVectMIVlECIlDmwFmYSiT327P.png",
+      "description": "Un actor desconocido, sin dinero ni contactos, tenía una sola convicción: no solo escribiría Rocky, sino que él sería Rocky Balboa. Rechazado una y otra vez por los estudios, Sylvester Stallone lo apostó todo por sí mismo y se negó a ceder el papel, incluso cuando le ofrecieron una fortuna por hacerlo.",
+      "description_en": "A struggling actor with a partially paralyzed face and a speech impediment writes a script that a big movie studio wants to buy, but he refuses to sell it unless he gets to play the lead. Turning down an offer of life-changing money, he instead works for pennies to get the movie made with himself in the starring role.",
+      "genres": [
+        "Drama",
+        "Historia"
+      ],
+      "genres_en": [
+        "Drama",
+        "History"
+      ],
+      "runtime": "128 min",
+      "rating": 8.3,
+      "rt_score": 87,
+      "rt_audience": 98,
+      "imdb_rating": 8.2,
+      "age_rating_us": "PG-13",
+      "original_language": "en",
+      "cast": [
+        "Anthony Ippolito",
+        "AnnaSophia Robb",
+        "P.J. Byrne"
+      ],
+      "director": [
+        "Peter Farrelly"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/hN2wGKbEOmWSduRIdgT05CGVZ8m.png"
+    },
+    {
+      "id": "tt37287335",
+      "type": "movie",
+      "title": "Obsession",
+      "title_es": "Obsesión",
+      "year": 2026,
+      "tmdb_id": 1339713,
+      "alt_titles": [
+        "Obsesión"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/rmCkNtzYR2xTOO3ZXmIqB5zgYdE.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/yagcrMS95Zg3ybh2gTg0aspEAvz.png",
+      "description": "Tras romper el misterioso \"Sauce de un Deseo\" para conquistar el corazón de la chica que le gusta, un romántico empedernido consigue exactamente lo que pedía, pero pronto descubre que algunos deseos tienen un precio oscuro y siniestro.",
+      "description_en": "After breaking the mysterious \"One Wish Willow\" to win his crush's heart, a hopeless romantic finds himself getting exactly what he asked for but soon discovers that some desires come at a dark, sinister price.",
+      "genres": [
+        "Terror",
+        "Suspense"
+      ],
+      "genres_en": [
+        "Horror",
+        "Thriller"
+      ],
+      "runtime": "109 min",
+      "rating": 8.2,
+      "rt_score": 93,
+      "rt_audience": 94,
+      "imdb_rating": 7.8,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Michael Johnston",
+        "Inde Navarrette",
+        "Cooper Tomlinson"
+      ],
+      "director": [
+        "Curry Barker"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/2y6qVk9YIPxTzO43anxUQ9iTuh4.png"
+    },
+    {
+      "id": "tt33764258",
+      "type": "movie",
+      "title": "The Odyssey",
+      "title_es": "La Odisea",
+      "year": 2026,
+      "tmdb_id": 1368337,
+      "alt_titles": [
+        "La Odisea",
+        "The.Odyssey.La.Odisea.2026"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/c7btGYblBnfAaw713WvFM0Kimc7.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/is9LO2rtFM2T43XOYw2HGQ2ECo2.png",
+      "description": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
+      "description_en": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
+      "genres": [
+        "Aventura",
+        "Acción",
+        "Fantasía"
+      ],
+      "genres_en": [
+        "Adventure",
+        "Action",
+        "Fantasy"
+      ],
+      "runtime": "173 min",
+      "rating": 8.0,
+      "rt_score": 94,
+      "rt_audience": 96,
+      "imdb_rating": 8.3,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Matt Damon",
+        "Tom Holland",
+        "Anne Hathaway"
+      ],
+      "director": [
+        "Christopher Nolan"
+      ],
+      "logo_en": "https://image.tmdb.org/t/p/w500/kX6ZX4GL7km04332caiOVapR2lb.png"
+    },
+    {
+      "id": "tt35514120",
+      "type": "movie",
+      "title": "Werwulf",
+      "year": 2026,
+      "tmdb_id": 1421903,
+      "poster": "https://image.tmdb.org/t/p/w500/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/13XggQXaJidSpkhPIjBZfRKPKu.png",
+      "description": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+      "description_en": "In medieval England, a mute peasant leads a quiet life raising a family on their farm, but he's cursed to transform into a murderous werewolf with each full moon. When a hunting party, charged by the king to cull the land of wolves, arrives and forces the man to join them, he struggles to conceal his transformations, all the while fighting to save his soul and his family's fate from the evil that lurks within.",
+      "genres": [
+        "Terror",
+        "Fantasía"
+      ],
+      "genres_en": [
+        "Horror",
+        "Fantasy"
+      ],
+      "runtime": "120 min",
+      "rating": 8.0,
+      "rt_score": 80,
+      "rt_audience": 77,
+      "imdb_rating": 7.6,
+      "age_rating_us": "R",
+      "original_language": "en",
+      "cast": [
+        "Aaron Taylor-Johnson",
+        "Willem Dafoe",
+        "Lily-Rose Depp"
+      ],
+      "director": [
+        "Robert Eggers"
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "tt43630561",
+      "type": "series",
+      "title": "The Day",
+      "year": 2026,
+      "tmdb_id": 339650,
+      "poster": "https://image.tmdb.org/t/p/w500/6hns2Gfo7U3ageBUGrNfDkW8SmU.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/qfQzzDKkwEqQMjkynmdZRwRSPye.png",
+      "description_en": "In a tense one-day heist, lead negotiator DI Voxley forms an unlikely alliance with hostage-taker Luke. Told from dual perspectives, Vox is determined to secure the hostages' safety while Luke grapples with other personal motives.",
+      "genres": [
+        "Drama",
+        "Crimen"
+      ],
+      "genres_en": [
+        "Drama",
+        "Crime"
+      ],
+      "original_language": "en",
+      "cast": [
+        "Minnie Driver",
+        "Luke Pasqualino",
+        "David Ganly"
+      ],
+      "seasons": 1,
+      "rating": 10.0
+    },
+    {
+      "id": "tt37196475",
+      "type": "series",
+      "title": "Frisco King",
+      "year": 2026,
+      "tmdb_id": 296244,
+      "alt_titles": [
+        "NOLA King"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/cp5KOyU4e4mU4tQ2iYjLaPU5CMb.png",
+      "description": "Lee Washington, un veterano gánster de Nueva Orleans, llega a Frisco (Texas) y descubre un mundo de estafadores oculto bajo la pulida superficie de los barrios residenciales estadounidenses. Con la ayuda de un ambicioso protegido, un conductor leal y una red cada vez mayor de socios excéntricos, Lee convierte las pequeñas estafas en un gran negocio. Pero cada nuevo golpe aumenta lo que hay en juego y, a medida que crece su influencia, también lo hacen los riesgos, lo que obliga a Lee a ir siempre un paso por delante. Puede que Frisco aún no lo sepa, pero su nuevo rey ha llegado.",
+      "description_en": "New Orleans gangster Russell Lee Washington Jr. lands in Frisco, Texas, where he transforms small hustles into big business, with the help of an ambitious protégé, a loyal driver, and a growing network of eccentric partners.",
+      "genres": [
+        "Crimen",
+        "Drama",
+        "Comedia"
+      ],
+      "genres_en": [
+        "Crime",
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 10.0,
+      "imdb_rating": 7.1,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Samuel L. Jackson",
+        "Asa Germann",
+        "Kai Caster"
+      ],
+      "director": [
+        "Taylor Sheridan"
+      ],
+      "seasons": 1
+    },
+    {
+      "id": "tt37140489",
+      "type": "series",
+      "title": "Purple Dahlia",
+      "year": 2026,
+      "tmdb_id": 297430,
+      "alt_titles": [
+        "紫色大丽花",
+        "Dahlia Will Bloom All the Time"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/yx4Uu6xJx2j2W2o6NK8ALtFupNb.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/cWzRjD18FjAkFPAkrJGPF7g7oWd.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/bOUT8X0Pru96PDdxtkXgVuXeqdb.png",
+      "description": "En el peor momento de su vida, la empresaria Xin Lihua se cruza con el joven Qiu Yue. Sus insistentes insinuaciones y sutiles pruebas despiertan en ella emociones que apenas puede contener. Cuando su relación secreta sale a la luz, su vida se ve sacudida.  Enfrentada a la feroz oposición de quienes la rodean, Lihua los desafía a todos, abrazando abiertamente su amor por Qiu Yue y negándose a que otros dicten su destino. Pero cuando los secretos sobre la verdadera identidad de Qiu Yue comienzan a desvelarse, Lihua, traicionada una vez más, decide convertirlo en un peón en su juego, usándolo para recuperar el control de su propia vida.  Sin embargo, Qiu Yue ya se ha enamorado de ella en medio de su constante tira y afloja. Lo que comenzó como un enfoque calculado se ha convertido gradualmente en una pasión incontrolable. Atrapados entre el amor y la ambición, ambos se enredan en un turbulento juego de deseo, traición e intereses contrapuestos, incapaces de liberarse el uno del otro.",
+      "description_en": "At the lowest point in her life, businesswoman Xin Lihua crosses paths with the younger Qiu Yue. His persistent advances and subtle tests stir emotions she can hardly contain. When their secret relationship comes to light, it sends shockwaves through her life. Faced with fierce opposition from those around her, Lihua defies them all, openly embracing her love for Qiu Yue and refusing to let others dictate her fate. But when the secrets behind Qiu Yue's true identity begin to unravel, Lihua, once again betrayed, decides to turn him into a pawn in her game, using him to reclaim control of her own life. Yet Qiu Yue has already fallen for her amid their constant push and pull. What began as a calculated approach has gradually blossomed into an uncontrollable passion. Caught between love and ambition, the two become entangled in a turbulent game of desire, betrayal, and conflicting interests, unable to break free from each other.",
+      "genres": [
+        "Drama"
+      ],
+      "genres_en": [
+        "Drama"
+      ],
+      "rating": 9.0,
+      "original_language": "zh",
+      "cast": [
+        "Chia Ching-wen",
+        "Chen Jingke",
+        "Zhao Zhiwei"
+      ],
+      "seasons": 1,
+      "logo_en": "https://image.tmdb.org/t/p/w500/kuVGypF77XHSNUq03PQdZkO7w8r.png"
+    },
+    {
+      "id": "tt0388629",
+      "type": "series",
+      "title": "One Piece",
+      "year": 1999,
+      "tmdb_id": 37854,
+      "alt_titles": [
+        "ワンピース"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/revXibqFO4JrwmLe34MKth1GVrd.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/v38qp4bySLTXYu3MF8r5GD51FN3.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/9gpPRqhgPzxdhvgixODD8ox2JkS.png",
+      "description": "Esta historia se sitúa en el momento más álgido de la Gran Era de los Piratas, cuando el joven Monkey D. Luffy quiere llegar a ser el Rey de los Piratas y hacerse al fin con un legendario tesoro, el One Piece.",
+      "description_en": "Years ago, the fearsome Pirate King, Gol D. Roger was executed leaving a huge pile of treasure and the famous \"One Piece\" behind. Whoever claims the \"One Piece\" will be named the new King of the Pirates.\n\nMonkey D. Luffy, a boy who consumed a \"Devil Fruit,\" decides to follow in the footsteps of his idol, the pirate Shanks, and find the One Piece. It helps, of course, that his body has the properties of rubber and that he's surrounded by a bevy of skilled fighters and thieves to help him along the way.\n\nLuffy will do anything to get the One Piece and become King of the Pirates!",
+      "genres": [
+        "Action & Adventure",
+        "Comedia",
+        "Animación"
+      ],
+      "genres_en": [
+        "Action & Adventure",
+        "Comedy",
+        "Animation"
+      ],
+      "rating": 8.8,
+      "imdb_rating": 9.0,
+      "age_rating_us": "TV-14",
+      "original_language": "ja",
+      "cast": [
+        "Mayumi Tanaka",
+        "Kazuya Nakai",
+        "Akemi Okamura"
+      ],
+      "seasons": 23,
+      "logo_en": "https://image.tmdb.org/t/p/w500/9F7daAmibx8ZHTE17CdM5FAwiHE.png"
+    },
+    {
+      "id": "tt31938062",
+      "type": "series",
+      "title": "The Pitt",
+      "year": 2025,
+      "tmdb_id": 250307,
+      "poster": "https://image.tmdb.org/t/p/w500/kvFSpESyBZMjaeOJDx7RS3P1jey.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/7Sgo1XdCrIpJpiNsTPMi9vwKSuC.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/7EXiNIRwXWcan3PynZM1vd2ZyrU.png",
+      "description": "El personal del Centro Médico de Traumatismo de Pittsburgh trabaja para salvar vidas en un servicio de urgencias saturado y sin fondos suficientes.",
+      "description_en": "The staff of Pittsburgh's Trauma Medical Center work around the clock to save lives in an overcrowded and underfunded emergency department.",
+      "genres": [
+        "Drama"
+      ],
+      "genres_en": [
+        "Drama"
+      ],
+      "rating": 8.7,
+      "rt_score": 96,
+      "rt_audience": 87,
+      "imdb_rating": 8.9,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Noah Wyle",
+        "Patrick Ball",
+        "Katherine LaNasa"
+      ],
+      "director": [
+        "R. Scott Gemmill"
+      ],
+      "seasons": 3,
+      "logo_en": "https://image.tmdb.org/t/p/w500/zqsePGDhPnk5KpSjlZFpmZyy8h6.png"
+    },
+    {
+      "id": "tt26743760",
+      "type": "series",
+      "title": "The Apothecary Diaries",
+      "title_es": "Los diarios de la boticaria",
+      "year": 2023,
+      "tmdb_id": 220542,
+      "alt_titles": [
+        "Los diarios de la boticaria",
+        "薬屋のひとりごと",
+        "Kusuriya no Hitorigoto"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/bxTW8dYEUZKmee3N9GY0h04039g.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/gffVOVZ2Y9cmVIZ26Gt9ByMGCYH.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/oJKTo78TqipTWZEhqNPbB3KlbWG.png",
+      "description": "Maomao llevaba una vida tranquila ayudando a su padre, un boticario. Todo cambia el día que la venden como sirvienta al palacio del emperador, pero la vida entre nobles y realeza no es para ella. Cuando la familia imperial enferma, ella decide intervenir para encontrar una cura, lo que llama la atención de Jinshi, un guapo oficial de palacio que decide ascenderla como dama de compañía de una de las concubinas del emperador. ¡Su habilidad con la medicina la hará conocida en el palacio por ayudar a resolver muchos misterios!",
+      "description_en": "Maomao lived a peaceful life with her apothecary father. Until one day, she's sold as a lowly servant to the emperor's palace. But she wasn't meant for a compliant life among royalty. So when imperial heirs fall ill, she decides to step in and find a cure! This catches the eye of Jinshi, a handsome palace official who promotes her. Now, she's making a name for herself solving medical mysteries!",
+      "genres": [
+        "Animación",
+        "Misterio",
+        "Drama"
+      ],
+      "genres_en": [
+        "Animation",
+        "Mystery",
+        "Drama"
+      ],
+      "rating": 8.7,
+      "rt_audience": 96,
+      "imdb_rating": 8.6,
+      "age_rating_us": "TV-14",
+      "original_language": "ja",
+      "cast": [
+        "Aoi Yuki",
+        "Takeo Otsuka",
+        "Katsuyuki Konishi"
+      ],
+      "seasons": 1,
+      "logo_en": "https://image.tmdb.org/t/p/w500/6JpmIe9cJcbG6hecyN6ml8AG6RC.png"
+    },
+    {
+      "id": "tt33043892",
+      "type": "series",
+      "title": "Dexter: Resurrection",
+      "title_es": "Dexter: Resurrección",
+      "year": 2025,
+      "tmdb_id": 259909,
+      "alt_titles": [
+        "Dexter: Resurrección"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/9g3aBbdil24htceqmx7xLdFISOj.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/vcpj6rRDS93ImHCLPY8bwBuFGjR.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/t6XuW8n3wM8coN5QLvIbLx1Ayl7.png",
+      "description": "Dexter Morgan despierta de un coma de diez semanas y, mientras comienza una dolorosa recuperación, se entera de que su hijo Harrison Morgan ha huido a Nueva York. Tanto el padre como el hijo se sienten más cerca de enfrentarse a la oscuridad de la que han intentado escapar.",
+      "description_en": "Set 10 weeks after Dexter: New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down in Miami.",
+      "genres": [
+        "Crimen",
+        "Drama",
+        "Misterio"
+      ],
+      "genres_en": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
+      "rating": 8.5,
+      "rt_score": 90,
+      "rt_audience": 94,
+      "imdb_rating": 9.0,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Michael C. Hall",
+        "Uma Thurman",
+        "Jack Alcott"
+      ],
+      "director": [
+        "Clyde Phillips"
+      ],
+      "seasons": 2,
+      "logo_en": "https://image.tmdb.org/t/p/w500/zmSrXguBz56KTnCR7Tvi5vLjjI1.png"
+    },
+    {
+      "id": "tt9813792",
+      "type": "series",
+      "title": "FROM",
+      "year": 2022,
+      "tmdb_id": 124364,
+      "alt_titles": [
+        "Origen"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/7H1rEGj8dAhYJKSCpud17m86Ca6.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/m7eiSGHFzr584zFmetGqkqaU6BN.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/mvqhRHAzZKCVr24OIfK5LHJDSwU.png",
+      "description": "Desvela el misterio de un pueblo de pesadilla en el centro de América que atrapa a todos los que entran. Mientras los residentes involuntarios luchan por mantener una sensación de normalidad y buscan una salida, también deben sobrevivir a las amenazas del bosque circundante, incluidas las aterradoras criaturas que salen cuando se pone el sol.",
+      "description_en": "Unravel the mystery of a nightmarish town in middle America that traps all those who enter. As the unwilling residents fight to keep a sense of normalcy and search for a way out, they must also survive the threats of the surrounding forest – including the terrifying creatures that come out when the sun goes down.",
+      "genres": [
+        "Misterio",
+        "Drama",
+        "Sci-Fi & Fantasy"
+      ],
+      "genres_en": [
+        "Mystery",
+        "Drama",
+        "Sci-Fi & Fantasy"
+      ],
+      "rating": 8.5,
+      "rt_score": 96,
+      "rt_audience": 76,
+      "imdb_rating": 7.7,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Harold Perrineau",
+        "Catalina Sandino Moreno",
+        "Ricky He"
+      ],
+      "director": [
+        "John Griffin"
+      ],
+      "seasons": 4
+    },
+    {
+      "id": "tt7441658",
+      "type": "series",
+      "title": "Black Clover",
+      "year": 2017,
+      "tmdb_id": 73223,
+      "alt_titles": [
+        "ブラッククローバー"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/zObHoFAX6P7DirR2dybN3cVC1Ms.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/AsaEmDMgrt9MCCTXxUzY9PtFZko.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/j9ZZ7WV5pwLLXbbebyGdMUxbqrc.png",
+      "description": "Asta y Yuno son dos huérfanos que fueron criados juntos desde su nacimiento en una iglesia en las afueras del Reino de Clover. En un mundo donde todos tienen poder mágico, Asta nació sin ningún tipo de poder. A diferencia de él, Yuno nació como un prodigio con inmenso poder mágico y gran talento para controlarlo. La historia sigue a los dos hermanos adoptivos mientras compiten para ver cuál de ellos se convertirá en el Rey Mago, el Caballero Mágico más fuerte del Reino de Clover.",
+      "description_en": "Asta and Yuno are two orphans who want the same thing: to become the Wizard King. Locked in a friendly rivalry, they work hard towards their goal. While Yuno excels at magic, Asta has a problem uncommon in this world: he has no powers! But, on the day they receive their grimoires, they surprise everyone. To reach their goal, they’ll each find their own path to greatness—with or without magic.",
+      "genres": [
+        "Animación",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "genres_en": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "rating": 8.5,
+      "rt_audience": 89,
+      "imdb_rating": 8.3,
+      "age_rating_us": "TV-14",
+      "original_language": "ja",
+      "cast": [
+        "Gakuto Kajiwara",
+        "Nobunaga Shimazaki",
+        "Kana Yuuki"
+      ],
+      "seasons": 2
+    },
+    {
+      "id": "tt11198330",
+      "type": "series",
+      "title": "House of the Dragon",
+      "title_es": "La casa del dragón",
+      "year": 2022,
+      "tmdb_id": 94997,
+      "alt_titles": [
+        "La casa del dragón",
+        "The House That Dragons Built"
+      ],
+      "poster": "https://image.tmdb.org/t/p/w500/szyVpg9K3LL5s8VFAGkXzlxgZUk.jpg",
+      "background": "https://image.tmdb.org/t/p/w1280/577eXC8wFQT0eUrJcgznSiFPRmk.jpg",
+      "logo": "https://image.tmdb.org/t/p/w500/rc7xLuJavZxGpkd5E38S1TRdEXM.png",
+      "description": "Basada en el libro 'Fuego y Sangre' de George R.R. Martin. La serie se centra en la casa Targaryen, trescientos años antes de los eventos vistos en 'Juego de Tronos'.",
+      "description_en": "The Targaryen dynasty is at the absolute apex of its power, with more than 15 dragons under their yoke. Most empires crumble from such heights. In the case of the Targaryens, their slow fall begins when King Viserys breaks with a century of tradition by naming his daughter Rhaenyra heir to the Iron Throne. But when Viserys later fathers a son, the court is shocked when Rhaenyra retains her status as his heir, and seeds of division sow friction across the realm.",
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "genres_en": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "rating": 8.4,
+      "rt_score": 88,
+      "rt_audience": 73,
+      "imdb_rating": 8.2,
+      "age_rating_us": "TV-MA",
+      "original_language": "en",
+      "cast": [
+        "Matt Smith",
+        "Emma D'Arcy",
+        "Olivia Cooke"
+      ],
+      "director": [
+        "George R.R. Martin",
+        "Ryan J. Condal"
+      ],
+      "seasons": 3,
+      "logo_en": "https://image.tmdb.org/t/p/w500/sWW8VURTOT0yVLS6Jlxw6BQQUSZ.png"
+    }
+  ]
+}
