@@ -7,11 +7,13 @@ and registers `normal.heroLists` and `metaConfig` in `index.json`.
 from __future__ import annotations
 
 import json
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 HERO_COUNT_PER_TYPE = 10
+UPSTREAM_META_CONFIG_URL = "https://raw.githubusercontent.com/lawdev-cmd/map/main/metaConfig.json"
 
 
 def _load_json(path: Path) -> dict | list:
@@ -76,7 +78,38 @@ def _collect_hero_candidates(section_file: Path, expected_type: str, limit: int 
     return picked[:limit]
 
 
+def sync_meta_config() -> Path:
+    """Syncs upstream metaConfig.json (IMDb/metadata overrides for Debrid/Stremio)
+    into local metaConfig.json without overwriting local manual overrides."""
+    out_path = REPO_ROOT / "metaConfig.json"
+    local = _load_json(out_path) if out_path.exists() else {"version": 1, "movie": {}, "tv": {}}
+    try:
+        req = urllib.request.Request(UPSTREAM_META_CONFIG_URL, headers={"User-Agent": "TiviStream-Catalog/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            upstream = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"metaConfig sync skipped (network error): {exc}")
+        return out_path
+
+    merged_movie = dict(upstream.get("movie") or {})
+    merged_movie.update(local.get("movie") or {})
+    merged_tv = dict(upstream.get("tv") or {})
+    merged_tv.update(local.get("tv") or {})
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload = {
+        "version": int(upstream.get("version") or local.get("version") or 1),
+        "updatedAt": now_iso,
+        "movie": merged_movie,
+        "tv": merged_tv,
+    }
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Synced metaConfig.json: {len(merged_movie)} movie, {len(merged_tv)} tv overrides")
+    return out_path
+
+
 def build_hero_lists() -> Path:
+    sync_meta_config()
     movies = _collect_hero_candidates(REPO_ROOT / "normal" / "movies.json", "movie", HERO_COUNT_PER_TYPE)
     series = _collect_hero_candidates(REPO_ROOT / "normal" / "series.json", "series", HERO_COUNT_PER_TYPE)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
