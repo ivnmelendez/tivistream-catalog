@@ -141,6 +141,11 @@ class ScrapeWorker(QThread):
                     conn.close()
                 else:
                     self.log.emit("WARN MDBList API Key vacía — omitiendo ratings RT/IMDb para títulos nuevos.")
+                try:
+                    self.log.emit("==> Generando normal/hero-lists.json y sincronizando metaConfig.json...")
+                    bhl.build_hero_lists()
+                except Exception as hero_err:
+                    self.log.emit(f"WARN hero-lists/metaConfig omitido: {hero_err}")
                 if self.sync_r2:
                     try:
                         br2.sync_new_images_rclone(log_fn=lambda msg: self.log.emit(msg))
