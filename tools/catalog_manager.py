@@ -59,6 +59,7 @@ sys.path.insert(0, str(TOOLS_DIR))
 import seed_catalog as sc
 import build_movies_and_series as bms
 import build_home_head as bhh
+import build_hero_lists as bhl
 import build_r2_images as br2
 import backfill_ratings as br
 import paused_titles as pt
@@ -2158,6 +2159,7 @@ class CatalogManagerWindow(QMainWindow):
             pt.sync_exclusions_to_index()
             br.export_ratings_index(self.conn, log_fn=lambda msg: self.log_box.append(msg))
             bhh.build_all()
+            bhl.build_hero_lists()
             subprocess.run(["git", "-C", str(REPO_ROOT), "add", "."], check=True)
             status = subprocess.run(
                 ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],
